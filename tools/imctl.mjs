@@ -282,6 +282,39 @@ async function cmdSend() {
   console.log(JSON.stringify({ nav: JSON.parse(nav), open: JSON.parse(open), fill: JSON.parse(fill), send: JSON.parse(send) }))
 }
 
+async function cmdShot() {
+  const out = positional.shift() ?? 'imctl-shot.png'
+  const clipSelector = flags.get('clip')
+  const scale = Number(flags.get('scale') ?? 1)
+  await cdpConnect()
+  if (Number.isFinite(scale) && scale > 1) {
+    const size = await evalJs('JSON.stringify({ w: window.innerWidth, h: window.innerHeight })')
+    const { w, h } = JSON.parse(size)
+    await cdpSend('Emulation.setDeviceMetricsOverride', {
+      width: w, height: h, deviceScaleFactor: scale, mobile: false,
+    })
+    await new Promise((r) => setTimeout(r, 400))
+  }
+  let clip
+  if (clipSelector) {
+    const box = await evalJs(`(() => {
+      const el = document.querySelector(${JSON.stringify(String(clipSelector))});
+      if (!el) return 'null';
+      const r = el.getBoundingClientRect();
+      return JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) });
+    })()`)
+    if (box === 'null') fail(`找不到元素：${clipSelector}`)
+    const rect = JSON.parse(box)
+    if (rect.width < 10 || rect.height < 10) fail(`元素尺寸过小：${box}`)
+    clip = { ...rect, scale: 1 }
+  }
+  const shot = await cdpSend('Page.captureScreenshot', { format: 'png', ...(clip ? { clip } : {}) })
+  if (Number.isFinite(scale) && scale > 1) await cdpSend('Emulation.clearDeviceMetricsOverride', {})
+  const { writeFileSync } = await import('node:fs')
+  writeFileSync(out, Buffer.from(shot.data, 'base64'))
+  console.log(JSON.stringify({ saved: out, clip: clip ?? 'viewport', scale }))
+}
+
 const commands = {
   health: cmdHealth,
   groups: cmdGroups,
@@ -292,6 +325,7 @@ const commands = {
   click: cmdClick,
   eval: cmdEval,
   ui: cmdUi,
+  shot: cmdShot,
   help: () => {
     console.log(`imctl —— 专家团队控制工具
 
@@ -303,6 +337,7 @@ const commands = {
   click <按钮文字>          按文字点按钮
   ui                        打印当前页按钮与输入框
   eval "<js>"               在渲染进程执行表达式
+  shot <out.png> [--clip CSS选择器] [--scale 2]  截图（可截元素、可 2 倍图）
 
 通用：--base http://127.0.0.1:<port>  --cdp http://127.0.0.1:9222  --json`)
   },
