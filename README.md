@@ -173,6 +173,16 @@ npm 包名是 `@dabuliu_wsy/dsh-im`（scope 必填），插件 id 与数据目�
 - **发布包校验**：`npm run verify:pack`（`prepublishOnly` 会自动跑）——断言运行时产物齐全、发布包里没有开发材料、`dsh-plugin.json` 与 `package.json` 版本一致。
 - **测试分层**：`src/core` 纯函数单测 · `src/host` 集成测试 · `src/client` 组件测试 · 黄金回放（行为变化要显式更新 GOLDEN）· 记忆层 fixture ground truth（`test/fixtures/memory/`）· 活体测试（默认 `skip`，需要 DSH 正在运行）。
 - **架构约束**：`src/core` 不 import 任何 `@deepseek-ai/*`，可脱离宿主单测；宿主能力只从 `src/host` 进入。
+- **CDP 驱动工具（开发/验收用，不随包发布）**：`tools/imctl.mjs` 可以不开面板就驱动插件——读走宿主 HTTP API（端口自动发现），写走 CDP（进群 / 填框 / 点按钮 / 执行 JS）。用法：
+  ```sh
+  node tools/imctl.mjs groups                # 群列表（含 facts / consensus 计数）
+  node tools/imctl.mjs messages 群名 5        # 最近消息 + 每条证据数
+  node tools/imctl.mjs metrics 群名           # 指标统计
+  node tools/imctl.mjs send 群名 "……"         # 发消息（走真实界面，流式）
+  node tools/imctl.mjs ui                    # 打印当前页按钮与输入框，便于定位
+  ```
+  写通道需要 DSH 带调试端口启动：`tools/restart-dsh-with-cdp.cmd "C:\path\to\DeepSeek Harness.exe"`。
+  **安全代价**：开 `--remote-debugging-port` 等于把渲染进程交给任意本地进程（能读界面、点按钮、跑脚本）。只在自用机器上用、用完正常重启一次关掉。它靠按钮文字定位，UI 一改就可能失效——**是验收工具，不是产品接口**。
 - **代码地图**：
 
 ```
@@ -182,6 +192,7 @@ src/client/   客户端 UI（三栏 IM、模型选择器、角色编辑器、头
 src/dsh/      面板挂载入口
 src/dev/      开发预览（vite + 内存假模型）
 scripts/      构建与校验脚本
+tools/        本机调试与验收脚本（非运行时代码，不随包发布）
 ```
 
 ## 项目状态与已知限制（如实）
