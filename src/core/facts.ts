@@ -11,6 +11,7 @@
  * 本文件是纯函数（不碰磁盘），客户端和 host 都能用。
  */
 import { stableHash } from './receipt.ts'
+import type { EvidenceRef } from './evidence.ts'
 import { stripLegacyReasoning } from './text.ts'
 import type { ChatEvent, EventInput, FactEventPayload } from './events.ts'
 import type { Fact, FactKind, FactSource, Message, Persona, Thread } from './types.ts'
@@ -89,6 +90,7 @@ export function factFromEvent(event: ChatEvent): Fact | null {
     at: event.at,
     ...(payload.sourceMessageId === undefined ? {} : { sourceMessageId: payload.sourceMessageId }),
     ...(payload.sourceMessageSeq === undefined ? {} : { sourceMessageSeq: payload.sourceMessageSeq }),
+    ...(payload.evidenceRefs?.length ? { evidenceRefs: payload.evidenceRefs } : {}),
   }
 }
 
@@ -178,6 +180,8 @@ export function extractFactsFromText(input: {
   /** 来源消息的事件 id / seq（确定性规则抽取时必带，provenance）。 */
   sourceMessageId?: string
   sourceMessageSeq?: number
+  /** 来源消息当时查过的材料（从消息继承）。 */
+  evidenceRefs?: EvidenceRef[]
 }): ExtractedFact[] {
   const out: ExtractedFact[] = []
   const seen = new Set<string>()
@@ -199,6 +203,7 @@ export function extractFactsFromText(input: {
         confidence: confidenceFor(input.source),
         ...(input.sourceMessageId === undefined ? {} : { sourceMessageId: input.sourceMessageId }),
         ...(input.sourceMessageSeq === undefined ? {} : { sourceMessageSeq: input.sourceMessageSeq }),
+        ...(input.evidenceRefs?.length ? { evidenceRefs: input.evidenceRefs } : {}),
       },
     })
   }
@@ -247,6 +252,7 @@ export function factEventsFromMessages(messages: readonly Message[]): ExtractedF
       at: message.createdAt,
       sourceMessageId: message.id,
       ...(message.seq === undefined ? {} : { sourceMessageSeq: message.seq }),
+      ...(message.evidenceRefs?.length ? { evidenceRefs: message.evidenceRefs } : {}),
     }).map((item) => (message.seq === undefined ? item : { ...item, seq: message.seq })))
   }
   return out
@@ -316,21 +322,48 @@ export function normalizeFactKind(value: string): FactKind | undefined {
   return KIND_ALIASES[value.trim().toLowerCase()]
 }
 
-/**
- * 解析 LLM 抽取结果：容错（前后废话/代码块）、过滤非法分类与短文本、去重、最多 8 条。
- */
-export function parseFactCandidates(raw: string): FactCandidate[] {
+/** 从模型输出里挖出事实数组：容忍代码块、对象包裹（{facts:[...]}）、前后废话。 */
+function extractCandidateArray(raw: string): unknown[] | undefined {
+  const tryParse = (text: string): unknown => {
+    try { return JSON.parse(text) } catch { return undefined }
+  }
+  const asArray = (value: unknown): unknown[] | undefined => {
+    if (Array.isArray(value)) return value
+    if (value && typeof value === 'object') {
+      for (const key of ['facts', 'items', 'data', 'result', 'candidates']) {
+        const found = (value as Record<string, unknown>)[key]
+        if (Array.isArray(found)) return found
+      }
+    }
+    return undefined
+  }
   const text = raw.trim()
+  const direct = asArray(tryParse(text))
+  if (direct) return direct
   const start = text.indexOf('[')
   const end = text.lastIndexOf(']')
-  if (start < 0 || end <= start) return []
-  let data: unknown
-  try {
-    data = JSON.parse(text.slice(start, end + 1))
-  } catch {
-    return []
+  if (start >= 0 && end > start) {
+    const found = asArray(tryParse(text.slice(start, end + 1)))
+    if (found) return found
   }
-  if (!Array.isArray(data)) return []
+  const objStart = text.indexOf('{')
+  const objEnd = text.lastIndexOf('}')
+  if (objStart >= 0 && objEnd > objStart) {
+    const found = asArray(tryParse(text.slice(objStart, objEnd + 1)))
+    if (found) return found
+  }
+  return undefined
+}
+
+/**
+ * 解析 LLM 抽取结果：容错（代码块 / 对象包裹 / 前后废话）、过滤非法分类与短文本、去重、最多 8 条。
+ *
+ * 实测教训：模型经常回一大段小作文或 `{"facts":[...]}`，原来的"必须从第一个 [ 到最后一个 ]"全都判失败，
+ * 于是事实抽取在生产上恒为 0 条。
+ */
+export function parseFactCandidates(raw: string): FactCandidate[] {
+  const data = extractCandidateArray(raw)
+  if (!data) return []
   const out: FactCandidate[] = []
   const seen = new Set<string>()
   for (const item of data) {
@@ -364,23 +397,40 @@ export function parseFactCandidates(raw: string): FactCandidate[] {
 export function factInputsFromCandidates(
   candidates: readonly FactCandidate[],
   at: number,
-  messages?: readonly { id: string; seq?: number }[],
+  messages?: readonly { id: string; seq?: number; evidenceRefs?: EvidenceRef[] }[],
+  stats?: { fellBack?: number },
 ): ExtractedFact[] {
-  const bySeq = new Map<number, { id: string; seq: number }>()
+  const bySeq = new Map<number, { id: string; seq: number; evidenceRefs?: EvidenceRef[] }>()
+  let latest: { id: string; seq: number; evidenceRefs?: EvidenceRef[] } | undefined
   if (messages) {
     for (const message of messages) {
-      if (typeof message.seq === 'number') bySeq.set(message.seq, { id: message.id, seq: message.seq })
+      if (typeof message.seq !== 'number') continue
+      const entry = {
+        id: message.id,
+        seq: message.seq,
+        ...(message.evidenceRefs?.length ? { evidenceRefs: message.evidenceRefs } : {}),
+      }
+      bySeq.set(message.seq, entry)
+      if (!latest || message.seq > latest.seq) latest = entry
     }
   }
   const out: ExtractedFact[] = []
+  let fellBack = 0
   for (const candidate of candidates) {
     let sourceMessageId: string | undefined
     let sourceMessageSeq: number | undefined
+    let sourceEvidence: EvidenceRef[] | undefined
     if (messages) {
-      const source = candidate.sourceSeq === undefined ? undefined : bySeq.get(candidate.sourceSeq)
+      // 正常路径：候选自己标的 sourceSeq。
+      // 兜底：模型没标序号时回落到窗口里最新的一条——实测里模型经常不带 sourceSeq，
+      // 硬丢弃会让抽取恒为 0 条。兜底条数由调用方记进日志，不静默。
+      const declared = candidate.sourceSeq === undefined ? undefined : bySeq.get(candidate.sourceSeq)
+      const source = declared ?? latest
       if (!source) continue
+      if (!declared) fellBack += 1
       sourceMessageId = source.id
       sourceMessageSeq = source.seq
+      sourceEvidence = source.evidenceRefs
     }
     out.push({
       at,
@@ -394,9 +444,11 @@ export function factInputsFromCandidates(
         ...(candidate.owner === undefined ? {} : { owner: candidate.owner }),
         ...(sourceMessageId === undefined ? {} : { sourceMessageId }),
         ...(sourceMessageSeq === undefined ? {} : { sourceMessageSeq }),
+        ...(sourceEvidence?.length ? { evidenceRefs: sourceEvidence } : {}),
       },
     })
   }
+  if (stats) stats.fellBack = fellBack
   return out
 }
 
@@ -441,7 +493,7 @@ export function buildFactExtractionPrompt(input: {
       '你是群聊事实抽取器。只从给出的消息里抽取被“明确声明”的事实。',
       '分类只能是：decision（决定/约定）、todo（待办）、commitment（承诺/认领）、constraint（约束/红线）、stance（立场）。',
       '不要推断，不要把疑问句、假设、普通讨论当事实；没有就返回 []。',
-      '每项必须带 sourceSeq：它来自哪条消息的 [#序号]；只能填上面列出的序号，不许编。没有 sourceSeq 或序号不存在的条目会被直接丢弃。',
+      '每项尽量带 sourceSeq：它来自哪条消息的 [#序号]；只能填上面列出的序号，不许编。缺了会退化为「最近一条消息」，容易归错源，所以务必标准。',
       '只输出 JSON 数组，不要解释。每项格式：{"kind":"decision","text":"…","sourceSeq":12,"owner":"谁说的（可省略）"}。',
       '每条 text 不超过 80 字，用陈述句。',
     ].join('\n'),

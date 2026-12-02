@@ -212,10 +212,12 @@ export function httpModelTransport(): ModelTransport {
         text?: string
         error?: string
         trace?: import('../core/types.ts').TurnStepTrace[]
+        evidence?: import('../core/evidence.ts').EvidenceRef[]
       }
       if (!res.ok) throw new Error(data.error || `模型接口 ${res.status}`)
       if (!data.text?.trim()) throw new Error('模型返回空内容')
       if (data.trace?.length) input.onTrace?.(data.trace)
+      if (data.evidence?.length) input.onEvidence?.(data.evidence)
       return data.text
     },
   }
@@ -282,11 +284,13 @@ export function httpNativeTransport(): ModelTransport {
           text?: string
           error?: string
           trace?: import('../core/types.ts').TurnStepTrace[]
+          evidence?: import('../core/evidence.ts').EvidenceRef[]
           toolStats?: { toolCalls: number; toolExecuted: number; toolBudgetExhausted: boolean; toolCallLimit: number }
         }
         if (!res.ok) throw new Error(data.error || `原生会话接口 ${res.status}`)
         if (!data.text?.trim()) throw new Error('原生会话返回空内容')
         if (data.trace?.length) input.onTrace?.(data.trace)
+        if (data.evidence?.length) input.onEvidence?.(data.evidence)
         notifyCompat({ threadId: input.threadId, personaId: input.personaId, text: '' })
         return data.text
       } catch (error) {
@@ -334,6 +338,37 @@ export async function loadNativeStatus(): Promise<{ available: boolean; enabled:
     return { available: false, enabled: false, reason: error instanceof Error ? error.message : String(error) }
   }
 }
+
+/**
+ * 证据新鲜度复核：把证据交给宿主，按 sourceKey 回读材料当前摘要。
+ *
+ * 读不到（文件没了/越界/无权限）映射成 undefined —— 调用方必须把它当"未知"，不能当"过期"。
+ */
+export async function fetchEvidenceFreshness(
+  refs: readonly ImStateEvidenceRef[],
+  projectRoot?: string,
+): Promise<Map<string, string | undefined>> {
+  const res = await fetch('/api/im/evidence-freshness' + stateQuery(projectRoot), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      refs: refs.map((ref) => ({
+        kind: ref.kind,
+        ref: ref.ref,
+        sourceKey: ref.sourceKey,
+        ...(ref.contentHash ? { contentHash: ref.contentHash } : {}),
+      })),
+      projectRoot,
+    }),
+  })
+  if (!res.ok) throw new Error(await res.text())
+  const data = (await res.json()) as { hashes?: Record<string, string | null> }
+  const out = new Map<string, string | undefined>()
+  for (const [key, value] of Object.entries(data.hashes ?? {})) out.set(key, value ?? undefined)
+  return out
+}
+
+type ImStateEvidenceRef = { kind: string; ref: string; sourceKey: string; contentHash?: string }
 
 export async function saveRemoteState(state: ImState, projectRoot?: string): Promise<void> {
   const res = await fetch('/api/im/state' + stateQuery(projectRoot), {

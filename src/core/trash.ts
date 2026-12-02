@@ -1,7 +1,7 @@
 /**
  * 软删除（回收站）契约：纯类型 + 纯函数。
  *
- * **这里不能 import node:fs**（`src/core` 会被打进客户端 bundle）。
+ * **这里不能 import node:fs**（`src/core` 会被打进客户端 bundle，见 HANDOFF §5）。
  * 物理目录搬运在 `src/host/trash-store.ts`；状态变更在 `src/core/im.ts`。
  *
  * 删除口径（已和用户确认）：

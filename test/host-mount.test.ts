@@ -202,17 +202,6 @@ describe('host 挂载（/api/im 路由 + 原生 session 开关）', () => {
     delete process.env.DSH_IM_NATIVE_SESSION
   })
 
-  it('路由注册后 404 兜底与 403 跨站校验仍生效', async () => {
-    const { routes } = setupCtx({})
-    const route = routes[0]
-    const forbidden = fakeResponse()
-    await route.handler({ url: '/api/im/native-status', method: 'GET', headers: { host: 'a', origin: 'http://b' } }, forbidden)
-    expect(forbidden.read().status).toBe(403)
-    const missing = fakeResponse()
-    await route.handler({ url: '/api/im/nope', method: 'GET', headers: { host: 'localhost' } }, missing)
-    expect(missing.read().status).toBe(404)
-  })
-
   // —— 双版本兼容回归：/api/im 的挂载不能绑死在某个版本私有的就绪服务上 ——
 
   it('DSH 0.2.0-rc.2 宿主（有 webRuntime）只挂载一次，不因多级降级重复注册', async () => {
@@ -237,6 +226,17 @@ describe('host 挂载（/api/im 路由 + 原生 session 开关）', () => {
   it('没有 webServer 的宿主（headless）不挂载路由且不抛错', async () => {
     const { routes } = setupCtx({ services: ['workspaceRegistry', 'sessions'] })
     expect(routes).toEqual([])
+  })
+
+  it('路由注册后 404 兜底与 403 跨站校验仍生效', async () => {
+    const { routes } = setupCtx({})
+    const route = routes[0]
+    const forbidden = fakeResponse()
+    await route.handler({ url: '/api/im/native-status', method: 'GET', headers: { host: 'a', origin: 'http://b' } }, forbidden)
+    expect(forbidden.read().status).toBe(403)
+    const missing = fakeResponse()
+    await route.handler({ url: '/api/im/nope', method: 'GET', headers: { host: 'localhost' } }, missing)
+    expect(missing.read().status).toBe(404)
   })
 
   it('/api/im/roots 是可用的只读数据根体检（当前根必在列表里）', async () => {

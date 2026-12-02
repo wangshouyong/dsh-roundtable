@@ -15,9 +15,9 @@ import { httpNativeTransport } from '../src/client/httpStore.ts'
 
 const BASE = process.env.DSH_IM_LIVE?.trim()
 const live = BASE ? describe : describe.skip
-const ROOT = process.env.DSH_IM_LIVE_ROOT?.trim() || process.cwd()
+const ROOT = process.env.DSH_IM_LIVE_ROOT?.trim() || 'D:/new_test/team'
 /** 能力对齐报告：测试跑完把“每个能力是否真的生效”写成机器可读 JSON，而不是只有 exit code。 */
-const REPORT_PATH = process.env.DSH_IM_LIVE_REPORT?.trim() || join(process.cwd(), 'native-e2e', 'capability.json')
+const REPORT_PATH = process.env.DSH_IM_LIVE_REPORT?.trim() || 'D:/new_test/native-e2e/capability.json'
 
 const capability: Record<string, unknown> = {
   base: BASE ?? null,

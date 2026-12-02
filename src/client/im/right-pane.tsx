@@ -1,6 +1,8 @@
 /** 右栏（群）：「成员 / 任务板 / 候选 / 执行」四个 Tab 的面板。 */
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { FACT_KIND_LABEL } from '../../core/facts.ts'
+import { FACT_KIND_LABEL, isTransientClaim } from '../../core/facts.ts'
+import { markNearDuplicates } from '../../core/near-dup.ts'
+import { echoClusterKeys } from '../../core/echo.ts'
 import { CONSENSUS_STATUS_LABEL, type ConsensusState, type ConsensusStatus } from '../../core/consensus.ts'
 import type { ImService } from '../../core/im.ts'
 import type { FactKind, Thread, TurnTrace } from '../../core/types.ts'
@@ -119,6 +121,9 @@ export function ConsensusSection(props: { state: ConsensusState; latestFactSeq: 
     }).join('\n')
     return { seqs, title }
   }
+  const multiSource = state.clusters.filter((cluster) => cluster.lane !== 'D' && cluster.singleSource !== true).length
+  const singleSource = state.clusters.filter((cluster) => cluster.singleSource === true).length
+  const echoKeys = echoClusterKeys(state.sharedSources)
   return (
     <div className="consensus-section">
       <div className="pane-head">
@@ -129,6 +134,7 @@ export function ConsensusSection(props: { state: ConsensusState; latestFactSeq: 
         </div>
         <div className="pane-sub">
           {state.mode === 'new' ? '可回溯到原消息' : `来源缺口 ${state.provenance.missingFactIds.length} 条`}
+          {' · '}多源 {multiSource} / 单源 {singleSource}
           {' · '}版本 {versionLabel}
         </div>
       </div>
@@ -155,6 +161,18 @@ export function ConsensusSection(props: { state: ConsensusState; latestFactSeq: 
                     <div className="fact-actions">
                       <span className={`status-pill ${cluster.status}`}>{CONSENSUS_STATUS_LABEL[cluster.status]}</span>
                       <span className="fact-meta">{cluster.kind}</span>
+                      {cluster.singleSource ? (
+                        <span className="fact-meta" title="只有一条事实支撑：不进 prompt 权威段，等第二条独立依据">单源</span>
+                      ) : null}
+                      {cluster.claimIssues?.length ? (
+                        <span className="fact-meta" title={cluster.claimIssues.join(' / ')}>未过校验</span>
+                      ) : null}
+                      {typeof cluster.independentSources === 'number' && cluster.independentSources > 1 ? (
+                        <span className="fact-meta">{cluster.independentSources} 个独立来源</span>
+                      ) : null}
+                      {echoKeys.has(cluster.key) ? (
+                        <span className="fact-meta" title="和另一位发言人引用了同一份材料：看起来是两条依据，其实独立来源只有 1 个">同源回声</span>
+                      ) : null}
                       {source.seqs.length
                         ? <button type="button" className="link-btn" onClick={(event) => { event.stopPropagation(); jumpToSourceMessage(source.seqs[0]) }}>来源 #{source.seqs[0]}</button>
                         : null}
@@ -208,6 +226,8 @@ export function FactsBoard(props: {
   run: (fn: () => Promise<unknown> | unknown) => Promise<void>
 }) {
   const facts = props.im.factsFor(props.thread.id)
+  // 同一句的两种写法（少个标点、多一个限定词）不该被当成两条依据：标出来，不合并（合并要人判）。
+  const duplicateOf = markNearDuplicates(facts.map((fact) => ({ factId: fact.factId, kind: fact.kind, text: fact.text })))
   const groups = FACT_ORDER
     .map((kind) => ({ kind, items: facts.filter((fact) => fact.kind === kind) }))
     .filter((group) => group.items.length > 0)
@@ -259,12 +279,17 @@ export function FactsBoard(props: {
                     {typeof seq === 'number'
                       ? <button type="button" className="link-btn" onClick={(event) => { event.stopPropagation(); jumpToSourceMessage(seq) }}>来源 #{seq}</button>
                       : <span className="fact-meta">旧数据不可回溯</span>}
+                    {duplicateOf.has(fact.factId) ? <span className="fact-meta" title="和另一条事实是同一句话的不同写法">疑似重复</span> : null}
+                    {isTransientClaim(fact.text) && fact.owner !== '你' && fact.owner !== '用户'
+                      ? <span className="fact-meta" title="能力/环境自述：只归档，不进 prompt、不当约束">不进 prompt</span>
+                      : null}
                     <button
                       type="button"
                       className="link-btn"
                       onClick={(event) => { event.stopPropagation(); void props.run(() => props.im.completeFact(props.thread.id, fact.factId)) }}
+                      title={fact.kind === 'todo' ? '做完并归档' : '从群事实里停用（归档后不再注入 prompt）'}
                     >
-                      完成归档
+                      {fact.kind === 'todo' ? '完成归档' : '停用'}
                     </button>
                   </div>
                 </div>
@@ -276,6 +301,19 @@ export function FactsBoard(props: {
       </div>
       </div>
       <div className="task-pane consensus-pane">
+        <div className="pane-head">
+          <div className="pane-title">群共识</div>
+          <button
+            className="link-btn"
+            title="重算证据摘要并重新整理共识"
+            onClick={() => void props.run(async () => {
+              await props.im.refreshEvidenceFreshness(props.thread.id)
+              props.im.refreshConsensus(props.thread.id)
+            })}
+          >
+            刷新共识
+          </button>
+        </div>
         {!props.im.consensusEnabled ? (
           <div className="pane-empty">群共识已关闭（回滚开关 dsh-im:consensus=off）。</div>
         ) : consensus ? (

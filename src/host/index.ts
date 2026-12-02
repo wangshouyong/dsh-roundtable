@@ -360,6 +360,14 @@ function mountImRoutes(
         }))
         return
       }
+      if (path.endsWith('/evidence-freshness') && req.method === 'POST') {
+        const body = JSON.parse(await readBody(req)) as {
+          refs?: { kind?: string; ref?: string; sourceKey?: string }[]
+          projectRoot?: string
+        }
+        send(res, 200, await api.evidenceFreshness(body))
+        return
+      }
       if (path.endsWith('/complete') && req.method === 'POST') {
         const body = JSON.parse(await readBody(req))
         send(res, 200, await api.complete(body))
@@ -559,8 +567,9 @@ export function apply(ctx: DshCtx, config?: DshImConfig): void {
       // Web 路由挂载：各版本的就绪信号不同——0.2.0-rc.2 的 dsh-web-app 提供
       // `webRuntime`；0.2.1 起移除，改由 `webStartup`（host/port/trustedHosts）。
       // 不能把 `webRuntime` 写进唯一的 inject：cordis 对缺失服务只会一直等待，
-      // 回调永不触发，整块面板会 404（rc.3 上就是这样）。
-      // 按“新→旧→仅 webServer”三级降级；mounted 守卫保证只挂一次。
+      // 回调永不触发，整块 IM 面板会 404（rc.3 上就是这样）。
+      // 按“新→旧→仅 webServer”三级降级；mounted 守卫保证只挂一次
+      // （rc.2 上后两条会同时满足，rc.3 上第一条先满足）。
       let webMounted = false
       const mountWeb = (wctx: DshCtx): void => {
         if (webMounted) return

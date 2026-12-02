@@ -90,22 +90,30 @@ describe('事实 provenance（事件 v2）', () => {
     })
     expect(prompt).toContain('[#1]')
     expect(system).toContain('sourceSeq')
-    expect(system).toContain('没有 sourceSeq 或序号不存在的条目会被直接丢弃')
+    expect(system).toContain('最近一条消息')
   })
 
-  it('候选 sourceSeq 映射回消息；无效序号被丢弃；旧调用路径不产生 provenance', () => {
+  it('候选 sourceSeq 映射回消息；无效序号回落到最新一条并计数；旧调用路径不产生 provenance', () => {
     const messages = [message(1, 'user', '你', '补回归'), message(2, 'persona', '敏敏', '收到')]
     const candidates = parseFactCandidates(JSON.stringify([
       { kind: 'todo', text: '补回归用例', sourceSeq: 2 },
       { kind: 'decision', text: '无来源决定' },
     ]))
     expect(candidates[0].sourceSeq).toBe(2)
-    const inputs = factInputsFromCandidates(candidates, 1000, messages)
-    expect(inputs).toHaveLength(1)
+    const stats: { fellBack?: number } = {}
+    const inputs = factInputsFromCandidates(candidates, 1000, messages, stats)
+    expect(inputs).toHaveLength(2)
     expect(inputs[0].fact).toMatchObject({ sourceMessageId: 'm2', sourceMessageSeq: 2 })
+    // 没标序号的那条回落到最新消息，并且被计数（不静默）
+    expect(inputs[1].fact).toMatchObject({ sourceMessageId: 'm2', sourceMessageSeq: 2 })
+    expect(stats.fellBack).toBe(1)
 
     const bad = parseFactCandidates(JSON.stringify([{ kind: 'todo', text: '不存在序号', sourceSeq: 99 }]))
-    expect(factInputsFromCandidates(bad, 1, messages)).toEqual([])
+    const badStats: { fellBack?: number } = {}
+    const badInputs = factInputsFromCandidates(bad, 1, messages, badStats)
+    expect(badInputs).toHaveLength(1)
+    expect(badInputs[0].fact).toMatchObject({ sourceMessageSeq: 2 })
+    expect(badStats.fellBack).toBe(1)
 
     const legacy = factInputsFromCandidates(parseFactCandidates(JSON.stringify([
       { kind: 'todo', text: '旧路径事实', sourceSeq: 2 },
@@ -114,22 +122,29 @@ describe('事实 provenance（事件 v2）', () => {
     expect(legacy[0].fact.sourceMessageSeq).toBeUndefined()
   })
 
-  it('BoundModelSpeaker 只接受带有效 sourceSeq 的候选；全部无效时抛错（不静默写入）', async () => {
-    const makeSpeaker = (raw: string) => new BoundModelSpeaker({ async complete() { return raw } })
+  it('BoundModelSpeaker 抽不到东西时重试一次，仍不行就返回空（不抛错、不静默写）', async () => {
+    let calls = 0
+    const makeSpeaker = (raw: string) => new BoundModelSpeaker({
+      async complete() { calls += 1; return raw },
+    })
     const req = {
       thread: threadFixture(),
       messages: [message(1, 'user', '你', '补回归用例定下来了'), message(2, 'persona', '敏敏', '收到')],
       persona: personaFixture(),
     }
+    calls = 0
     const partial = await makeSpeaker(JSON.stringify([
       { kind: 'todo', text: '带来源', sourceSeq: 1 },
       { kind: 'decision', text: '没来源' },
     ])).extractFacts(req as never)
-    expect(partial).toHaveLength(1)
+    expect(partial).toHaveLength(2)
     expect(partial[0].fact).toMatchObject({ sourceMessageId: 'm1', sourceMessageSeq: 1 })
+    expect(calls).toBe(1)
 
-    await expect(makeSpeaker(JSON.stringify([{ kind: 'todo', text: '全无来源' }])).extractFacts(req as never))
-      .rejects.toThrow('sourceSeq')
+    calls = 0
+    const empty = await makeSpeaker('我不会按格式输出').extractFacts(req as never)
+    expect(empty).toEqual([])
+    expect(calls).toBe(2)
   })
 
   it('ImService 抽取事实带 provenance，saveState → loadState 后仍在（事件投影）', async () => {

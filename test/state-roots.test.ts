@@ -103,7 +103,7 @@ describe('数据根体检（state-roots）', () => {
 
   it('rootKey 在 Windows 上折叠大小写，路径去尾斜杠', () => {
     if (process.platform !== 'win32') return
-    expect(rootKey('D:\\Work\\Team\\')).toBe(rootKey('d:/work/team'))
+    expect(rootKey('D:\\New_Test\\Team\\')).toBe(rootKey('d:/new_test/team'))
   })
 
   it('记住用过的数据根：最近用的排最前、去重、坏文件当空处理，且永不抛', async () => {

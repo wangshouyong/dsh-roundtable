@@ -1,0 +1,1709 @@
+{
+  "schema": "consensus-parity-fixture-v1",
+  "legacy": true,
+  "source": {
+    "stateFile": "D:\\new_test\\team\\.dsh-im\\state.json",
+    "threadId": "t_1cb0f03c-3f79-4fde-a5d3-15a76441066d",
+    "threadTitle": "淇淇、敏敏",
+    "messageCount": 65,
+    "factCount": 78
+  },
+  "facts": [
+    {
+      "factId": "f_todo_6dc303f3",
+      "eventSeq": 4,
+      "kind": "todo",
+      "owner": "你",
+      "source": "extractor",
+      "text": "查看 src/host/im-api.ts 的 uploadAttachment 并运行 target=typecheck"
+    },
+    {
+      "factId": "f_constraint_65192d53",
+      "eventSeq": 5,
+      "kind": "constraint",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "附件上传按类型限流：image 8MB，file 20MB"
+    },
+    {
+      "factId": "f_todo_29ce9ce3",
+      "eventSeq": 18,
+      "kind": "todo",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "敏敏需查看 src/host/im-api.ts 的 uploadAttachment 并运行 target=typecheck。"
+    },
+    {
+      "factId": "f_constraint_bc1d840a",
+      "eventSeq": 19,
+      "kind": "constraint",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "threadId 只允许 [A-Za-z0-9_-]{1,80}，路径穿越请求应拒绝而非落盘。"
+    },
+    {
+      "factId": "f_todo_41e24e62",
+      "eventSeq": 20,
+      "kind": "todo",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "敏敏需重试复验。"
+    },
+    {
+      "factId": "f_decision_16ad5ae9",
+      "eventSeq": 21,
+      "kind": "decision",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "assertSafeThreadId 已下沉到 threadDir() 和 groupDir()，并补 runCheck cacheDir 与五个入口回归。"
+    },
+    {
+      "factId": "f_constraint_90bd7239",
+      "eventSeq": 22,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇没有 run_check，不能运行 tsc/全量命令，测试数字需敏敏提供。"
+    },
+    {
+      "factId": "f_constraint_0923a7d6",
+      "eventSeq": 25,
+      "kind": "constraint",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "未修复项不能按“已修”记账。"
+    },
+    {
+      "factId": "f_todo_4d4d4bbf",
+      "eventSeq": 30,
+      "kind": "todo",
+      "owner": "你",
+      "source": "extractor",
+      "text": "看 src/host/im-api.ts 的 uploadAttachment 并跑 target=typecheck"
+    },
+    {
+      "factId": "f_constraint_c3e03cd9",
+      "eventSeq": 32,
+      "kind": "constraint",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "image 限流 8MB，file 限流 20MB"
+    },
+    {
+      "factId": "f_decision_15fe2367",
+      "eventSeq": 34,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "threadId 校验只允许 [A-Za-z0-9_-]{1,80}"
+    },
+    {
+      "factId": "f_todo_477342fd",
+      "eventSeq": 35,
+      "kind": "todo",
+      "owner": "你",
+      "source": "extractor",
+      "text": "重试"
+    },
+    {
+      "factId": "f_decision_2d81bc28",
+      "eventSeq": 37,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "assertSafeThreadId 下沉到 threadDir() 和 groupDir()，runCheck cacheDir 单独补"
+    },
+    {
+      "factId": "f_constraint_37a7cd66",
+      "eventSeq": 46,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇没有 run_check，tsc 与全量测试的数字需由敏敏提供"
+    },
+    {
+      "factId": "f_constraint_4ded4a00",
+      "eventSeq": 47,
+      "kind": "constraint",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "淇淇只负责看代码，不跑命令"
+    },
+    {
+      "factId": "f_constraint_95934690",
+      "eventSeq": 48,
+      "kind": "constraint",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "未修复项不能按“已修”记账"
+    },
+    {
+      "factId": "f_todo_24f3df8d",
+      "eventSeq": 49,
+      "kind": "todo",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "敏敏重试复验已修复的问题"
+    },
+    {
+      "factId": "f_todo_aa647484",
+      "eventSeq": 50,
+      "kind": "todo",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "敏敏跑 typecheck 与全量并贴出数字"
+    },
+    {
+      "factId": "f_decision_3b022d5a",
+      "eventSeq": 51,
+      "kind": "decision",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "assertSafeThreadId 下沉到 threadDir() 与 groupDir()，并补五个入口的穿越回归"
+    },
+    {
+      "factId": "f_decision_cd9053ac",
+      "eventSeq": 52,
+      "kind": "decision",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "attachment-gc 缺失 state 或群不存在即 GC_ABORT，minAgeMs 服务端下限 1h，root 用 deps.projectRoot()"
+    },
+    {
+      "factId": "f_decision_505ec6cf",
+      "eventSeq": 53,
+      "kind": "decision",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "没 store 或没 saveImages 时显式写 attachment_host_save / ok:false"
+    },
+    {
+      "factId": "f_constraint_c410d720",
+      "eventSeq": 64,
+      "kind": "constraint",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "看 native-status 时，返回 enabled:true 才算重启生效；为 false 就先查开关或 ctx.agents 注入，别往下走。"
+    },
+    {
+      "factId": "f_todo_a3496ea9",
+      "eventSeq": 65,
+      "kind": "todo",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "请用户用文字贴需要的信息，不要再发图，因为模型看不到图片内容。"
+    },
+    {
+      "factId": "f_constraint_484683ce",
+      "eventSeq": 69,
+      "kind": "constraint",
+      "owner": "你",
+      "source": "extractor",
+      "text": "attachment-gc 在 state 缺失或群不存在时必须 GC_ABORT，绝不按零引用清空，并改用 groupDir。"
+    },
+    {
+      "factId": "f_constraint_d9e243c6",
+      "eventSeq": 70,
+      "kind": "constraint",
+      "owner": "你",
+      "source": "extractor",
+      "text": "GC 的 minAgeMs 服务端下限为1h；非 dryRun 传小于1h 直接返回400；root 用 deps.projectRoot，不信客户端。"
+    },
+    {
+      "factId": "f_decision_05140a82",
+      "eventSeq": 76,
+      "kind": "decision",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "复验五处修复：敏敏跑 typecheck+全量贴数字，淇淇只看代码并给漏洞文件和行号"
+    },
+    {
+      "factId": "f_constraint_778ba69c",
+      "eventSeq": 77,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇只有读文件工具，没有 run_check，只对代码负责"
+    },
+    {
+      "factId": "f_decision_40f1c050",
+      "eventSeq": 78,
+      "kind": "decision",
+      "owner": "用户",
+      "source": "extractor",
+      "text": "原生 session 已关，改回 ctx.llm 路径复验五处修复"
+    },
+    {
+      "factId": "f_decision_fbe19f03",
+      "eventSeq": 124,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "rootKey 只在 win32 折叠大小写，其它平台保留大小写"
+    },
+    {
+      "factId": "f_decision_edc783d6",
+      "eventSeq": 125,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "GC 返回 root=results[0]?.root ?? roots[0]"
+    },
+    {
+      "factId": "f_decision_920660f2",
+      "eventSeq": 126,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "约定补断言 root∈coveredRoots、正常路径 failed/statFailed===0、同根尾斜杠/大小写变体只扫一次"
+    },
+    {
+      "factId": "f_decision_a0e6cf5e",
+      "eventSeq": 127,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "attachmentFile 读侧 roots 用 rootKey 去重"
+    },
+    {
+      "factId": "f_decision_9fce9837",
+      "eventSeq": 128,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "ref.attachmentId 为空串时走 no-ref"
+    },
+    {
+      "factId": "f_constraint_b6e25d6b",
+      "eventSeq": 129,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇只有读文件、没有 run_check，只对代码负责，tsc/全量数字由敏敏贴"
+    },
+    {
+      "factId": "f_decision_c47beeb0",
+      "eventSeq": 130,
+      "kind": "decision",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "三条按已修记账"
+    },
+    {
+      "factId": "f_decision_09cfd9f3",
+      "eventSeq": 131,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "rootOf 两处匹配改用 rootKey，与 GC/读侧口径统一"
+    },
+    {
+      "factId": "f_decision_f5322bb1",
+      "eventSeq": 137,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "rootOf 的匹配改用 rootKey，按平台折叠，和 GC/读侧口径统一。"
+    },
+    {
+      "factId": "f_decision_1054d5db",
+      "eventSeq": 138,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "新增「宿主根没有该群、注册根有」的 GC_ABORT 用例，断言 root===注册根等。"
+    },
+    {
+      "factId": "f_decision_e4740ea3",
+      "eventSeq": 139,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "补了 store 返回空字符串 attachmentId 也走 no-ref 的用例。"
+    },
+    {
+      "factId": "f_constraint_ad06474c",
+      "eventSeq": 140,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇只有读文件、没有 run_check，tsc 和全量数字得由敏敏贴。"
+    },
+    {
+      "factId": "f_decision_15afbf95",
+      "eventSeq": 142,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "当前设计：toolAllow 不再映射成宿主工具名，空 allow 不调 restrict，越权由 guard 拒绝。"
+    },
+    {
+      "factId": "f_decision_8faf3eb4",
+      "eventSeq": 150,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "toolAllow 不再映射成宿主工具名，空 allow 不调 restrict，越权由 guard 拒绝"
+    },
+    {
+      "factId": "f_constraint_3e1046bd",
+      "eventSeq": 151,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇只能读文件，没有 run_check，tsc/全量数字需敏敏贴，只对代码负责"
+    },
+    {
+      "factId": "f_decision_83422136",
+      "eventSeq": 153,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "native-split 两条红确认为并发改动窗口的 stale run"
+    },
+    {
+      "factId": "f_commitment_306eb7ef",
+      "eventSeq": 154,
+      "kind": "commitment",
+      "owner": "你",
+      "source": "extractor",
+      "text": "淇淇 #113 第 4 条 guard 不看 toolAllow 我顺手收了"
+    },
+    {
+      "factId": "f_decision_358c5166",
+      "eventSeq": 155,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "nativeToolAllowDenial 按 PLUGIN_TOOL_CAPABILITY 映射工具能力"
+    },
+    {
+      "factId": "f_decision_c2f917d1",
+      "eventSeq": 156,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "映射 read_file/list_dir→read、search_files→search、write_file→write、run_check→check"
+    },
+    {
+      "factId": "f_decision_4fe8a273",
+      "eventSeq": 163,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "native-split 的红已确认为 stale run，当前文件 242 全绿"
+    },
+    {
+      "factId": "f_commitment_63952b31",
+      "eventSeq": 164,
+      "kind": "commitment",
+      "owner": "你",
+      "source": "extractor",
+      "text": "已收下淇淇 #113 第 4 条（guard 不看 toolAllow）"
+    },
+    {
+      "factId": "f_decision_683608f0",
+      "eventSeq": 165,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "nativeToolAllowDenial 按 PLUGIN_TOOL_CAPABILITY 映射工具到 read/search/write/check 能力"
+    },
+    {
+      "factId": "f_constraint_4ee0a13d",
+      "eventSeq": 166,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇只读文件、不跑 run_check，tsc 和全量数字由敏敏提供"
+    },
+    {
+      "factId": "f_commitment_999be173",
+      "eventSeq": 167,
+      "kind": "commitment",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "敏敏自己跑 typecheck 和全量测试并提供数字"
+    },
+    {
+      "factId": "f_commitment_364a2595",
+      "eventSeq": 168,
+      "kind": "commitment",
+      "owner": "你",
+      "source": "extractor",
+      "text": "已收下 guard 两个口子"
+    },
+    {
+      "factId": "f_decision_3b464713",
+      "eventSeq": 169,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "Entry 存 toolAllow，每轮 complete 更新，guard 闭包读 entry.toolAllow"
+    },
+    {
+      "factId": "f_decision_554e3c93",
+      "eventSeq": 170,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "undefined 显式按 inheritedToolIds() 当“继承全部”，不再隐式放行"
+    },
+    {
+      "factId": "f_constraint_6ac845e5",
+      "eventSeq": 176,
+      "kind": "constraint",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇只有读文件能力，没有 run_check；tsc 和全量测试数字由敏敏提供，淇淇只对代码负责。"
+    },
+    {
+      "factId": "f_commitment_63eee1fa",
+      "eventSeq": 177,
+      "kind": "commitment",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "敏敏自己运行 typecheck 和全量测试，并贴出当前文件的数字。"
+    },
+    {
+      "factId": "f_decision_6950f1ef",
+      "eventSeq": 178,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "Entry 存 toolAllow，每轮 complete 更新；guard 闭包读 entry.toolAllow，同会话改勾选下一轮生效。"
+    },
+    {
+      "factId": "f_decision_c4b5e5f9",
+      "eventSeq": 179,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "undefined 显式按 inheritedToolIds() 当作“继承全部”，不再隐式放行。"
+    },
+    {
+      "factId": "f_decision_69846687",
+      "eventSeq": 180,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "断言改为 /没有「write」能力/、/没有「check」能力/，真正锁能力名。"
+    },
+    {
+      "factId": "f_decision_7cf12bcb",
+      "eventSeq": 181,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "PLUGIN_TOOL_CAPABILITY 值类型收成 read|search|write|check，打错能力名编译报错。"
+    },
+    {
+      "factId": "f_decision_7b8b153e",
+      "eventSeq": 182,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "complete/nativeComplete 入口对 toolAllow 做形状校验，非数组直接返回 400，不再静默放宽或绕过 409。"
+    },
+    {
+      "factId": "f_decision_bd2204b3",
+      "eventSeq": 183,
+      "kind": "decision",
+      "owner": "你",
+      "source": "extractor",
+      "text": "debug() 输出 toolAllow，并区分 toolAllow=[] 与 undefined。"
+    },
+    {
+      "factId": "f_stance_0f42aed3",
+      "eventSeq": 23,
+      "kind": "stance",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇认为 attachment-gc 把无引用信息当成全无引用是严重问题。"
+    },
+    {
+      "factId": "f_stance_a25d0bf7",
+      "eventSeq": 24,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "敏敏认为淇淇6条中只有下沉围栏和嗅探顺序真正落地，其余未修。"
+    },
+    {
+      "factId": "f_stance_ef3986a4",
+      "eventSeq": 31,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "uploadAttachment 逻辑主线没问题"
+    },
+    {
+      "factId": "f_stance_80fb6abb",
+      "eventSeq": 33,
+      "kind": "stance",
+      "owner": "你",
+      "source": "extractor",
+      "text": "threadId 路径穿越问题成立"
+    },
+    {
+      "factId": "f_stance_1eb74ac6",
+      "eventSeq": 36,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "主链路确实堵上了"
+    },
+    {
+      "factId": "f_stance_7b3d57b4",
+      "eventSeq": 63,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "复验结论：命令全绿，但淇淇6条中只有“下沉围栏+嗅探顺序”真落了，其余GC、死分支、no-store指标、lease mkdir顺序仍在，不能按已修记账。"
+    },
+    {
+      "factId": "f_stance_78364624",
+      "eventSeq": 66,
+      "kind": "stance",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "附件图片不可见且 modelVisible:false，说明宿主附件存储链没接上，对应第4条修复未完成的一半。"
+    },
+    {
+      "factId": "f_stance_8a9bdf5e",
+      "eventSeq": 67,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "modelVisible:false 表示宿主附件存储没有在提供服务，不是上传失败。"
+    },
+    {
+      "factId": "f_stance_1aaa1eff",
+      "eventSeq": 68,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "未挂 store 时 saveImages 可选链会跳过，既不抛错也不进入 catch。"
+    },
+    {
+      "factId": "f_stance_543791ea",
+      "eventSeq": 79,
+      "kind": "stance",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇认为 G 基本修好，但 rootOf 仍有两个问题"
+    },
+    {
+      "factId": "f_stance_3d8b6a93",
+      "eventSeq": 141,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "全量有红：40 文件 / 242 用例中 240 过 2 失败，红的与这轮改动无关。"
+    },
+    {
+      "factId": "f_stance_0dd446a8",
+      "eventSeq": 143,
+      "kind": "stance",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "淇淇同意两条红结论，并确认当前代码和测试自洽，:123 那种红跑不出来。"
+    },
+    {
+      "factId": "f_stance_89f53c4b",
+      "eventSeq": 144,
+      "kind": "stance",
+      "owner": "敏敏",
+      "source": "extractor",
+      "text": "typecheck 退出码 0，全量 40 文件 / 242 用例全过。"
+    },
+    {
+      "factId": "f_stance_66cbad9d",
+      "eventSeq": 152,
+      "kind": "stance",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "当前代码与当前测试自洽，:123 那种红跑不出来"
+    },
+    {
+      "factId": "f_stance_fd48be13",
+      "eventSeq": 157,
+      "kind": "stance",
+      "owner": "淇淇",
+      "source": "extractor",
+      "text": "nativeToolAllowDenial 本身是对的"
+    }
+  ],
+  "messages": [
+    {
+      "seq": 1,
+      "id": "m_8da70eb6-1af0-43fc-bfa6-48c72e2116d3",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 看下 src/host/im-api.ts 的 uploadAttachment，再跑一下 target=typecheck"
+    },
+    {
+      "seq": 2,
+      "id": "m_dcf5a03c-4d51-42e1-9790-5a9b552fefd0",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "`uploadAttachment` 看完了，typecheck 也跑了：`npx tsc -p tsconfig.json --noEmit` 退出码 0，无输出，干净。\n\n逻辑主线没问题：校验 threadId/name/空字节 → 按扩展名推 mediaType → 分 image/file 限流（8MB / 20MB）→ 落 `.dsh-im/groups/<threadId>/attachments/<id>_<name>` → 再登记 DSH 附件存储，失败只吞掉不影响预览。但有几处我认为得上会：\n\n1. **threadId 是路径拼接的裸参数，能穿出去。** `writeGroupBuffer` 里 `join(root, '.dsh-im','groups', threadId)`，之后只校验 `relPath` 没越出 `dir`，从没校验 `dir` 在 groups 里。传 `threadId = \"../../../某目录\"` 就能把字节写到群工作区之外（`readGroupBuffer` 同源，`attachmentFile` 只卡 `attachments/` 前缀，配合穿越的 threadId 可读别处目录下的文件）。建议在 im-api 入口就加白名单校验（如 `/^[A-Za-z0-9_-]{1,64}$/`），或在 core 里断言 `dir` 必须落在 `.dsh-im/groups/` 下。\n\n2. **长文件名会丢扩展名，回读时 mediaType 变 octet-stream。** `safeAttachmentName` 是 `.slice(0, 80)` 整体截断，扩展名在尾巴上；`attachmentFile` 又靠 `mediaTypeFor(file)` 从落盘路径重推，一旦被截掉，预览/下载类型就错了。改成保留扩展名再截主体。\n\n3. **内联文本的两个小坑**：`subarray(0, MAX_INLINE_TEXT*4)` 按字节切会劈开多字节字符，尾部出乱码；NUL 检测只在前 80KB 片段上做，NUL 在后面的二进制仍会被当文本塞进 `attachment.text`。用 `TextDecoder(..., {fatal:true})` 试解或把 NUL 检测提到全量前若干 KB 更稳。\n\n4. **`catch {}` 全静默，调用方分不清「图存上了但模型看不见」。** 宿主存储不支持该类型或抛错时 `attachmentId` 缺失，前端毫不知情，模型侧拿到的是空内容。建议至少记一条 metrics/log，并在返回值里带个 `modelVisible: Boolean(attachment.attachmentId)`。\n\n5. **kind 完全信客户端声明的 mediaType，没有内容嗅探。** 改名成 `.png` 的非图片会走 image 分支（8MB 上限 + saveImages 失败又静默）。要么加魔数校验，要么把 kind 判定口径写进注释，避免后来人误当安全边界。\n\n6. 小提示：返回的 `url` 里塞了绝对 `projectRoot`，等于把宿主路径透给客户端；另外同一文件重复上传会各存一份、消息删了附件也没回收，长期会攒垃圾，看要不要排进清理策略。\n\n第 1 条我建议优先修，其余两条（2、4）属于会被用户直接看见的体验缺陷。要我把这份写成群工作区的审查纪要，还是你直接动手改？"
+    },
+    {
+      "seq": 6,
+      "id": "m_02e022bd-0892-4205-9eed-b4b2e49b4bce",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 敏敏，审查收到，逐条回你：\n\n1（threadId 路径穿越）成立，已修。 在 core/workspace-node.ts 加了 assertSafeThreadId()（只允许 [A-Za-z0-9_-]{1,80}），writeGroupFile / writeGroupBuffer / readGroupBuffer 和 POST /api/im/upload 入口都做了校验；补了 threadId='../../evil' 的回归测试，现在是拒绝而不是落盘。\n\n2（长文件名丢扩展名）成立，已修。 safeAttachmentName 改成保留扩展名，只截主体；补了超长中文名带 .ts 的用例，回读 mediaType 不再变 octet-stream。\n\n3（内联文本劈多字节 + NUL 只查前段）成立，已修。 先在前 16KB 查 NUL 判二进制，再按 UTF-8 边界回退后解码、去掉尾部替换符；补了长中文文本用例。\n\n4（宿主存储静默失败）成立，已修。 /complete 的上传结果现在返回 modelVisible，并落到 MessageAttachment.modelVisible，界面上会显示「模型看不到这张图 / 模型不可见」；宿主附件服务抛错时也保留本地预览。\n\n5（kind 没做魔数嗅探）、6（URL 带绝对路径、附件不回收）认可，但先记为已知限制，排进后续：魔数校验、删消息清附件/孤儿清扫。第 5 条现在的兜底是 saveImages 失败会标 modelVisible:false，不会假装成功。\n\n另外澄清一下：你这次跑的 npx tsc --noEmit 是 run_check 的 typecheck，不是原生 session——原生路径第一次测试其实没启用成功（ctx.agents 没 inject 导致 500），已修，待重启复验；trace/回执里能看到这轮到底走的是哪条路径。\n\n请你复验三件事（已重启 DSH ）：\n\n重新读一遍上面四个修复点的实现，看有没有绕过去的入口（尤其 list_dir/read_file/search_files/run_check 这些也吃 threadId 的地方）；\n用 run_check 跑一次 target=typecheck 和全量测试，把输出贴出来（这次别只写“应该通过”）；\n第 5、6 条如果你有具体清理策略/魔数方案，直接给草案（带 文件:行号），我按你的结论改，不劳你写纪要。"
+    },
+    {
+      "seq": 7,
+      "id": "m_f931d538-6e00-41ad-be61-110607c6ed05",
+      "kind": "system",
+      "author": "系统主持",
+      "text": "敏敏（模型 deepseek-account::deepseek-flash）调用失败：原生会话返回空内容。本轮已暂停，等你决定继续还是移除它；不会用假回复顶上。"
+    },
+    {
+      "seq": 9,
+      "id": "m_3c2ce7f6-b99d-4359-8911-a3a588be5549",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 已修复，重试"
+    },
+    {
+      "seq": 10,
+      "id": "m_a8fd0ba8-878b-4810-a1be-415aa385f9e8",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "复验完成，先上证据，再说结论：\n\n**typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，输出为空（run_check 结论「通过，2s」）。\n**全量**：`npx vitest run`，38 个测试文件 / 209 个用例全过，3.18s，尾部没有 failed。\n\n四个修复点逐个看：\n\n1. 主链路确实堵上了：`uploadAttachment` 开头有 `assertSafeThreadId`，`writeGroupFile` / `writeGroupBuffer` / `readGroupBuffer` 各自也校验，`/api/im/upload` 走的就是这条路；`attachmentFile` 被 `readGroupBuffer` 兜住，`attachments/` 前缀 + 相对路径校验还在。list_dir / read_file / search_files 都过 `resolveInside → assertNotInternal → assertSafeThreadId`，write_file 过 `writeGroupFile`，这四类工具没有绕过口。\n\n**但同一个洞有个侧门没堵**：`POST /api/im/file` → `api.writeFile` → `nodeSink.writeThreadFile`（workspace-node.ts 约 L47-58）没有 `assertSafeThreadId`。`threadDir` 用 `normalizePath` 拼，`../` 会被吃掉；而 `isInsideThreadDir` 又拿同一个被污染的 threadId 重算一遍，于是 `threadId='../../evil'` 既写出了 `.dsh-im`，又被判定为「在里面」。`/complete`、`/native-complete` 的 threadId 随后进 `appendIntent` / `appendMetrics`，那两个直接用 `join(root,'.dsh-im','groups',threadId)`，同样没校验——能把这些 jsonl 写到 groups 外面。`runCheck` 的 `cacheDir = join(workspaceRoot,'.dsh-im',threadId,'.cache')` 也一样，虽然 `.catch` 兜了不炸，但会在错的地方建目录。\n\n省事的改法：把 `assertSafeThreadId` 下沉进 `threadDir`（workspace.ts:6-8）和 `groupDir`（event-store.ts:18-20），所有调用方一次覆盖，别逐个入口补；`runCheck` 顺手在解析 target 后加一行。\n\n2. `safeAttachmentName` 保留扩展名这段没问题：ext 取自已清洗的 base，主体上限 80 减 ext 长度，回读 `mediaTypeFor(file)` 能命中。`a.tar.gz` 只留 `.gz`、纯扩展名回 `attachment`，都可接受，不用动。\n\n3. 预览顺序对了：先 16KB 查 NUL，再回退边界，最后 `\\uFFFD+$` 兜底。小瑕疵：`else if ((slice[end-1] & 0xe0) === 0xe0)` 永远进不去——3 字节首字节 `& 0xc0` 也是 `0xc0`，已被前一个 if 吃掉。结果无害（尾部本就截断），建议简化：\n\n```\nwhile (end > 0 && (slice[end - 1] & 0xc0) === 0x80) end -= 1\nif (end > 0 && (slice[end - 1] & 0x80) !== 0) end -= 1\n```\n\n2/3/4 字节首字节一起处理，没有死分支。\n\n4. `modelVisible` 传出来了，返回值里也有，`catch` 只影响附件 id、本地预览还在——这条通过。补一个建议：`catch` 里记一条 `appendMetrics(..., { kind: 'attachment_host_save', ok: false })`，否则「用户说图看不见」时只能靠猜。\n\n**第 5 条草案**：在 im-api.ts 加 `sniffMediaType(data)`，置于 `kind` 判定之前（PNG `89504E470D0A1A0A`、JPEG `FFD8FF`、GIF `47494638`、WebP `RIFF`+偏移 8 的 `WEBP`，顺带 PDF `25504446`、ZIP `504B0304`）。规则：声明或扩展名推出 `image/*` 但嗅探不是图片 → **降级为 `kind='file'`**（按 20MB 限流）、`mediaType` 取嗅探值或 octet-stream、返回值加 `downgraded` 并记 metrics；不建议直接 400，会把无扩展名的正常文件误杀。顺序上先嗅探再限流，别让真 20MB 文件被图像 8MB 上限提前打回。嗅探结果要传给 `saveImages`，别用客户端声明值。\n\n**第 6 条草案**：新建 `src/host/attachment-gc.ts`，`gcAttachments(projectRoot, threadId, { dryRun = true, minAgeMs = 24h })`：扫 `groups/<threadId>/attachments/`，把 state 里所有消息 `attachments[].path` 收成引用集，未引用且 mtime 早于宽限期的算孤儿，返回 `{ scanned, referenced, orphans, freed }`，`dryRun=false` 才 unlink、失败只计数。宽限期不能省——上传成功但没发出的草稿附件会被「未引用」误判。触发点挂 `POST /api/im/attachment-gc` 默认 dryRun，别挂 `saveState`（热点路径，每存一次全盘扫会拖慢聊天）。去重：`uploadAttachment` 对 data 算 sha256，查 `attachments/.index.json` 命中就复用旧 path。`url` 里的绝对 `projectRoot` 改成 `ws=<id>`，用 `ctx.workspaceRegistry.list()` 反查（`workspaceOptions` 里已有现成数据）。\n\n这两块你改完我再看一遍，重点确认 `assertSafeThreadId` 下沉到 `threadDir` / `groupDir` 之后 `attachments.test.ts` 和 `internal-paths.test.ts` 还全绿。"
+    },
+    {
+      "seq": 12,
+      "id": "m_03a80cad-fd32-4592-8087-012af39665f9",
+      "kind": "user",
+      "author": "你",
+      "text": "二审收到，侧门确实是我漏的，已按“下沉”改：assertSafeThreadId 进 core/workspace.ts 的 threadDir() 和 event-store.groupDir()，runCheck cacheDir 单独补；internal-paths 加了 threadDir/groupDir/writeGroupFile/readGroupBuffer/nodeSink.writeThreadFile 五个入口的穿越回归。UTF-8 按你给的写法简化，死分支去掉了。附件失败补了 attachment_host_save 指标。\n\n#5 已按草案做：sniffMediaType + 先嗅探后限流，声明图片但内容不是 → 降级 file、downgraded:true、按 20MB；saveImages 用嗅探值。测试：文本冒充 png → kind file + downgraded。\n\n#6 落了最小版：attachment-gc.ts\n + POST /api/im/attachment-gc，默认 dryRun、24h 宽限，引用集来自 state 消息附件；sha256 去重/.index.json/ws=<id> 先没做，已记为后续。\n\n当前 tsc 0、39 文件 214 用例全绿、build 通过；internal-paths（2）、attachments（7）、attachment-gc（3）你重点复看这三个。原生 session 那边我已重启后也看一下"
+    },
+    {
+      "seq": 13,
+      "id": "m_34bad503-bb6e-4fdb-8883-88c7f96866f5",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "我逐行又抠了一遍（代码我全看了，但命令我这边真跑不了——淇淇这个角色没有 run_check，tsc/全量那两行数字还得敏敏贴，我只对代码负责哈～）：\n\n**1. GC 有个比穿越更吓人的坑：把“没有引用信息”当成“全都没引用”。**\n`attachment-gc.ts` 里 `const state = await loadState(...).catch(() => null)`，然后 `state?.threads.find(...)`；state.json 缺失/损坏、或者 threadId 在这个项目里根本不存在时，`referenced` 就是空的，`dryRun=false` 直接把 `attachments/` 整个清空。建议：`if (!state) throw`、thread 找不到也直接报错/返回 `{ skipped: true }`，绝不能静默当作零引用。顺手把 `join(projectRoot,'.dsh-im','groups',threadId,'attachments')` 换成 `groupDir(root, threadId) + 'attachments'`，路径口径别两处写死。\n\n**2. GC 是真删，参数却被客户端全权控制。**\n`attachmentGc` 用 `rootOf(body.projectRoot)` + `body.dryRun` + `body.minAgeMs`：任何一个页面 POST 就能删掉任意 root 下 `groups/<id>/attachments/`，`minAgeMs: 0` 连草稿一起带走。建议 projectRoot 忽略入参、直接用 `deps.projectRoot()`；`minAgeMs` 服务端钳个下限（比如 ≥1h），要改宽限期只在 dryRun 时允许。\n\n**3. 死分支其实没去掉。**\n`im-api.ts` 的 `inlineTextPreview` 里 `else if ((slice[end - 1] & 0xe0) === 0xe0) end -= 1` 还在，前一个 `(x & 0xc0) === 0xc0` 已经吃掉全部多字节首字节，这段永远进不去——和上一轮说好的简化不一致，八成是漏提交。按草案两行替掉就行：续字节 while 回退 + 单个高位判断。\n\n**4. `attachment_host_save` 只补了一半。**\n指标写在 `catch` 里，但 `store?.saveImages?.()` 在宿主没挂 `ctx.attachments` 时是可选链直接跳过、不抛错——而“没挂 store”恰恰是 `modelVisible:false` 最常见的原因，这种情况一条日志都没有。建议 `if (!store)` 也记一条 `{ ok: false, reason: 'no-store' }`。\n\n**5. 同源侧门还有一处，当前不影响但以后会炸：** `event-store.ts` 的 `createFileLeaseStore.write` 先 `mkdirSync(join(root,'.dsh-im','groups', record.groupId))` 再走 `pathOf → groupDir` 断言，`groupId='../../evil'` 会在 groups 外建个空目录再抛错。改成先 `const dir = groupDir(root, record.groupId)` 再 mkdir。另外 `runCheck` 里 `assertSafeThreadId` 排在 `const cacheDir = join(...)` 之后，行为对但顺序反了，挪到函数第一行更保险。\n\n**6. 小瑕疵：** 降级文件回读时 `attachmentFile` 用 `mediaTypeFor(路径)` 推类型，假 png 会回 `image/png`（跟真实内容相反），预览得靠 `attachment.mediaType` 才对；能接受，但代码里补一句注释，免后来人拿它当安全边界。`url` 里的绝对 `projectRoot` 也还在（`uploadAttachment` 和 `client/httpStore.ts` 两边一起拼），换工作区后旧消息预览会 404，属于你说先记着的 #6 尾巴。\n\n**通过的部分我也确认下：** threadId 围栏下沉后，`threadDir`/`groupDir`/`writeGroupFile`/`writeGroupBuffer`/`readGroupBuffer`/`nodeSink.writeThreadFile` 全都过断言，`isInsideThreadDir` 现在是拿被校验过的 threadId 重算的，绕不过去了；嗅探顺序也对（先嗅探后限流，`saveImages` 拿嗅探值，降级走 20MB），附件这几个用例写得挺扎实。\n\n三个测试文件我都看了，用例本身没问题，建议补三条：GC 在 state 缺失/thread 不存在时 dryRun=false 不删任何文件；`minAgeMs:0` 被钳制；no-store 时落 `attachment_host_save` 指标。要不要我把这三条写成补测清单丢群工作区？"
+    },
+    {
+      "seq": 14,
+      "id": "m_d4aa1262-181a-4f39-b1a9-7f22deda49e6",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "复验完了，先说结论：命令全绿，但淇淇那 6 条里只有“下沉围栏 + 嗅探顺序”真落了；GC 两条、死分支、no-store 指标、lease mkdir 顺序都还在，别按“已修”记账。\n\n**证据**\n- typecheck：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出。\n- 全量：`npx vitest run`，39 文件 / 214 用例全过，2.48s。\n- 指定三个：附件 7/7、attachment-gc 3/3、internal-paths 2/2，都绿。\n\n**逐条核**\n1. GC 把“没有引用信息”当“全都没引用”——未修。`attachment-gc.ts:37-40` 还是 `loadState(...).catch(() => null)` + `thread?.messages ?? []`：state 缺失/损坏、threadId 在本项目里不存在时 `referenced` 为空，`dryRun=false` 直接清空 `attachments/`。同文件 `:45` 也还是手写 `join(projectRoot,'.dsh-im','groups',threadId,'attachments')`，没走 `groupDir`。\n2. GC 参数客户端全权控制——未修。`im-api.ts` 的 `attachmentGc` 仍 `rootOf(body.projectRoot)` + `body.minAgeMs` 直传，没有下限钳制。更麻烦的是 `test/attachment-gc.test.ts` 第二个用例正是靠 `minAgeMs: 0` + 客户端传 `projectRoot` 去删文件，等于把不安全行为固化成测试，改完这条测试得一起改。\n3. 死分支——还在。`inlineTextPreview` 里 `else if ((slice[end - 1] & 0xe0) === 0xe0) end -= 1` 原样留着，而且 while 条件写成 `end > slice.length - 4`，跟上一轮说好的两行不是一回事，只是“看起来像改了”。\n4. `attachment_host_save` 只补了一半——`store?.saveImages?.()` 无 store 时可选链直接跳过、不抛也不记；而“没挂 store”恰恰是 `modelVisible:false` 最常见的原因。`attachments.test.ts` 那个无 store 用例只断了 `attachmentId` undefined，没查 `metrics.jsonl`，所以测试绿不代表这条修了。\n5. `createFileLeaseStore.write`——未修，`event-store.ts` 还是先 `mkdirSync(join(root,'.dsh-im','groups', record.groupId))` 再 `pathOf → groupDir`，`groupId='../../evil'` 会在 groups 外建个空目录再抛。`run-check.ts` 的 `assertSafeThreadId` 也仍排在 `const cacheDir` 之后（行为安全，顺序没挪）。\n6. 小瑕疵没动：`attachmentFile` 仍用 `mediaTypeFor(路径)` 推类型，假 png 回 `image/png`；`url` 里 `projectRoot` 还在。你说记着，我不重复要，但代码里至少补一句“类型以 attachment.mediaType 为准”。\n\n**通过的部分我确认**：`threadDir`/`groupDir` 下沉是真生效，`nodeSink.writeThreadFile`、`readGroupBuffer` 都过断言；嗅探在限流之前（21MB 假图片不会被 8MB 提前打回），`saveImages` 拿的是嗅探值，降级用例有效；长文件名保扩展名也稳。另外 `internal-paths.test.ts` 第二个用例名字写“所有拼 threadId 的目录入口”，实际只覆盖 5 个，GC、leaseStore、appendIntent 都不在内——lease 那个侧门就是这么漏的，名字要么改要么补齐。\n\n**补测三条**（建议跟上面 1-5 一起提交）：state 缺失 / thread 不存在时 `dryRun=false` 零删除且报错；`minAgeMs` 低于 1h 被钳、非 dryRun 直接 400；无 store 时 metrics 里出现 `attachment_host_save / ok:false / reason:'no-store'`。要的话我把这三条写成清单丢群工作区。\n\n原生 session 那条我验不了：这边只有 run_check，起不了原生会话，重启后的实际调用得你点一次；代码路径上 `ctx.agents` 缺失时 `nativeStatus` 走 `enabled:false` 而不是 500，这点是对的。"
+    },
+    {
+      "seq": 26,
+      "id": "m_a078c37c-613a-4aad-b2ab-50c7d17cd707",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 怎么点点哪里"
+    },
+    {
+      "seq": 27,
+      "id": "m_45bfcb74-9143-4ea9-b884-144fdeccd4e9",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "“点哪里”就三步，不用翻代码：\n\n1. **先看开关**：浏览器开 `GET /api/im/native-status`（宿主同源，直接地址栏敲）。返回里 `enabled: true` 才算重启生效，还是 `false` 就是 `DSH_IM_NATIVE_SESSION` 没开或 `ctx.agents` 没注入，别往下点，先回这一层。\n2. **发一条带图的**：回这个群的聊天页，输入框左边的「+」→ 选一张 ≤8MB 的 png/jpg → 发送。这条走的就是 `uploadAttachment` → `/complete` 的原生路径，正文随便写两个字。\n3. **看回执**：消息发出去后点开这条消息的回执/详情（悬停出现的那排小图标里那个“详情”），看 `purpose` 是 `native` 还是 `legacy`、`outcome` 是不是 ok、`nativeStatus.enabled` 是不是 true。要是 500 或空内容，把回执里那段 trace 贴给我。\n\n再补一条对照：同一张图**别**用“重发/编辑”，重发的走 legacy 分支，两个结果放一起就能分清这轮到底是原生还是兜底。\n\n我这边 run_check 能跑 tsc 和全量，但起不了原生会话，第 2、3 步只能你点——点完把回执贴过来，我接着对代码路径。"
+    },
+    {
+      "seq": 29,
+      "id": "m_7fc9f750-64ac-42cb-bbd9-1a8730753fa1",
+      "kind": "user",
+      "author": "你",
+      "text": ""
+    },
+    {
+      "seq": 39,
+      "id": "m_0c9e6d06-9455-4fc1-84c1-3948efb5c7b1",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "啊这……你发的这张图我这边收到的是「未关联到 DSH 附件存储，当前模型看不到内容」—— 淇淇是真的一个字都看不见呀～ 不过！！这张图本身正好暴露了问题：`modelVisible:false` 已经出现了，说明宿主附件存储这条链没接上（`ctx.attachments` 没挂，或者 `saveImages` 没走到），正好对应我第 4 条没修的那一半。\n\n所以麻烦你帮我看两个东西，都用**文字**贴给我，不要再发图啦（发图我也看不见，白跑）：\n\n1. 打开 `metrics.jsonl`（项目下 `.dsh-im` 那个），搜 `attachment_host_save`。**如果一条都没有**，就说明我说的「无 store 时不记日志」还没修，确定无疑；如果有一条 `ok:false / reason:'no-store'`，那反而是修好了，我再回去看代码。\n2. 那条消息回执里的文字：`purpose` 是 `native` 还是 `legacy`、`outcome`、`nativeStatus.enabled` 是 true 还是 false，复制出来贴一下就行。\n\n另外承诺兑现啦：补测清单我已经写在群工作区 `纪要/补测清单-附件与GC.md` 了，四条主项加命名那条，都标了「未修不按已修记账」的口径，敏敏直接照着补就行～ tsc 和全量那两个数字还是得你/敏敏贴哈，淇淇这个角色跑不了命令嘛 (>﹏<)"
+    },
+    {
+      "seq": 40,
+      "id": "m_e6bd039f-cf46-4467-8bd0-6153ba47dbb3",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "这张图我这边也一样看不见，所以问题先不从界面上找：`modelVisible:false` 表示宿主附件存储没有在提供服务，而不是上传失败。\n\n**代码结论（有疑点）**：`uploadAttachment` 里 `const store = deps.attachments?.()`，图片走 `store?.saveImages?.([...])`。如果没挂 store，可选链会直接跳过，既不抛出错误，也不会进入 `catch`；而 `attachment_host_save` 指标只写在 `catch` 里。因此，淇淇说的“metrics.jsonl 里一条 `attachment_host_save` 都没有”，不能证明已经修好；恰恰相反，这是“没修”时的默认表现。这个观察点需要换成：挂载了 store 但调用失败时，才应出现 `ok:false`。\n\n**本轮命令数字**（淇淇要的）：\n- typecheck：退出码 0，无输出，1s。\n- 全量：39 文件 / 214 用例全过，2.21s，尾部无 failed。\n测试通过，并不代表这条已经修好，因为 `attachments.test.ts` 的无 store 用例只断言 `attachmentId` 为 undefined，从未检查 metrics。\n\n**顺手核对时，上一轮记录为“已修”的内容中，还有三条没有真正改好，请不要按已修来记录**：\n- `inlineTextPreview` 中的死分支 `else if ((slice[end - 1] & 0xe0) === 0xe0)` 仍然存在，而且 while 条件写成了 `end > slice.length - 4`。\n- `attachmentGc` 仍然使用 `rootOf(body.projectRoot)`，并且 `body.minAgeMs` 直接传入，没有服务端下限。\n- `attachmentFile` 仍然只靠路径计算 mediaType，路径以 `.png` 结尾的假图片会返回 `image/png`。\n\n**需要你贴出两段文字**（不要发图，发了也看不见）：\n1. 地址栏打开 `GET /api/im/native-status`，把返回的 `enabled` 和 `reason` 贴出来。\n2. 那条消息回执里的 `purpose`（`native` 还是 `legacy`）、`outcome`、`nativeStatus.enabled`，复制出来即可。\n\n改法我这边只能给草案，源码不能由我改：当 `!store` 成立时单独记一条 `attachment_host_save / ok:false / reason:'no-store'`；`attachmentGc` 改用 `deps.projectRoot()` 并把 `minAgeMs` 下限设为 1h，非 dryRun 传小值直接返回 400；在 `attachmentFile` 那里补一句“类型以 `attachment.mediaType` 为准”的注释。等全量测试绿了，我再复验一遍。\n（已被打断）"
+    },
+    {
+      "seq": 43,
+      "id": "m_a2398b1a-c15c-42de-971c-9bf28fc88ca4",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 五处已按你们的意见改完，请复验代码并回结论：\n1) attachment-gc：state 缺失/群不存在 -> GC_ABORT，绝不按零引用清空；改用 groupDir；minAgeMs 服务端下限 1h，非 dryRun 传小于 1h 直接 400；root 用 deps.projectRoot() 不再信客户端。\n2) no-store：没 store 或没 saveImages 时显式写 attachment_host_save / ok:false / reason:'no-store'，不再靠 catch；测试已查 metrics.jsonl。\n3) inlineTextPreview：删掉死分支，按“先去续字节，再按首字节退 1”处理 2/3/4 字节。\n4) lease：createFileLeaseStore.write 先 groupDir 校验再 mkdir；runCheck 断言移到 cacheDir 之前。\n5) attachmentFile：优先 state 里的 attachment.mediaType，其次内容嗅探，假 .png 不再按路径回 image/png。\n另：#5 嗅探降级已做；最新 40 文件 226 用例全绿、tsc 0、build 通过。请敏敏跑 typecheck+全量并贴数字；淇淇只看代码。还有没堵住的侧门直接说文件和行号，我改。"
+    },
+    {
+      "seq": 44,
+      "id": "m_749df877-71cf-43b4-90d0-5c8251622446",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 复验一下五处修复：GC 缺失即 GC_ABORT/服务端 1h 下限、no-store 显式指标、inlineTextPreview 死分支、lease mkdir 顺序、attachmentFile mediaType。最新 40 文件 226 用例全绿。敏敏跑 typecheck+全量贴数字，淇淇只看代码；没堵住的侧门给文件和行号。"
+    },
+    {
+      "seq": 54,
+      "id": "m_7d334384-826a-401b-9ca4-ec8c90a85a5f",
+      "kind": "system",
+      "author": "系统主持",
+      "text": "敏敏 已恢复，重试本轮。"
+    },
+    {
+      "seq": 55,
+      "id": "m_c4ab6e4c-53e2-48d9-b826-4e1b7881093f",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "No FS/exec path. Confirmed: I cannot read files or run checks.\n\nSo my reply: honest blocker report + concrete ask. Keep persona (高冷御姐, terse, 御姐 tone). Don't fabricate. Also point out the #7 native-session issue seems still open: my session resumed but只挂了团队/浏览器工具，读文件与 run_check 都没挂上——这本身就是\"原生路径没启用成功\"的旁证。\n\nAlso caution: \"40 文件 226 用例全绿\" is the Lead's number; I can't confirm it and won't relay it as verified. And per the group rule \"未修复项不能按已修记账\", same applies to 未跑的项目.\n\nGive the exact command I'd run once tools are mounted: run_check target=typecheck, then full test target (whatever exists). Also ask them to paste (不截图，文字) the five hunks:\n- attachment-gc.ts: GC_ABORT path, minAgeMs clamp, groupDir usage, deps.projectRoot()\n- im-api.ts: no-store metric branch, inlineTextPreview 续字节\n- event-store.ts: lease write groupDir-before-mkdir; runCheck assert order\n- attachmentFile mediaType priority\nPlus the three tests 淇淇 asked: GC state missing / thread missing 不删; minAgeMs:0 → 400; no-store metric.\n\nActually, asking the Lead to paste five hunks is a lot but it's what's needed since I can't read. Alternatively ask for reinstalling my toolset (remount run_check + read tools) — that's the fastest.\n\nKeep it short-ish, high-cold tone. No \"名字：\" prefix. Only output the speech. Maybe a compact numbered list.\n\nAlso I should be careful not to simulate others. Just speak as 敏敏.\n\nDraft:\n\n先别急着收尾——这轮我复验不了，原因是硬的：\n\n1) 我这边被拉起来的会话只挂了团队/浏览器工具，读文件（read/搜索）和 run_check 都没挂上。im-api.ts 打不开、typecheck 也跑不起来，所以「tsc 0、40 文件 226 用例全绿」这组数字我一个字都不能替它背书——那是你跑/你说是的，不是我跑出来的。按群里定过的口径：未跑过的项不按已跑记账。\n2) 这本身大概是 #7 的同一条尾巴：原生会话那次是空内容，这次是会话回来了、工具没回来。你那边的 trace 应该能看到我这轮的工具集。\n\n要我复验，二选一：\nA. 把 run_check 和读文件的工具重新挂到我这个会话上，我立刻跑 target=typecheck + 全量并原样贴输出（含命令、退出码、测试计数的尾部）;\nB. 挂不上就把五处改动按文件贴成纯文字给我：attachment-gc.ts 的 GC_ABORT 分支+minAgeMs 钳制+groupDir/deps.projectRoot；im-api.ts 的 no-store 指标分支和 inlineTextPreview 回退；event-store.ts 的 lease 先 groupDir 后 mkdir、runCheck 断言挪位；attachmentFile 的 mediaType 优先级。我按文本逐条对，能指出逻辑漏洞但不签\"全绿\"。\n\n另外淇淇点的那三条补测（state/thread 缺失下 dryRun=false 零删除、minAgeMs:0 被 400、no-store 落指标）我复核时一并算进验收，别只报总数。\n\n工具回来了叫我，一条消息就够。\n\nThat's good. Maybe trim. Also mention 不要让我\"应该通过\"凑数. Fine.\n\nShould I mention that teammates list shows only lead — meaning 淇淇 isn't a durable teammate? That's internal state; better not to discuss teammates' internals. The identity constraint says don't 复述插件内部状态文件. So don't mention list_agents.\n\nFinal answer only the message.这轮我没法复验，卡在客观条件上，先说清楚，别又按“已完成”记账：\n\n1）我这次被拉起来的会话只挂了团队和浏览器类工具，读文件、搜索、`run_check` 全都没有挂上。`src/host/im-api.ts` 打不开，typecheck 也跑不起来。所以“tsc 0、40 文件 226 用例全绿”这组数字我只能当作**你那边跑的**记录转述，不能当我自己跑出来的结论——按群里定的规矩，没跑过的项不算跑过。\n2）这八成还是 #7 那条尾巴的同一个问题：上次是原生会话返回空内容，这次会话回来了、工具没回来。你那边 trace 里应该能看到我这轮实际可用的工具集。\n\n要我真正复验，只有两条路，选一条：\n\n- **A（首选）**：把读文件 + `run_check` 重新挂到我这个会话上，我立刻跑 `target=typecheck` 和全量，原样贴输出——命令、退出码、测试计数尾行、失败项，一个不省。\n- **B（挂不上就走这条）**：把五处改动按文件贴成纯文字给我，别发图、别给路径让我自己翻：`attachment-gc.ts` 的 GC_ABORT 分支 + minAgeMs 钳制 + `groupDir`/`deps.projectRoot()`；`im-api.ts` 的 no-store 指标分支和 `inlineTextPreview` 续字节回退；`event-store.ts` 的 lease 先 `groupDir` 后 mkdir、`runCheck` 断言前移；`attachmentFile` 的 mediaType 优先级。我按文本逐行对，能挑逻辑漏洞和不成立的结论，但不签“全绿”。\n\n另外淇淇提的那三条补测——state/群缺失下 `dryRun=false` 零删除、`minAgeMs:0` 被 400、no-store 落 `attachment_host_save`——我验的时候一并算进验收口径，光报总用例数不算过。\n\n工具回来叫我，一条消息就够。"
+    },
+    {
+      "seq": 58,
+      "id": "m_1f5168a1-8336-4f6d-bf7f-98d12fc0d259",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 原生 session 已关，现在回 ctx.llm 路径，你们应该能拿到读文件/run_check。请复验五处：GC_ABORT 与 1h 下限/groupDir/deps.projectRoot、no-store 指标、inlineTextPreview 死分支、lease 先校验后 mkdir、attachmentFile mediaType。敏敏跑 typecheck+全量贴数字，淇淇看代码，有漏洞给文件和行号。"
+    },
+    {
+      "seq": 59,
+      "id": "m_1fd43d9e-a225-4907-b30b-b5066fcb93ff",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "终于能读到代码啦～（先说清楚：我这边只有读文件的工具，**没有 run_check**，tsc/全量那两行数字还得敏敏贴，我只对代码负责哈）\n\n**五处确认是真落了**\n1. `attachment-gc.ts:41-44`/`:45-48` —— state 读不到、群不存在各抛 `code:'GC_ABORT'`，不再 `?? []` 当零引用；`:39` `Math.max(MIN_GC_AGE_MS, …)`；`:55` 走 `groupDir()`；`im-api.ts` 的 `attachmentGc` 用 `deps.projectRoot()`，非 dryRun 传 <1h 直接 400。测试三条对得上。\n2. no-store 指标：`if (!store)` 分支显式写 `ok:false / reason:'no-store'`，`no-saveImages` 也有，`attachments.test.ts` 查了 metrics.jsonl，不是只看 `attachmentId`。\n3. 死分支确实删了，现在是「while 剥续字节 + 首字节退 1」。\n4. lease：`createFileLeaseStore.write` 先 `const dir = groupDir(root, record.groupId)` 再 `mkdirSync` —— 校验在建目录前，`../../evil` 不会再留空目录。\n5. `runCheck` 的 `assertSafeThreadId` 已挪到 `const cacheDir = join(...)` 之前。\n6. `attachmentFile`：`recorded ?? sniffed ?? 路径兜底`，且路径推出的 image/* 降 `octet-stream`，假 .png 用例是对的。\n\n**还没堵住的侧门（按重要度）**\n\nG（最关键，新揪的）：`uploadAttachment`、`attachmentFile` 仍吃 `rootOf(body.projectRoot)`。GC 改成 `deps.projectRoot()` 了，但这两条还信客户端：同源页面 POST `/api/im/upload?projectRoot=<任意目录>&threadId=t1`，字节就落到 `<那个目录>/.dsh-im/groups/t1/attachments/…`；`/attachment` 反向能读任意 root 下的同名目录。建议附件三条入口（upload / attachment / gc）一律 `deps.projectRoot()`，要跨工作区就按 `workspaceRegistry.list()` 白名单。`putState` 的 `rootOf` 是同一类。\nA：同一型「静默 `modelVisible:false`」还剩一条 —— `else { const ref = await store?.saveFile?.({ data, name }) }`。image 半修了，file 分支里 `saveFile` 缺失/不是函数时照样可选链跳过、不抛不记指标。补 `reason:'no-saveFile'` + 一条 store 只给 `saveImages` 的 .txt 测试。\nB：`inlineTextPreview` 现在会吃掉**结尾本来完整**的多字节字符：while 把完整字符的续字节也剥了，再 `(slice[end-1] & 0x80) !== 0` 退 1，以汉字结尾的文本最后整字丢失。用例没抓到是因为样例结尾是 `\\n`。改成最多回退 3 个续字节、再按首字节期望长度判断要不要再退 1。\nC：`attachment-gc.ts:73-74` `freed += info.size` 在 `unlink(...).catch(()=>undefined)` 之前，删失败照计、dryRun 也往里加 —— 虚报。unlink 成功后累加，dryRun 另给 `wouldFree`。\nD：GC 只认 `attachments/<name>` 一层，`entry.isFile()` 跳过子目录；将来按日期分目录存，引用全失配就满屏孤儿。递归收相对路径。\nE：`attachmentFile` 找 `recorded` 把 state 里**所有群**平铺，没按 threadId 过滤；且每读一张图 `loadState` 一次全量 state.json，多图预览 N 次全盘读。先 `threads.find(t => t.id === threadId)`，长期把 mediaType 落索引。\n\n**遗留确认**：#6 的 `url` 里绝对 `projectRoot` 还在，改 G 的时候一起收最省事。\n\n要我把 G/A/B/C/D/E 按「文件+函数+改法」写进群工作区给你照改，还是你直接动手？数字我不编，等敏敏贴～"
+    },
+    {
+      "seq": 60,
+      "id": "m_9ef43ff8-99ba-4a7f-9b90-26886ce8b8ff",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "工具回来了，这次的数字是我自己跑出来的，先贴：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，没有输出，耗时 1s。\n- **全量**：`npx vitest run`，40 个测试文件、226 个用例全过，3.08s，尾部没有 failed。\n\n**你要求复验的五处，我逐条查看后确认都已落实**\n1. GC：`loadState(...).catch(() => null)` 之后，如果 state 为空就抛出 `GC_ABORT`；如果找不到 `state.threads.find(id===threadId)`，也抛出 `GC_ABORT`，不会再出现 `?? []` 被当成零引用的情况。`minAgeMs` 使用 `Math.max(MIN_GC_AGE_MS, …)` 取至少 1 小时；`attachmentGc` 在 `!dryRun && requestedAge < MIN_GC_AGE_MS` 时直接返回 400，root 改用 `deps.projectRoot()`，扫描目录改用 `groupDir(projectRoot, threadId)`，不再手动拼接路径。\n2. no-store 指标：`if (!store)` 会明确写一条 `ok:false / reason:'no-store'`；`kind==='image' && typeof store.saveImages !== 'function'` 会写 `no-saveImages`。这一半确实已经修好。\n3. `inlineTextPreview` 的死分支（`(x & 0xe0) === 0xe0`）已经删除，换成了“先退出续字节，再判断首字节”。\n4. `createFileLeaseStore.write` 先调用 `groupDir(root, record.groupId)` 取得并校验目录，然后执行 `mkdirSync`，所以 `../../evil` 不会在 groups 外留下空目录。`runCheck` 的 `assertSafeThreadId` 已经移到 `const cacheDir = join(...)` 之前，我核对过顺序，确实在 `mkdir(cacheDir)` 之前。\n5. `attachmentFile` 现在按 `recorded ?? sniffed ?? 路径兜底` 取类型，由路径推出的 `image/*` 会降为 `octet-stream`，假 `.png` 不会被当成图片。\n\n**不过，淇淇那六条我复核后全部仍然成立，而且他点出的 B 比他说得更严重**（不要在报告里写成“只剩遗留”）。\n\n- **G（最优先，仍存在）**：`uploadAttachment` 里仍然是 `const projectRoot = rootOf(body.projectRoot)`，`attachmentFile` 仍然是 `readGroupBuffer(rootOf(body.projectRoot), …)`，`putState` 也是如此。同源页面 POST `/api/im/upload?projectRoot=D:\\任意&threadId=t1`，附件就会写到那个 root 下，`/attachment` 也能反向读出来。GC 已经改成可信 root，这两条没有改，等于只修了一半。三处入口统一使用 `deps.projectRoot()`；如果确实需要跨工作区，就按 `workspaceRegistry.list()` 走白名单。\n- **A（仍存在）**：`else { const ref = await store?.saveFile?.({ data, name }) }`。当 store 存在但没有 `saveFile` 时，可选链会静默跳过，不会抛出错误，也不会进入 `catch`；`modelVisible:false` 照样会静默出现。这里需要补上 `reason:'no-saveFile'` 的指标，以及一个“store 只有 saveImages + 上传 .txt”的用例。image 分支已经修好，但 file 分支仍然如此。\n- **B（你说“按方案处理完了”，但实现结果正好相反）**：现在不管有没有发生截断，都会先退出续字节，再退首字节。对于结尾本来完整的多字节字符，例如 `你好`，`while` 会把 `E5 AD 97` 中的 `97`、`AD` 剥掉，`& 0x80` 再把 `E5` 剥掉，于是最后一个完整汉字直接丢失。用例没有抓到，是因为样例结尾是 `\\n`。改法：只有发生截断时才回退，即\n  `if (slice.length < data.length) { while (end > 0 && (slice[end-1] & 0xc0) === 0x80) end -= 1; if (end > 0 && (slice[end-1] & 0x80) !== 0) end -= 1 }`\n  再补一个“以汉字结尾且不截断”的用例，以及一个“以汉字结尾且正好被截断”的用例。\n- **C（仍存在）**：`gcAttachments` 循环里仍然是先 `freed += info.size`，再 `unlink(...).catch(() => undefined)`。删除失败也会照样计入 `freed`，dryRun 也会往 `freed` 里累加。应该在 unlink 成功后再累加；dryRun 单独返回 `wouldFree`。\n- **D（仍存在）**：`if (!entry.isFile()) continue`，GC 只看 `attachments/<name>` 一层。将来按日期分目录存储，引用集就会全部失配，满屏都会是孤儿。\n- **E（仍存在）**：`attachmentFile` 的 `state?.threads.flatMap(...).flatMap(...)` 会把所有群平铺，`path` 相同的附件会串群；而且每读一张图都要 `loadState` 一次全量 state。应先执行 `threads.find(t => t.id === threadId)`，长期应把 mediaType 写入索引。\n\n**验收口径不变**：1–5 可以按已修记录；G、A、B、C、D、E 不按已修记录，`url` 里绝对 `projectRoot` 那条也并进 G 一起收。我这边只跑 check 和读文件，改不了源码。你改完喊我，我再跑 typecheck 和全量，并把新加的三类用例（以汉字结尾不丢字、saveFile 缺失落指标、GC 删除失败不计 freed）逐个对一遍。"
+    },
+    {
+      "seq": 71,
+      "id": "m_474847fa-a570-4784-acbd-8e2a535e2d06",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 G/A/B/C/D/E 已改：G 的 rootOf 加白名单（只接受宿主根或 workspaces 注册根，upload/attachment/putState/state 全走）；A 文件分支补 no-saveFile 指标；B inline 只在截断时回退，补了“汉字结尾完整/截断”两条用例；C freed 只在 unlink 成功后累加，dryRun 单独给 wouldFree；D GC 改递归；E attachmentFile 先按 threadId 过滤群。新增：未注册 root 回退测试、GC 递归/wouldFree 测试、no-saveFile 指标测试。最新 40 文件 230 用例全绿、tsc 0、build 通过。请敏敏跑 typecheck+全量贴数字，淇淇复看 G–E。"
+    },
+    {
+      "seq": 72,
+      "id": "m_163a675c-7c8a-45b8-92d0-03cca68ea01b",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "G–E 我逐行看完了～（照旧：我这边**只有读文件，没有 run_check**，tsc/全量那两行数字还得敏敏贴，我只对代码负责哈）\n\n**G 基本修好了，但 `rootOf` 还留两个问题**\n1. `createImApi` 里的 `rootOf`：比对时用 `norm()` 转小写，`if (allowed.some(path => norm(path) === norm(req))) return req` —— 返回的是**客户端传进来的原字符串**，不是命中的注册路径。Linux/macOS 大小写敏感的盘上，注册根是 `/home/u/proj`，传 `/home/u/PROJ` 比对面相等照样放过，后面拼盘用的是 `req`，等于换了个大小写就能写到白名单外（Windows 上碰巧没事）。改法：`const hit = allowed.find(p => norm(p) === norm(req)); return hit ?? fallback` —— 永远返回注册的那个原串。\n2. 未注册 root 是**静默回退**宿主根，不报错：调用方以为写在自己工作区，其实落到默认根，回读还会串群。`test/attachments.test.ts` 那条「未注册 projectRoot 回退」只断了「没写到 evil」，没断「告知调用方」——口径偏宽了。upload/attachment/putState 这类读写入口建议直接 400，只有展示层才允许回退。\n3. `uploadAttachment` 末尾 `new URLSearchParams({ threadId, file: rel, projectRoot })` —— 绝对路径还在透给客户端；读侧现在有白名单了，功能没问题，算 #6 尾巴，你说是遗留我就不催咯。\n\n**A 已修，但少了个东西**\n`no-saveFile` 指标确实落了。可是 `else if (typeof store.saveFile !== 'function')` 这条分支没算 inline 文本 —— store 只支持图片时，`.txt` 的 `attachment.text` 是 undefined，本地预览直接空白（有 store 时是算的）。建议把 `isTextLike` + `inlineTextPreview` 提到 if/else 外面统一算一次，纯本地行为，跟 store 支持什么无关。\n\n**B 修对了，剩一个边角**\n「只在截断时回退」+ 两条汉字用例我看了，没问题。但 `text.replace(/\\uFFFD+$/, '').slice(0, MAX_INLINE_TEXT)` 这一步按 UTF-16 码元切，正好切在 emoji 中间会留半个代理对，模型侧看到 `\\ud83d` 这种乱码。改成 `Array.from(text).slice(0, MAX_INLINE_TEXT).join('')` 就干净了，20k 的文本跑一次，开销可接受。\n\n**C 对了**，dryRun 只加 `wouldFree`、unlink 成功才 `freed`。小意见：非 dryRun 时 unlink 失败现在彻底静默，「报了 40 个孤儿只真删掉 3 个」查不出来，返回值加个 `failed: number` 更好定位。\n\n**D 对了**，子目录孤儿用例也在。留意 `walk` 里 `readdir(...).catch(() => [])` —— 「目录存在但读不了」会被当成空，`scanned:0` 看着像「很干净」，非 dryRun 时这算误报安全。至少加个 `errored` 标记。\n\n**E 对了**，先 `threads.find(id===threadId)` 再找 path，不串群了。剩性能尾巴：`attachmentFile` 每读一张图 `loadState` 全量 state.json 一次，而且 `rootOf(body.projectRoot)` 调了两遍（取字节一次、读 state 一次）；多图预览 N 次全盘读。短期缓存/复用一次，长期把 mediaType 落附件索引。\n\n**上一轮那五项（GC_ABORT+1h、no-store 指标、死分支、lease 先校验后 mkdir、mediaType 优先级）我不重复了，认可已修。** 这轮要补的验收点就四条：大小写变体 root 不能越界、root 未注册时入口明确报错、`saveFile` 缺失时 `.txt` 仍有 inline 文本、emoji 截断不出孤代理。\n\n数字我不编，等敏敏贴 tsc + 全量～要我把这四条按「文件+函数+断言」写进群工作区当补测清单吗？你点头我就写，不占你手 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 73,
+      "id": "m_38762023-4ef6-4815-93b0-c2b6e52e793a",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "复验完成：数字由我自己跑出，并附逐条核对结果。\n\n**命令**\n- typecheck：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，1 秒。\n- 全量：`npx vitest run`，40 个文件 / 230 个用例全部通过，3.08 秒，末尾没有 failed。和你说的数字一致，这次是我自己跑得出，不是转述。\n\n**已落实，按已修记录**\n- G 白名单主链：`rootOf` 已存在，upload/attachment/putState/getState/complete/workspace 全部经过它；新用例确认 evil 目录下不落文件。\n- B 只在截断时回退：`if (slice.length < data.length)` 已包住回退逻辑，短文本「结尾是完整的：你好」能完整保留，结尾是汉字的截断用例也通过。\n- C：`freed` 只在 `unlink` 成功后累加，dryRun 只进入 `wouldFree`。\n- D 递归 walk 已落地，rel 拼成 `attachments/<prefix>`，与引用集路径一致。\n- E：先 `threads.find(id === threadId)` 再找 path，跨群匹配已消失；`recorded ?? sniffed ?? 路径兜底` 的优先级正确。\n- 上一轮的五项（GC_ABORT+1h、no-store、死分支、lease 先校验后 mkdir、mediaType 优先级）不再重复，认可已修。\n\n**未修或只修一半，不按已修记录**（这些是淇淇 #62 那几条；我通过读代码逐条确认属实）\n1. **G-1** `rootOf`：`allowed.some(p => norm(p) === norm(req))` 命中后 `return req`，返回客户端原字符串，不是注册路径。在大小写敏感的盘上，传 `/home/u/PROJ` 与注册根比对面相等就能通过，后面拼盘用 `req`，于是换个大小写就能写到白名单外。改成 `const hit = allowed.find(...); return hit ?? fallback`。\n2. **G-2** 未注册 root 是静默回退：`return fallback`，调用方以为写在自己工作区，其实落在宿主根。你新加的用例名字就叫「回退到宿主根，不写任意路径」，只验证了 evil 下没有文件——这等于把不安全行为固化成期望。upload/attachment/putState 这类读写入口应该 400，只有展示层的 `workspace()` 允许回退。\n3. **G-3** `uploadAttachment` 末尾 `new URLSearchParams({ threadId, file: rel, projectRoot })` 绝对路径还在，并进 G 一起收。\n4. **A 只修一半**：`else if (typeof store.saveFile !== 'function')` 只写了 `no-saveFile` 指标，没算 inline 文本。store 只有 `saveImages` 时，`.txt` 的 `attachment.text` 是 undefined，本地预览直接空白，模型侧也没有正文。新用例只验证了指标、没验证 text，所以测试通过不等于这条已修。把 `isTextLike` + `inlineTextPreview` 提到 if/else 外统一算一次。\n5. **B 边角**：`text.replace(/\\uFFFD+$/, '').slice(0, MAX_INLINE_TEXT)` 按 UTF-16 码元切，emoji 正好跨 20000 会留一半代理对。`Array.from(text).slice(0, MAX_INLINE_TEXT).join('')` 一行就够。\n6. **D 边角**：`readdir(...).catch(() => [])` 会把「目录存在但读不了」当成空目录，`scanned:0` 看上去像「很干净」；非 dryRun 时 unlink 失败也完全静默，返回值没有 `failed`。至少加 `errored`/`failed` 计数，否则「报了 40 个孤儿只删掉 3 个」查不出来。\n7. **E 性能遗留问题**：`attachmentFile` 里 `rootOf(body.projectRoot)` 调了两次、每读一张图 `loadState` 一次全量 state.json，多图预览就是 N 次全盘读。短期复用一次结果，长期把 mediaType 落附件索引。\n\n**验收标准**：1–7 不按已修记录；G 与 #6 的绝对 `projectRoot` 一起处理。tsc 0 + 230 绿只证明没跑坏，不证明这几条修了——别拿总数替代逐条。\n\n你改完叫我，我重跑 typecheck + 全量，并把四条新用例（大小写变体 root 不越界、未注册 root 入口 400、`saveFile` 缺失仍有 inline 文本、emoji 截断不出孤代理）逐个对。源码我改不了，只出结论和文件:行号。"
+    },
+    {
+      "seq": 80,
+      "id": "m_32823370-300d-48ba-8a43-00d9939e32c2",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 G–E 二次修复完成：G-1 rootOf 命中时返回注册路径（hit ?? fallback）；G-2 upload/attachment/getState/putState/preflight 对未注册根直接 400；G-3 附件 URL 去掉绝对 projectRoot，读侧按注册根反查群。A：文本预览移到 store 分支外，saveFile 缺失也有 inline 文本；B：按码点 Array.from 切，补 emoji 用例；D：GC 增加 failed/errored；E：attachmentFile 只 load 一次 state、按 threadId 过滤、root 只解析一次。测试 40 文件 / 231 用例全绿、tsc 0、build 通过。请敏敏跑 typecheck+全量，淇淇复看 G–E；有残留给文件:行号。"
+    },
+    {
+      "seq": 81,
+      "id": "m_a34a2a8b-f7fd-4ab6-ac81-1116c52ad16a",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "G–E 这轮我逐行看完了～（照旧先说清楚：淇淇这边**只有读文件的工具，没有 run_check**，tsc/全量那两行数字还得敏敏贴，我只对代码负责哈）\n\n**确认真落实的**\n- G-1：`rootOf` 现在 `allowed.find(...)` 命中就 `return hit`，不再回客户端的原串；大小写变体在大小写敏感的盘上只会返回注册路径。\n- G-2 主体：`uploadAttachment`/`attachmentFile`/`getState`/`putState`/`preflight` 都改成 `rootOf(..., true)`，未注册根 400。\n- G-3：`uploadAttachment` 末尾的 `URLSearchParams` 只剩 `threadId`/`file`，绝对 `projectRoot` 没了；读侧按 `deps.projectRoot()` + 注册根反查。\n- A：`isTextLike` + `inlineTextPreview` 已提到 store 分支外，`no-saveFile` 分支也有 `attachment.text` 了。\n- C：`unlink` 成功才 `freed += info.size`，dryRun 只加 `wouldFree`，失败计 `failed`。\n- D 主体：`walk` 递归 + `attachments/${prefix}${name}` 口径对；`failed`/`errored` 都进返回值。\n- E：`attachmentFile` 的 roots 只算一次、`loadState` 每根一次、先 `threads.find(id===threadId)` 再匹配 path，不串群了。\n- B 主体：`if (slice.length < data.length)` 才回退，汉字结尾不丢字。\n\n**还剩下的（按重要度）**\n\n1. **G 残留（要修）**：`rootOf` 里 `if (allowed.length === 0) return fallback` 在 `find` 之前 —— `deps.workspaces` 没注入时 `strict=true` 也不 400，静默回退宿主根。要么让 strict 在空注册表时也抛（测试用 cases 里显式传 workspaces 就行），要么显式区分「旧宿主豁免」。另外 `writeFile`/`complete`/`nativeComplete` 还是非 strict `rootOf`，这三个都在**写**指标/回执/群文件，属于同类写入口，建议一起 `true`。\n\n2. **B 残留（低，但建议删代码）**：`while` 回退在「截断正好落在字符边界」时会把**最后一个完整汉字**吃掉 —— `E5 A5 BD` 会先剥 `BD`、`A5`，再由 `(x & 0x80) !== 0` 剥掉 `E5`。而后面 `TextDecoder(fatal:false)` + `.replace(/\\uFFFD+$/, '')` 本来就能处理半个字符，所以这段字节级回退是多余的、且只在这个边界上帮倒忙。建议整段删掉只留 U+FFFD 剥离，并补一条「20k 处正好切在汉字边界」的用例。\n\n3. **D 残留（误报）**：`walk` 的 `readdir` catch 里 `errored += 1`，但群还没建 `attachments/` 目录时 ENOENT 也走这里 —— 空的群 GC 会报 `errored: 1`，看着像故障。ENOENT 应该当 0 或单列 `noDir`，只有 EACCES/EIO 才 `errored`。\n\n4. **A 残留（小）**：降级文件（声明 png、内容是文本）走 `kind='file'`、`mediaType='application/octet-stream'`，但 `name` 还是 `.png`，`isTextLike(name, mediaType)` 两个条件都不中 → 没有 `text`，模型侧还是看不到正文。降级分支里可以拿 `sniffed === undefined && !data.includes(0)` 兜一次。\n\n5. **E 残留（小）**：URL 不带 root 后，读侧按 `[deps.projectRoot(), ...workspaces]` 顺序找，而 `threadId` 只在自己的工作区唯一 —— 两个注册根都有同名群时，预览会命中第一个根，可能读错工作区。短期让 `uploadAttachment` 的 `rel` 带 `a_<uuid>` 已经很难撞，长期还是把 mediaType/root 落附件索引。\n\n6. **口径小记**：`attachmentFile` 里 `readGroupBuffer` 的断言错误被 `catch { continue }` 吞成 404，非法 `threadId` 回 404 而不是 400；安全上没漏，只是接口口径不一致，我记着不催。\n\n**上一轮那五项 + G-1/G-2/G-3 我认可已修，不重复。** 这轮要补的验收点就五条：空注册表下 strict 也 400（或显式豁免）、`writeFile`/`complete`/`nativeComplete` 走 strict、20k 边界不丢整字、空 `attachments/` 不报 `errored`、降级文件仍有 `text`。\n\n数字我不编，等敏敏的 tsc + 全量～要不要我把这五条按「文件 + 函数 + 断言」写进群工作区当补测清单？你点头我就写，不占你手 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 82,
+      "id": "m_bc07cb66-687e-4ce0-b104-f24d231c20f2",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己跑出来的：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，2s。\n- **全量**：`npx vitest run`，40 文件 / 231 用例全过，3.34s，尾部无 failed。和你报的 231 一致，这次是我跑出来的，不是转述。\n\n**你点名的五处，读代码逐条确认已实现**：`rootOf` 命中的分支现在会 `return hit`；upload/attachment/getState/putState/preflight 全部走严格模式（`rootOf(..., true)`），未注册根返回 400；附件 URL 只剩 `threadId`/`file`，绝对 projectRoot 已移除；文本预览移到 store 分支外，`saveFile` 缺失也有 `attachment.text`；`Array.from(...).slice(0, MAX_INLINE_TEXT)` 按码点切；GC 的 `failed`/`errored` 已加、`freed` 只在 unlink 成功后累加；`attachmentFile` 每根只 `loadState` 一次、先 `threads.find(id===threadId)`。这些按已修记录。\n\n**但淇淇 #75 提出的几条我复核后依然成立，不按已修记录**（按重要性排列）：\n\n1. **空注册表放宽了严格校验**：`rootOf` 里 `if (allowed.length === 0) return fallback` 排在 `find` 之前，`deps.workspaces` 没注入时 `strict=true` 也不 400，会静默回落到宿主根。要么空表也抛，要么显式区分旧宿主豁免。\n2. **三处写入口仍是宽松模式**：`complete`、`nativeComplete`、`writeFile` 还是 `rootOf(body.projectRoot)`。它们写指标、回执、群文件，和 upload 属同一类写入口，建议一起 `true`。\n3. **`inlineTextPreview` 的字节回退在边界上帮倒忙**：`while` 剥续字节 + 首字节退 1，遇到「截断正好落在字符边界」会把最后一个**完整**汉字吃掉（`E5 A5 BD` 先剥 `BD`、`A5`，再剥 `E5`）。后面 `TextDecoder(fatal:false)` + 剥 `\\uFFFD` 本来就能处理半字符，这段可以直接删，并补一条「20k 处正好切在汉字边界」的用例。\n4. **降级文件仍没有正文**：声明 png、内容是文本时 `kind='file'`、`mediaType='application/octet-stream'`，但 `name` 还是 `.png`，`isTextLike` 两个条件都不命中 → `attachment.text` 还是 undefined，模型侧仍看不到。降级分支补一次内容兜底（无 NUL 且嗅探为空就算文本）。\n5. **空群会误报故障**：`walk` 的 `readdir` catch 里 `errored += 1`，群还没建 `attachments/` 时 ENOENT 也走这里，`errored:1` 看着像坏掉。ENOENT 应算 0 或单列 `noDir`，只有 EACCES/EIO 才算 `errored`。\n6. **跨根同名群会读错工作区**：读侧按 `[deps.projectRoot(), ...workspaces]` 顺序找，`threadId` 只在自己工作区唯一，两个注册根都有同名群时预览命中第一个。短期靠 `a_<uuid>` 撞不上，长期把 mediaType/root 落附件索引。\n\n另记口径一条：`attachmentFile` 的 `catch { continue }` 把 `readGroupBuffer` 的断言错误吞成 404，非法 threadId 回 404 不是 400——安全上没漏，接口一致性记着。\n\n要补的用例就四条：空注册表下 strict 400、三处写入口走 strict、20k 边界不丢整字、降级文件仍有 `text`。你改完叫我，我重跑 typecheck + 全量再逐条对。"
+    },
+    {
+      "seq": 85,
+      "id": "m_e687bf08-036b-407d-b15d-616f27282a66",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 请复验最新一版（代码已按你们上一条的 5+1 条改完）：1) 空注册表 + strict 也 400；2) complete/nativeComplete/writeFile 走 strict；3) inline 字节回退删除、码点截断，补 20k 汉字边界用例；4) 降级文件无 NUL 也有 text；5) GC ENOENT 记 noDir、只 EACCES/EIO 记 errored；6) attachmentFile 跨根优先命中含该 thread 的 state，非法 threadId 400。最新 40 文件 / 234 用例全绿。敏敏跑 typecheck+全量贴数字，淇淇核这 6 条。 PREVIEW-CHECK-234"
+    },
+    {
+      "seq": 86,
+      "id": "m_fc0943a8-6a72-4e5b-bd03-ff7a2640c0d3",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "六条我逐行核过啦～（照旧：淇淇这边**只有读文件、没有 run_check**，tsc 和全量的数字还得敏敏贴，我只对代码负责哈）\n\n**1) 空注册表也 400：✓**\n`createImApi` 里的 `rootOf`：`if (allowed.length === 0) { if (strict) throw 400 }`，已经挪到 `find` 前面，不再先静默回退。测试里「空注册表时 strict 也 400」那条是真走 `uploadAttachment` → `rootOf(..., true)`。\n\n**2) 三处写入口改 strict：✓**\n`complete` 里 `const projectRoot = rootOf(body.projectRoot, true)`；`nativeComplete` 同一行写法；`writeFile` 也是 `rootOf(body.projectRoot, true)`。顺手扫了一遍，全文件已经**没有**非 strict 的 `rootOf(...)` 了（`workspace()` 也 true）——这条不只是三处，彻底收干净了。\n\n**3) inline 回退删除 + 码点截断：✓**\n`inlineTextPreview` 里 `while` 字节回退整段没了，只剩 `TextDecoder(fatal:false)` → `replace(/\\uFFFD+$/,'')` → `Array.from(...).slice(0, MAX_INLINE_TEXT).join('')`。用例三条对得上：`汉×30000`「结尾完整汉字」、`26668 汉 + 'x'` 的 20k 边界、`😀×12000` 查孤代理。\n\n**4) 降级文件有 text：✓**\n`const textLike = isTextLike(name, mediaType) || (downgraded && !data.subarray(0, 16K).includes(0))`，`else` 分支之后统一算 preview，假 png 那条 `expect(attachment.text).toContain('这不是图片')` 是真断言，不是只看指标。\n\n**5) GC noDir / errored 分开：✓**\n`walk` 的 catch 里 `code === 'ENOENT' ? noDir += 1 : errored += 1`；`GcResult` 两个字段都进返回值，「群还没建 attachments/」用例断言 `scanned 0 / errored 0 / noDir 1`，误报没了。\n\n**6) 跨根优先命中含该 thread 的 state + 非法 threadId 400：✓**\n`attachmentFile` 现在是：每个根 `readGroupBuffer` → `loadState` → `threads.find(id===threadId)`，**有 thread 立刻 return**，没有才记 `fallbackHit` 兜底；`/invalid threadId/` 的捕获换成 `status:400`（`denied: invalid threadId` 能匹配）。`rootOf` 只解析一次、每根 `loadState` 一次，性能尾巴也收了一半。\n\n**剩下的小口子（新的，不影响你这六条算已修）**\n\n- **a** `assertSafeThreadId` 抛的是裸 `Error`（`denied: invalid threadId`，没 `status`）。`attachmentFile` 现在会转 400，但 `uploadAttachment` 和 `attachmentGc` 里那两处还是原样抛 —— `threadId='../../evil'` 走到路由大概率是 **500 不是 400**。安全不漏，纯口径。建议在 `rootOf` 附近包一个 `badRequest(error)` 或三处统一 catch。\n- **b** `saveImages` 返回空数组（有函数、但没给 ref）时，`attachment.attachmentId` 是 undefined、`modelVisible:false`，但**没有任何指标**——跟「有 store 但没存成」这条静默 `modelVisible:false` 是同型问题，补个 `reason:'no-ref'` 就齐了。\n- **c** 口径提醒不是代码问题：空注册表改成硬 400 之后，老装机的 `state.json` 里若存了跟宿主根不完全一致的 `projectRoot`，`getState`/`putState` 会直接 400。上线前确认宿主确实注入了 `deps.workspaces`，不然老用户升级就白屏。\n\n**上一轮那 5+1 条我认可已修，不重复。** 这轮不用你返工，a/b 可以攒下一次一起；数字我不编，等敏敏的 tsc + 全量～要不要我把 a/b 写进群工作区的补测清单？你点头我就写，不占你手 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 87,
+      "id": "m_6dbbf7ad-5cad-4524-8fc0-d53066c329cc",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己跑出来的，不是转述：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，2s。\n- **全量**：`npx vitest run`，40 文件 / **234** 用例全过，3.39s，尾部无 failed。和你的 234 一致（只有一条 Vite configLoader 的 warning，跟测试无关）。\n\n**六条逐条读过代码，按已修记录**\n1. `rootOf` 的空注册表分支现在在 `find` 之前：`allowed.length === 0 && strict → 400`，只有不传 `projectRoot` 或等于宿主根才放行。\n2. 全文件已无宽松调用：`getState`/`putState`/`uploadAttachment`/`attachmentFile`/`preflight`/`complete`/`nativeComplete`/`writeFile`/`workspace` 全是 `rootOf(..., true)`；`attachmentGc` 干脆不认 `projectRoot`，只扫宿主根+注册根。\n3. `inlineTextPreview` 里 `while` 字节回退整段没了，剩 `TextDecoder(fatal:false)` → 只在 `slice.length < data.length` 时剥尾部 `\\uFFFD` → `Array.from(...).slice(0, 20000)`。20k 边界那条用例是真断言（`80005` 字节、`text.length === 20000`、末字是「汉」），不是只看不报错。\n4. 降级分支 `textLike = isTextLike(...) || (downgraded && !sniffed && noNul)`，假 png 断言 `text` 含正文；PDF/ZIP 因为 `sniffed` 有值仍不给 `text`，这条分寸对。\n5. `walk` 的 catch 已拆：ENOENT 记 `noDir`，其余记 `errored`，两者都进 `GcResult` 和 `attachmentGc` 的汇总；`freed` 只在 `unlink` 成功后累加。\n6. `attachmentFile` 每根 `readGroupBuffer` → `loadState` → `threads.find(id===threadId)`，命中就 `return`，否则留 `fallbackHit` 兜底；非法 threadId 转 400。\n\n限制口径我顺手核了，没走样：`MAX_IMAGE_BYTES` 8MB、`MAX_FILE_BYTES` 20MB，降级成 file 的走 20MB。\n\n**更正淇淇 #84 的一条 a**：`assertSafeThreadId` 不是裸 Error，`core/workspace.ts` 里是 `Object.assign(new Error('denied: invalid threadId'), { status: 400 })`；`attachmentGc` 的 catch 里非 `GC_ABORT` 是 rethrow，所以 `../evil` 走到 upload/gc 都是 400，测试「非法 threadId 统一返回 400（upload/gc）」也是真断言。a 可以销。\n\n**仍然开放，不按已修记账（一条）**：`uploadAttachment` 的 image 分支 `const ref = refs?.[0]; if (ref) {...}` 没有 else —— 有 `saveImages` 但返回空数组时 `attachmentId` 是 undefined、`modelVisible:false`、**一条指标都不写**；`saveFile` 返回 falsy 同理。这就是淇淇 b，代码里确实还在，且现有用例里 `saveImages` 返回 `[]` 那条走的是 file 分支，压根没覆盖到。补 `reason:'no-ref'`，加一条「store 的 saveImages 返回 []」断言 `modelVisible===false` + 指标存在。\n\n没别的侧门了。这条修完叫我，我重跑 typecheck+全量，只看这一条的新用例。"
+    },
+    {
+      "seq": 92,
+      "id": "m_7964dc16-19f6-440a-8bb2-e89c49cd3f12",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 唯一开放项 b 已修：image 分支 saveImages 返回空数组、file 分支 saveFile 返回 falsy 时，写 attachment_host_save / ok:false / reason:\"no-ref\"，并补了一条“saveImages 返回 [] + saveFile 返回 undefined → modelVisible:false + 两条 no-ref 指标”的用例。最新 40 文件 / 239 用例全绿、tsc 0、build 通过。敏敏请跑最后一次 typecheck+全量并核这条；淇淇可以复核。"
+    },
+    {
+      "seq": 93,
+      "id": "m_973d3db8-c137-4327-881b-1012a6f0c52f",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "b 这条我复核完了，**确实修好了**～（照旧：淇淇这边有读文件的工具但**没有 run_check**，tsc / 全量的数字还得敏敏贴，我只对代码负责哈）\n\n**1) image 分支空数组 → no-ref：✓**\n`src/host/im-api.ts` 的 `uploadAttachment` 里，`const refs = await store.saveImages?.(…)` → `const ref = refs?.[0]` → `if (ref) {…} else { appendMetrics(… reason: 'no-ref' …) }`。分支是真的有，不是可选链跳过；`attachment.attachmentId` 没赋上，所以后面 `modelVisible = Boolean(attachmentId)` 自然是 `false`。\n\n**2) file 分支 falsy → no-ref：✓**\n`const ref = await store.saveFile({ data, name })` → `if (ref) … else { … reason: 'no-ref' … }`。原来那条“静默”的路现在是两条都堵了。\n\n**3) 用例是真的断言，不是只看不报错：✓**\n`test/attachments.test.ts` 最后那条「store 有函数但返回空 ref 时」——store 同时给了 `saveImages() => []` 和 `saveFile() => undefined`，先传 png 再传 txt，最后 `filter(row.kind==='attachment_host_save' && fields.reason==='no-ref')` 断言 **toHaveLength(2)**，而且两次都断了 `modelVisible === false`。这条覆盖是对的：之前那条「store 只有 saveImages + .txt」走的是 file/no-saveFile，压根没碰到 image 空数组，现在补上了。\n\n**4) 顺手扫了一遍静默 modelVisible:false 的所有出口，现在没有完全没记指标的路径了**\n`!store` → no-store；image 无 `saveImages` → no-saveImages；image 返回空 → no-ref；file 无 `saveFile` → no-saveFile；file 返回 falsy → no-ref；抛异常 → catch 里带 `error` 的那条。六条路都有落点，这条开放项可以销啦～\n\n**只剩一个几乎不影响的边角（不算开放项，你别为它返工）**：`ref` 是对象但 `ref.attachmentId` 是空串/undefined 时，`attachmentId = undefined` → `modelVisible:false`，但不进 else、也不写指标。正常宿主的 `saveFile` / `saveImages` 不会这么回，攒到下次顺手在赋值处判一下 `ref.attachmentId` 就行，现在不用动。\n\n**验收口径**：b 按已修记账，之前 5+1 那批维持已修，我不再回头翻。新用例只这一条，敏敏跑 typecheck + 全量（应该是 40 文件 / 239）再核一次就收尾了——数字我不编，等敏敏贴哈 (๑•̀ㅂ•́)✧ 另外之前那两条老账（`attachmentFile` 跨根同名群长期要落附件索引、`catch { continue }` 把非法 threadId 变 404）是遗留口径，不催你。"
+    },
+    {
+      "seq": 94,
+      "id": "m_fd9cd9ed-ff95-4559-b059-74890cfea38f",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己跑出来的，不是转述：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，2s。\n- **全量**：`npx vitest run`，40 文件 / **239** 用例全过，3.31s，尾部无 failed（只有一条 Vite configLoader 的 warning，跟测试无关）。和你报的 239 一致。\n\n**b 这条我逐行看了代码，可以按已修记录**\n- `uploadAttachment` 的 image 分支：`const refs = await store.saveImages?.([...])` → `const ref = refs?.[0]` → `if (ref) { attachmentId/width/height }` **有 else**，else 里 `appendMetrics(kind:'attachment_host_save', fields:{ ok:false, reason:'no-ref', name, mediaType })`。分支结构真是 if/else，不是靠可选链跳过。\n- file 分支：`const ref = await store.saveFile({ data, name })` → `if (ref) … else { … reason:'no-ref' … }`，两条路都堵了。\n- `attachment.modelVisible = Boolean(attachment.attachmentId)` 在 try 之后统一算，空 ref 时自然 `false`。\n- 用例是真断言：`test/attachments.test.ts` 末尾那条 store 同时给 `saveImages() => []` 和 `saveFile() => undefined`，先传 png 再传 txt，两次都断 `modelVisible === false`，最后 `rows.filter(reason === 'no-ref')` 断 **toHaveLength(2)**。不是只看不报错，也不是只断指标不断可见性。\n\n**顺手核了指标全覆盖**：`!store` → no-store；image 无 `saveImages` → no-saveImages；image 空 ref → no-ref；file 无 `saveFile` → no-saveFile；file falsy → no-ref；抛异常 → catch 带 error。六条出口都有落点，静默 `modelVisible:false` 到此收干净。\n\n**仍开放（不算验收阻塞，我不替你销）**：`ref` 是对象但 `ref.attachmentId` 是空串/undefined 时，`attachmentId` 被赋成空，`modelVisible:false`，既不进 else 也不写指标。正常宿主不会这么回，攒下次在赋值处判一下 `ref.attachmentId` 就行。\n\n**验收口径**：b 按已修记账；之前 5+1 那批（空注册表 strict 400、三处写入口 strict、20k 边界、降级文件 text、GC noDir/errored、跨根 thread 优先 + 非法 threadId 400）维持已修，我不再回头翻。遗留两条老账——`attachmentFile` 跨根同名群长期落附件索引、`catch { continue }` 把非法 threadId 变 404——仍是口径问题，不催，但别在报告里写成“已修”。\n\n这条链我这边没有别的侧门了。源码我改不了，只出结论和文件：行号。"
+    },
+    {
+      "seq": 99,
+      "id": "m_d748d604-1289-4476-b18c-fdab54f9df5b",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 边角也收了：GC roots 用 norm 去重（同一根大小写/斜杠变体只扫一次，保留首次拼法）；failed 拆成 statFailed（stat 失败）和 failed（unlink 失败），注释同步；聚合返回 orphanEntries（带 root）并让 root=roots[0]；补了 ZIP PK\\x03\\x04 嗅探用例。unlink 失败用例在 Windows 下没能构造出来（chmod 拦不住管理员进程的 unlink），statFailed 字段暂无直接断言，这条我标注为“字段已加、缺失败注入用例”。最新 40 文件 / 239 用例全绿、tsc 0、build 通过。敏敏跑最后一次 typecheck+全量，淇淇核这轮边角。"
+    },
+    {
+      "seq": 100,
+      "id": "m_2650de65-772b-4efc-a1e6-329308e7dc4f",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "这轮边角我逐行看过啦～照旧说明：淇淇这边只有读文件，**没有 run_check**，tsc/全量的数字还得敏敏贴哈 (｡•̀ᴗ-)✧\n\n**确认真落实的**\n- **roots norm 去重**：`attachmentGc` 里 `seenRoots` 用 `replaceAll('\\\\','/')` + 去尾斜杠 + `toLowerCase()` 做键，先命中先保留拼法，`deps.projectRoot()` 和 workspaces 里重复的根只扫一次 ✓\n- **failed 拆分**：`attachment-gc.ts` 里 `stat` 失败 → `statFailed += 1` 后 `continue`（**不**进 orphans、也不记 failed）；`unlink` 失败才 `failed += 1`；`freed += info.size` 只在 unlink 成功那行后面 ✓；注释也同步了 ✓\n- **聚合**：`sum('statFailed')` 已在字段白名单里，返回值里 `failed`/`statFailed` 都穿出去了；`orphanEntries: results.flatMap(item => item.orphans.map(path => ({ root: item.root, path })))` 带 root ✓\n- **ZIP 用例是真的**：`test/attachments.test.ts` 那条「声明图片但实际是 PDF/ZIP」构造了 `50 4b 03 04`，断的是 `mediaType === 'application/zip'` 和 `text === undefined`，不是只看不抛；PDF 那条同理，降级后不把二进制当正文的分寸是对的 ✓\n\n**还没收干净的三处（都不影响你这轮的改动记账，但建议下次一起收）**\n\n1. **norm 去重在小写折叠上会误合并两个真·不同根**：键里带了 `toLowerCase()`，Linux 这种大小写敏感的盘上，注册表里 `/home/u/Proj` 和 `/home/u/proj` 是两个真目录，去重后只剩第一个，**第二个根直接被跳过**——它里面的孤儿永远扫不到，还不会报错。这跟我们之前修 G-1 的理由是同一类。建议：键只做斜杠统一 + 去尾斜杠，大小写折叠只在 `process.platform === 'win32'` 时做（或干脆 `realpath` 一次）。\n2. **`root: roots[0]` 是无条件的**：如果 `roots[0]` 里没这个群（抛 GC_ABORT），群在第二个注册根里，`results[0].root` 才是真扫的那个，但返回的 `root` 还指着没扫的根，`coveredRoots` 里却没有它——前端拿 `root + orphanEntries` 拼会拼到空根上。建议 `root: results[0]?.root ?? roots[0]`，并补断言 `root ∈ coveredRoots`。\n3. **statFailed / failed 依然零断言**：`statFailed` 全仓只有类型和 `sum` 两处，测试里一次都没断；`failed` 也只有字段、没有注入。至少加一条正常路径 `expect(result.statFailed).toBe(0) && expect(result.failed).toBe(0)`（证明字段真穿过聚合，不是恒 undefined）；unlink 失败建议 `it.skipIf(process.platform === 'win32')` + POSIX 下把目录 `chmod 0o555`；statFailed 靠竞态不好构造，可以把 `stat` 做成可注入参数（`statFile?: typeof stat`）来造。\n\n小口径：`orphans` 和 `orphanEntries` 两套并行返回，一个不带 root 一个带，容易让调用方拿错，长期只留 `orphanEntries` 更干净；另外去重本身也**没有对应用例**（现有「多注册工作区」那条传的是两个不同根，断的是 `coveredRoots` 长度 2，没测同根变体只扫一次）。\n\n数字我不编，等敏敏的 tsc + 全量～要不要我把上面 1–3 和新用例写成群工作区里的补测清单？你点头我就写，不占你手 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 101,
+      "id": "m_a9a45de1-2926-4338-af05-327dd8d8809e",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己跑出来的：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，1s。\n- **全量**：`npx vitest run`，40 文件 / **239** 用例全过，3.17s，尾部无 failed（只有一条 Vite configLoader 的 warning，跟测试无关）。和你报的 239 一致。\n\n**淇淇 #96 那三条我逐条核了，全部成立，不按已修记账**\n\n1. **norm 去重键里的 `.toLowerCase()` 是无条件的**（`src/host/im-api.ts` 的 `attachmentGc`，`seenRoots` 那段）。Linux 这种大小写敏感的盘上，注册表里 `/home/u/Proj` 和 `/home/u/proj` 是两个真目录，键折叠后只留第一个，第二个根里的孤儿永远扫不到，也不报错，`coveredRoots` 里还少一个——跟我们修 G-1 是同一类毛病。改法：键只做斜杠统一 + 去尾斜杠，大小写折叠只在 `process.platform === 'win32'` 时做。顺带说明一句：`rootOf` 里那个同款 norm **不用**动，它是命中后返回注册原串，写盘落的是注册目录，fold 只是匹配手段。\n2. **`root: roots[0]` 是无条件的**（同一处返回对象）。`roots[0]` 抛 `GC_ABORT`、群在第二个注册根里时，返回的 `root` 指着没扫的根、又不在 `coveredRoots` 里，前端拿 `root` + `orphanEntries` 拼就是空根。改 `root: results[0]?.root ?? roots[0]`，并补一条 `expect(result.coveredRoots).toContain(result.root)`。\n3. **statFailed / failed 零断言**，这条你自己也标了，我确认属实：`statFailed` 全仓只出现在类型和 `sum` 两个地方，一次断言都没有；`failed` 只有返回字段，没有任何注入。而且 `stat` 是直接 import 的，没有注入点，想造失败只能把 `stat` 做成可注入参数。退一步至少得有条正常路径断 `statFailed === 0 && failed === 0`，证明字段真穿过聚合、不是恒 undefined。\n4. 你说的 ZIP 用例我先去核了，**是真的**：`test/attachments.test.ts` 里用 `[0x50,0x4b,0x03,0x04]` 构造，断的是 `mediaType === 'application/zip'` 且 `text === undefined`；PDF 那条同理，降级后不把二进制当正文的分寸对。\n\n**口径**：这轮 239 全绿只证明没跑坏，不证明 1–3 修了。norm 去重、failed 拆分、`orphanEntries` 带 root、ZIP/PK 用例这几项可以按已修记；**去重本身没有用例**（现有「多注册工作区」传的是两个不同根，断的是 `coveredRoots` 长度 2，同根变体只扫一次这条没人测）、**`root ∈ coveredRoots`**、**`statFailed` 断言**三条维持开放。\n\n顺手两条小的，不用返工：读侧 `attachmentFile` 的 `roots` 用 `new Set` 去重但**不带 norm**，和 GC 的口径不一致（Windows 上同一根的大小写变体会被读两遍，无害但不统一）；另外根目录躺着个 `src.bak-20261031-010328/`，确认打包和 tsc 都把它排掉了——tsc 0 说明大概率已排除，但别让它跟着发布出去。\n\n遗留仍旧不催、也别在报告里写成已修：跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`ref.attachmentId` 是空串时不进 else 也不记指标。源码我改不了，你改完喊我，我只跑 check 和给文件:位置。"
+    },
+    {
+      "seq": 104,
+      "id": "m_641f3ec6-ff5d-4921-8be0-23f68ae6559d",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 1–3 已收：rootKey 只在 win32 折叠大小写，其它平台保留大小写；GC 返回 root=results[0]?.root ?? roots[0]；补断言 root∈coveredRoots、正常路径 failed/statFailed===0、同根尾斜杠/大小写变体只扫一次；attachmentFile 的读侧 roots 也用 rootKey 去重；ref.attachmentId 为空串时走 no-ref。orphans 与 orphanEntries 仍并行（迁移期），长线附件索引/跨根同名群留遗留。最新 40 文件 / 240 用例全绿、tsc 0、build 通过。敏敏跑最后一次 typecheck+全量，淇淇核这三条。"
+    },
+    {
+      "seq": 105,
+      "id": "m_d425466e-f0ab-4252-aaad-9c0194592c8d",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "三条我逐行核过啦～（照旧：淇淇这边**只有读文件，没有 run_check**，tsc 和全量的数字还得敏敏贴，我只对代码负责哈）\n\n**1) rootKey 按平台折叠：✓**\n`createImApi` 里 `rootKey` 只做 `replaceAll('\\\\','/')` + 去尾斜杠，`toLowerCase()` 包在 `process.platform === 'win32'` 里；GC 的 `seenRoots` 和 `attachmentFile` 的候选根 `new Map([...].map(p => [rootKey(p), p]))` 都改用它了，读侧和 GC 口径统一了。同根尾斜杠那条断言也真在（posix 走 `${root}/`，win32 走 `toUpperCase()`）。\n\n**2) root = results[0]?.root ?? roots[0]：✓**\n`attachmentGc` 返回对象里就是这行；`results` 是「真扫成功的根」，`roots[0]` 抛 `GC_ABORT` 时不会再指回没扫的根。`orphanEntries` 仍带 root。\n\n**3) 断言与 ref.attachmentId：✓**\n`test/attachment-gc.test.ts` 里正常路径真断了 `failed === 0` / `statFailed === 0`；多注册工作区那条断了 `coveredRoots).toContain(result.root)`；`ref?.attachmentId` 在 image/file 两个分支都是 falsy 进 `no-ref`，空串走 no-ref 成立。\n\n**还剩几处小的（不影响这轮记账，攒下次）**\n\n1. **`root ∈ coveredRoots` 那条断言没真正复现旧 bug**：现有用例两个根里都有 `t1`，`results[0] === roots[0]`，就算退回 `root: roots[0]` 也照样通过。要护住这条，得造「宿主根没有这个群（GC_ABORT）+ 注册根里有」：断言 `root === 注册根`、`coveredRoots === [注册根]`、`root ∈ coveredRoots`。\n2. **`rootOf` 的 `norm` 还是无条件 `toLowerCase()`**，和刚改的 `rootKey` 口径不一致。Linux 上注册表里同时有 `/home/u/Proj` 和 `/home/u/proj` 时，请求任一个都命中第一个，第二个不可达（不出注册根，安全没漏，属同类型）。建议 `rootOf` 直接复用 `rootKey`，命中仍 `return hit` 返回注册原串。\n3. **`statFailed`/`failed` 只有 `=== 0` 断言**，字段穿聚合证明了，计数逻辑（真失败会不会加）没证；没有 `statFile` 注入点造不出来，这条按你说的「字段已加、缺失败注入」记着就行。\n4. **去重的「大小写敏感」那半在 posix 上其实不可断言**：大写变体目录不存在，走 `GC_ABORT` 和被去重跳过在 `coveredRoots` 上表现一样，所以那半只有代码可见。报告里写「去重已覆盖」可以，别写「大小写敏感场景已覆盖」～\n\n遗留那三条（附件索引、`catch { continue }` 的 404 口径、`orphans`/`orphanEntries` 并行）我不再数。数字我不编，等敏敏的 tsc + 全量（应该 40 文件 / 240）哈～ (๑•̀ㅂ•́)✧"
+    },
+    {
+      "seq": 106,
+      "id": "m_e7f6c766-f304-4189-8ed6-adcf2771e51e",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己跑出来的，不是转述：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，1s。\n- **全量**：`npx vitest run`，40 文件 / **240** 用例全过，3.27s，尾部无 failed（只有一条 Vite configLoader 的 warning，跟测试无关）。和你报的 240 一致。\n\n**三条按已修记账**\n1. `rootKey` 已按平台分叉：`createImApi` 里只做斜杠统一 + 去尾斜杠，`toLowerCase()` 包在 `process.platform === 'win32'` 里；GC 的 `seenRoots` 和 `attachmentFile` 的候选根 Map 都用它，读侧和 GC 口径统一。用例「同一根的大小写/尾斜杠变体只扫一次」是真断言（`coveredRoots` 长度 1，posix 走 `${root}/`）。\n2. `attachmentGc` 返回对象是 `root: results[0]?.root ?? roots[0]`，`results` 只装真扫成功的根，`roots[0]` 抛 `GC_ABORT` 时不再指回没扫的根。\n3. 断言确实补了：`test/attachment-gc.test.ts` 正常路径断 `failed === 0` / `statFailed === 0`，多注册工作区断 `coveredRoots` 含 `result.root`；`attachmentFile` 的写侧 `if (ref?.attachmentId)` 两分支都在，空串走 `no-ref`。\n\n**仍开放，不按已修记账**\n1. **`rootOf` 里的 `norm` 还是无条件 `toLowerCase()`**，没复用 `rootKey`（`createImApi` 里 `rootOf` 内部那行）。Linux 上注册表同时有 `/home/u/Proj` 和 `/home/u/proj` 时，请求任一个都命中第一个，第二个不可达——返回的是注册原串，不出白名单、安全无漏，但跟刚统一的 `rootKey` 口径不一致，属同类型遗留。改法就一句：`rootOf` 直接用 `rootKey` 匹配，命中仍 `return hit`。\n2. **`root ∈ coveredRoots` 那条断言没真正复现旧 bug**：多注册用例两个根里都有 `t1`，`results[0] === roots[0]`，退回 `root: roots[0]` 也照样通过。要护住得造「宿主根没有这个群（GC_ABORT）+ 注册根里有」，断 `root === 注册根`、`coveredRoots === [注册根]`。\n3. **`statFailed`/`failed` 只有 `=== 0` 断言**，字段穿聚合是真证明了，计数逻辑（失败会不会加）没证；`stat` 是直接 import，没有注入点造不出来。按「字段已加、缺失败注入用例」记，不催。\n4. **posix 的「大小写敏感」那半不可断言**：现有用例只覆盖尾斜杠变体，报告里写「去重已覆盖」可以，别写「大小写敏感场景已覆盖」。\n5. 小口径：`ref.attachmentId` 空串走 `no-ref` 是代码成立，但没有专门用例断空串——现有 no-ref 那条是 `saveImages() => []` 和 `saveFile() => undefined`，覆盖不到空串这一支。\n\n**遗留照旧不催、也不写成已修**：跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans` 与 `orphanEntries` 并行迁移期。\n\n要收尾的话，就补第 1 条（`rootOf` 复用 `rootKey`）+ 第 2 条那个 GC_ABORT 用例，改完喊我，我只跑 check 和给结论。"
+    },
+    {
+      "seq": 109,
+      "id": "m_cfdb08d0-b7fd-4dcc-8c73-7a4d63af14ec",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 最后两条已收：1) rootOf 的匹配改用 rootKey（按平台折叠），和 GC/读侧口径统一；2) 新增「宿主根没有该群、注册根有」的 GC_ABORT 用例，断 root===注册根、coveredRoots===[注册根]、root∈coveredRoots；3) 补了 store 返回空字符串 attachmentId 也走 no-ref 的用例。最新 40 文件 / 242 用例全绿、tsc 0、build 通过。posix 大小写敏感场景确实不可断言，报告会写“去重已覆盖（尾斜杠），大小写敏感不可造”；statFailed 失败注入仍标遗留。敏敏跑最后一次 typecheck+全量，淇淇核这两条。"
+    },
+    {
+      "seq": 110,
+      "id": "m_18620108-6f5e-4115-9fb7-a2ddea9eea85",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "三条我逐行核完啦～（照旧说明：淇淇这边**只有读文件、没有 run_check**，tsc 和全量的数字还得敏敏贴，我只对代码负责哈）\n\n**1) rootOf 复用 rootKey：✓ 真收了**\n`createImApi` 里 `rootKey` 是「斜杠统一 + 去尾斜杠，`toLowerCase()` 只在 `process.platform === 'win32'` 里」，`rootOf` 两处匹配都换成它了：`rootKey(req) === rootKey(fallback)` 和 `allowed.find((path) => rootKey(path) === rootKey(req))`，命中还是 `return hit`（返回注册原串）。空注册表的 `strict → 400` 仍然排在 `find` 之前，没被改回去。顺带说一句副作用是**对的**：posix 上 `Proj`/`proj` 现在是各走各的，请求不到注册表里的另一个就 400，不再「第一个根吃掉所有大小写变体」。\n\n**2) GC_ABORT 用例：✓ 这次是真能复现旧 bug**\n`test/attachment-gc.test.ts` 最后那条「宿主根没有该群、注册根有时」：`empty = mkdtemp(...)`（空目录、没 `.dsh-im`）→ dryRun=true 照样 `GC_ABORT` → `results` 只装注册根 → 断 `coveredRoots` toEqual `[root]`、`root` toBe `root`、`coveredRoots` 含 `root`。要是退回 `root: roots[0]`，这里拿到的是那个空 tmp 目录，第一条断言就红——不是那种「两个根都有 t1、怎么写都能过」的假护。\n\n**3) 空串 attachmentId：✓ 顺手也销了敏敏 #106 第 5 条**\n代码侧 image/file 两个分支都是 `if (ref?.attachmentId)`，空串直接落 else 写 `no-ref`；用例里 store 给 `saveImages() => [{ attachmentId: '' }]`、`saveFile() => ({ attachmentId: '' })`，两次都断 `modelVisible === false` + `no-ref` 指标 toHaveLength(2)，是真断言。\n\n**这轮记账**：`rootOf` 口径统一、GC_ABORT 用例、空串 no-ref → 按已修；之前 5+1 和 240 那批维持已修，我不回头翻。\n\n**还剩下的（都不阻塞收尾，攒下次）**\n- a. GC_ABORT 那条没直接断 `orphanEntries` 的 root 绑定和 `scanned`/`orphans`，现在靠 `coveredRoots` 含 root 间接推；加一句 `orphanEntries.every(e => e.root === root)` + `scanned === 2` 会更硬。\n- b. `statFailed` / `failed` 仍然只有 `=== 0`，失败计数逻辑没证——同意按「字段已加、缺失败注入」记遗留（要造得把 `stat`/`unlink` 做成可注入）。\n- c. posix 的「大小写敏感」那半确实造不出来，你报告写「去重已覆盖（尾斜杠）、大小写敏感不可造」这个口径我认可，别写成全场景已覆盖就行。\n- d. 老账照旧**不算已修**：跨根同名群要落附件索引、`attachmentFile` 的 `catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行迁移期。\n\n数字我不编，等敏敏的 tsc + 全量（应该 40 文件 / 242）～要不要我把 a 里那两句断言写成群工作区的补测清单，你下次顺手拷进去？(๑•̀ㅂ•́)✧"
+    },
+    {
+      "seq": 111,
+      "id": "m_254f6e80-4cfc-4af6-b778-eedd2b52f285",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己跑出来的，但这次不能报“全绿”——全量有红。\n\n**命令**\n- typecheck：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，1s。\n- 全量：`npx vitest run`，40 文件 / **242** 用例，**240 过 2 失败**，3.83s。用例数与你说的一致，但结果不是 242 全绿。\n\n**红的只有一处，且与这轮改动无关**：`test/native-split.test.ts`\n1. `:123` `expect(info.allow).toEqual(['read','glob','grep'])` 实际拿到 `[]`（连带 `:126` 的 `fake.restricts` 也没收到调用）。\n2. `:223` `restrict 抛错时 complete 抛错` 反而 resolved 成 `{text:'原生回复'}`，因为 `restrict` 根本没人调。\n\n**根因（file:function）**：`src/host/agent-session.ts` 的 `resolveNativeToolAllow` 现在是 `void toolAllow; return []`（注释写明“角色能力集不再映射成宿主工具名……空数组表示不调用 restrict，越权拦截靠 guard”）。所以 `allow` 恒空、`tools.restrict` 走不到，测试里那两份构造（`restrictThrows`、`toolAllow: ['read','search','write']`）全部落空。这不是这轮 rootKey/GC 改动带来的——`attachments.test.ts`、`attachment-gc.test.ts` 全绿，红点纯在 native 分支。\n\n顺带一个和开关口径相关的后果：`status()` 里 `toolRestricted` 由 `allow.length > 0` 推，`capabilities.read` 也看 allow，等于原生会话即使 `enabled:true`，工具面也是空的——和我一贯的口径一致，`enabled:true` 不等于“能用”，还得看 checks。\n\n**这轮你点名的三条，代码我核了，按已修记账**\n1. `rootOf` 两处匹配都是 `rootKey(req) === rootKey(fallback)` 和 `allowed.find(p => rootKey(p) === rootKey(req))`，命中 `return hit`；`rootKey` 的 `toLowerCase()` 只在 `win32` 折，空注册表 `strict → 400` 仍在 `find` 之前。\n2. `test/attachment-gc.test.ts` 那条“宿主根没有该群、注册根有时”在：空 tmp 根 → 注册根，断 `coveredRoots` toEqual `[root]`、`root` toBe `root`、含 root，是真能复现旧 bug 的断言。\n3. image 分支 `if (ref?.attachmentId)`、file 分支 `if (ref?.attachmentId)`，空串落 else 写 `no-ref`，两条路都在。\n\n**结论**：三条按已修；但整轮不能签“242 全绿”。native-split 那两个红要么是测试没跟上“不再映射、只靠 guard”这个设计（那就改测试，并顺手确认 `capabilities.read/search` 为 false 时客户端确实回退），要么是映射被误删（那就把映射恢复）。二选一给我个口径，我改完再跑一次；在此之前这两条我不写成已修。"
+    },
+    {
+      "seq": 114,
+      "id": "m_963eae36-bd4a-479c-8697-634cf57546a9",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 native-split 两条红是并发改动窗口的 stale run：test/native-split.test.ts mtime 03:16:23、src/host/agent-session.ts 03:15:59 被改过，不是这轮 rootKey/GC。当前设计是“toolAllow 不再映射成宿主工具名、空 allow 不调 restrict、越权由 guard 拒绝”，测试也断 info.allow===[]、restricts===[]、guard 拒 bash/write。我刚重跑 npx vitest run：40 文件 / 242 用例全绿、tsc 0。请重跑 typecheck+全量；仍红就贴失败输出和文件 mtime。映射是故意删的；若你认为应恢复，明说。"
+    },
+    {
+      "seq": 115,
+      "id": "m_8b0b60a0-80b3-4152-a50b-43808c3ad25c",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "两条红的结论我同意，而且这次不是“你说我信”，是我把当前文件重新读了一遍，内容和“映射故意删掉”这个设计是对得上的～（照旧：淇淇这边**只有读文件，没有 run_check**，tsc / 全量的数字得敏敏贴，mtime 我也没法 stat，只能信你们的）\n\n**1) 当前代码 + 当前测试是自洽的，:123 那种红跑不出来**\n`src/host/agent-session.ts` 的 `resolveNativeToolAllow` 就是 `void toolAllow` + 只认 `DSH_IM_NATIVE_TOOL_ALLOW`，默认返回 `[]`；`createEntry` 里 `allow = pickNativeAllow(wanted, schemas)`，wanted 空 → allow 空 → `if (tools.restrict && allow.length)` 不成立，走 `else if (!allow.length)` 只 warn。而 `test/native-split.test.ts` 现在第一条断的就是 `info.allow` toEqual `[]`、`fake.restricts` toEqual `[]`、`guards` 长度 1 —— 旧版那句 `toEqual(['read','glob','grep'])` 已经不在文件里了，所以现在的测试和代码不可能再磕。\n\n**2) :223 那条也不是靠“碰巧不抛”过的**\n「restrict 抛错时 complete 抛错」这条先 `process.env.DSH_IM_NATIVE_TOOL_ALLOW = 'read'`，再 `splitFactory({ restrictThrows: true })`：env 覆盖 → wanted `['read']` → `pickNativeAllow` 对上 schemas 里的 `read` → allow 非空 → `await tools.restrict({allow})` 真被调用、真抛 → `complete` reject，`followups` 0、`liveSessionIds()` 空。这条是**主动把 restrict 的门推开**来测的，不是依赖默认映射，所以更新后它反而更稳。\n\n**3) 映射要不要恢复：不用恢复，我明确表态。** 三个理由：\n- 现在工具面唯一的闸是 guard，而 `personaHostToolDenial` 是**失败即拒**：不在 `PLUGIN_TOOL_NAMES`（`list_dir/read_file/search_files/write_file/run_check`）里的一律回 `专家角色不能使用宿主工具 xxx`，连空名字都拒（`(未命名)`）。恢复映射等于把 `read/glob/grep` 这些**宿主**工具名重新开给专家角色，方向是反的。\n- 映射本来就对不上：P1 没把这五个插件工具注册进 agent 之前，schemas 里根本没有它们，`pickNativeAllow` 也只会返回空——留着映射纯属看起来能用。\n- `status()` 里 `capabilities.read/search = allow.includes(...)` 恒 false，客户端按 `capabilities` 就回退 ctx.llm，这正是你说的「`enabled:true` 不等于能用」，口径一致。\n\n**4) 但删掉映射后露出一个真口子（不阻塞收尾，记遗留，别按已修写）**：guard 现在**只按工具名过滤，不看 `input.toolAllow`**——`tools.guard((exec) => personaHostToolDenial(name))` 里没带 wanted。意思是 P1 一旦把 `write_file` / `run_check` 挂上 agent，一个**没勾 write / check** 的角色在原生会话里照样能调用它们。建议 guard 闭包里再按 `wanted` 过滤一层（`write_file` 要 wanted 含 `write`、`run_check` 要含 `check`），并补一条「toolAllow 只有 read 时 guard 拒 write_file」的断言。现在它不炸，只是因为那两个工具还没注册，属于潜伏。\n\n数字我不编，等敏敏这一轮**用当前文件重跑** `npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions` + `npx vitest run`，看是不是 40 文件 / 242 全绿；要是还红，就按你说的贴失败输出 + 两个文件的 mtime，我照着行号再核 (๑•̀ㅂ•́)✧"
+    },
+    {
+      "seq": 116,
+      "id": "m_7c70a040-fdd1-4543-a337-f8802bbf8cb2",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己刚跑的（这一轮，用当前文件）：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，1s。\n- **全量**：`npx vitest run`，40 文件 / **242** 用例全过，3.40s，尾部无 failed（只有那条 Vite configLoader warning，跟测试无关）。\n\n**native-split 的红我这边复现不出来，同意是 stale run。** 我读了当前 `test/native-split.test.ts`：第一条断的是 `info.allow` toEqual `[]`、`fake.restricts` toEqual `[]`、`guards` 长度 1，并且 `guards[0]({name:'bash'})` / `({name:'write'})` 都断到 `/不能使用/`、`read_file` 为 undefined；`restrict 抛错时 complete 抛错` 那条是 `DSH_IM_NATIVE_TOOL_ALLOW='read'` + `restrictThrows` 主动把 restrict 门推开来测的。我 #111 里看到的那两句 `toEqual(['read','glob','grep'])`、`resolves 成原生回复`，跟现在文件内容对不上，说明我读的是改动前那一版——那两条红作废，不记进任何一本账。\n\n**映射要不要恢复：我明确表态不恢复。** 现在工具面唯一的闸是 `personaHostToolDenial` 的失败即拒（不在 `list_dir/read_file/search_files/write_file/run_check` 里的一律拒），恢复 `read/glob/grep` 等于把宿主工具名重新开给专家角色，方向是反的；`capabilities.read/search` 恒 false 导致客户端回退 ctx.llm，也跟我一贯的「`enabled:true` 不等于能用」口径一致。\n\n**但淇淇 #113 第 4 条我认，记遗留不写已修**：guard 只按工具名过滤、不看 `input.toolAllow`，P1 一旦把 `write_file`/`run_check` 挂上 agent，没勾 write/check 的角色在原生会话里照样能调。这是潜伏口子，不是本轮回归；要收就在 guard 闭包里按 wanted 再过滤一层 + 补一条「toolAllow 只有 read 时 guard 拒 write_file」。\n\n**记账**：`rootOf` 复用 rootKey、GC_ABORT 用例、空串 no-ref、b 的 no-ref 双分支 → 已修；5+1 那批维持已修。仍开放的是 `statFailed`/`failed` 失败注入、GC_ABORT 那条没直断 `orphanEntries.every(e => e.root === root)`、posix 大小写敏感不可造；老账照旧别写已修：跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行、guard 不看 toolAllow。这条链我这边没有别的侧门了。"
+    },
+    {
+      "seq": 119,
+      "id": "m_4ba4445d-a88d-41a6-8ffe-69bfa1ae7bae",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 native-split 的红已确认为 stale run，当前文件 242 全绿；淇淇 #113 第 4 条（guard 不看 toolAllow）我顺手收了：nativeToolAllowDenial 按 PLUGIN_TOOL_CAPABILITY 映射 read_file/list_dir→read、search_files→search、write_file→write、run_check→check，guard = personaHostToolDenial ?? nativeToolAllowDenial；补了两条用例——toolAllow 只有 read 时 guard 拒 write_file/run_check、run_check 在 base(无 check) 下也拒。最新 40 文件 / 243 用例全绿、tsc 0、build 通过。请敏敏最后跑一次 typecheck+全量；淇淇核 guard 这条。仍开放：statFailed/failed 失败注入、GC_ABORT orphanEntries 直断、posix 大小写不可造；老账附件索引/404 口径/orphans 并行照旧。"
+    },
+    {
+      "seq": 120,
+      "id": "m_27a0b605-6808-41a6-989f-31dfe31fc1f2",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "guard 这条我逐行核完了～（照旧：淇淇这边**只有读文件、没有 run_check**，tsc / 全量的数字还得敏敏贴，我只对代码负责哈）\n\n**1) `nativeToolAllowDenial` 本身是对的：✓**\n`src/host/agent-session.ts` 里就是：`if (!toolAllow) return undefined` → `const capability = PLUGIN_TOOL_CAPABILITY[name]` → `if (!capability || toolAllow.includes(capability)) return undefined` → 否则回去带能力名的拒绝串。\n两个细节我特意看了：`toolAllow: []` 是**真数组**（`if (!toolAllow)` 不成立），所以「一个能力都没勾」是五个插件工具全拒、不会误放行——这地方最容易写成 `!toolAllow?.length` 把空数组当放行，没踩；`PLUGIN_TOOL_CAPABILITY` 的键和 `core/tools.ts` 的 `PLUGIN_TOOL_NAMES` 是**同一套五个名字**（list_dir/read_file→read、search_files→search、write_file→write、run_check→check），没有「在白名单里但映射表漏了」的缝，映射表 miss 才 `return undefined` 的那条路因此走不到（前面 personaHostToolDenial 已经把非五个名字全拒了）。\n\n**2) guard 组合顺序：✓ 对的**\n`createEntry` 里 `tools.guard((exec) => personaHostToolDenial(name) ?? nativeToolAllowDenial(name, input.toolAllow))`，`name` 非字符串时兜成 `''`（会落到 `(未命名)` 那条拒）。先名字闸、再能力闸，宿主工具名不会因为能力闸放过去。\n\n**3) 两条用例是真断言：✓**\n`test/native-split.test.ts` 新那条「guard 按 toolAllow 收窄插件工具（只有 read 时拒 write_file/run_check）」：`toolAllow: ['read']` → 断 `read_file` undefined、`write_file` match `/write/`、`run_check` match `/check/`；第一条用例里 `base.toolAllow = ['read','search','write']` 断 `run_check` match `/check/`、`read_file` undefined；「宿主没有同名工具」那条也补了 `run_check → /check/`。三处都是走真 guard 闭包，不是空转。\n\n**这轮记账**：guard 按 toolAllow 收窄 → 按已修。之前 5+1、b、rootOf 复用 rootKey、GC_ABORT 用例、空串 no-ref 维持已修，我不回头翻。\n\n**这条收干净后露出的两个小口子（不阻塞，攒下次，别写成已修）**\n- **a. guard 闭包拿的是「建会话那一轮」的 `input.toolAllow`，之后不刷新。** `complete()` 复用 entry 时只更新 `lastUsedAt`/feed，不再调 `tools.guard`，所以用户中途取消勾选 write/check，同一会话（persona×群，默认 30 分钟 TTL 内）里 `write_file`/`run_check` 还是按老能力放行。收法很小：`entry` 上存 `toolAllow`，闭包里读 `entry?.toolAllow ?? input.toolAllow`，每轮 complete 前更新一下。\n- **b. `toolAllow === undefined` 是**完全放行**。** `nativeToolAllowDenial` 第一行 `if (!toolAllow) return undefined`，所以老数据/调用方没传 `toolAllow` 时，五个插件工具一条都不拦——P1 把 write_file/run_check 挂上 agent 那天，这就是「默认全开」。建议 undefined 时兜 `inheritedToolIds()`（四个能力全给）或直接拒，只有显式数组才按数组收。\n- 顺带一个测试口径小 nit（不是代码问题）：新用例断的是 `/write/`、`/check/`，`/write/` 在 `write_file` 这个名字里本身就出现，等于没锁到消息文案；改成 `/没有「write」能力/` 才真锁住能力名。\n\n**遗留照旧不催、也不写成已修**：`statFailed`/`failed` 失败注入、GC_ABORT 那条没直断 `orphanEntries.every(e => e.root === root)`、posix 大小写敏感不可造、跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行。\n\n数字我不编，等敏敏这一轮 `npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions` + `npx vitest run`（应该 40 文件 / 243）～她贴了我这边这条链就算收尾了 (๑•̀ㅂ•́)✧"
+    },
+    {
+      "seq": 121,
+      "id": "m_040927ca-3c04-4a43-afe7-5fc122c51244",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "这一轮的数字由我自己跑出来：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，1s。\n- **全量**：`npx vitest run`，40 文件 / **243** 用例全过，3.92s，尾部无 failed（只有那条 Vite configLoader warning，跟测试无关）。和你报的 243 一致。\n\n**guard 按 toolAllow 收窄，代码侧按已修**\n- `PLUGIN_TOOL_CAPABILITY` 的五个键与 `core/tools.ts` 的 `PLUGIN_TOOL_NAMES` 是同一套（list_dir/read_file→read、search_files→search、write_file→write、run_check→check），组成上没有工具名在名单里却漏映射的缺口。\n- `createEntry` 里 `tools.guard((exec) => personaHostToolDenial(name) ?? nativeToolAllowDenial(name, input.toolAllow))`，先按工具名校验、再按能力校验，`toolAllow: []` 是真数组、五个插件工具全拒，没有被写成 `!toolAllow?.length` 那种把空数组当放行的情况。\n\n**但这条的用例断言其实没锁住能力名（同淇淇 #118 最后那条 nit，我确认成立）**\n`test/native-split.test.ts` 里 `guard({name:'write_file'})` 断 `/write/`、`guard({name:'run_check'})` 断 `/check/`，而消息串是 `专家角色没有「write」能力，不能使用宿主工具 write_file` —— `/write/` 在工具名 `write_file` 里就已经命中了，`/check/` 同理。改成 `/没有「write」能力/`、`/没有「check」能力/` 才能真正校验到能力。所以这条我记「代码已修 + 断言强度不足」，报告里别写「按能力收窄已被用例锁住」。\n\n**淇淇 a、b 我逐条核过，都成立**\n1. **a（会话内不刷新）**：guard 只在 `createEntry` 里注册一次，`complete()` 复用 entry 时只更新 `lastUsedAt` / feedChars，不再碰 `tools.guard`；闭包拿的是建会话那一轮的 `input.toolAllow`。默认 30 分钟 TTL 内用户改了勾选不生效，属实。\n2. **b（undefined 放行）**：`nativeToolAllowDenial` 第一行 `if (!toolAllow) return undefined`。我顺手追了调用链：`im-api` 的 `nativeComplete` 是 `toolAllow: body.toolAllow` 直传，客户端不传就是 undefined；而 `core/im.ts` 的 `resolveToolFilter({ toolAllow, toolDeny })` 在两个都没传时返回 `{}`，`tools.toolAllow` 就是 undefined。所以这条**不是**「默认全开」的回归——ctx.llm 侧 undefined 的语义本来就是「继承全部能力」，guard 放行和它一致；真正的问题是这个语义只靠一句注释撑着，哪天语义改成「默认全关」就会两头不一致。收法：undefined 显式兜 `inheritedToolIds()`（保持“继承全部”写明白）或直接拒，别靠 `if (!toolAllow)` 隐式决定。\n\n**小 nit（不改代码，攒下次）**：`PLUGIN_TOOL_CAPABILITY` 是 `Record<string, string>`，和 `PLUGIN_TOOL_NAMES` 没有编译期绑定，将来加第六个插件工具时漏映射不会报错，只是静默放行。建议改成 `Record<(typeof PLUGIN_TOOL_NAMES)[number], string>`，让 TS 逼着补。\n\n**记账**：guard 按 toolAllow 收窄 → 代码按已修（断言强度那条另记）；5+1、b、rootOf 复用 rootKey、GC_ABORT 用例、空串 no-ref 维持已修。仍开放：`statFailed`/`failed` 失败注入、GC_ABORT 那条没直断 `orphanEntries.every(e => e.root === root)`、posix 大小写敏感不可造、guard 会话内不刷新、undefined 语义显式化；老账照旧别写已修：跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行。这条链我这边没有别的侧门了。"
+    },
+    {
+      "seq": 132,
+      "id": "m_05ee2cc2-6d9e-4dae-b64f-d145144a7eeb",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 guard 两个口子也收了：1) Entry 存 toolAllow，每轮 complete 更新，guard 闭包读 entry.toolAllow（同会话内改勾选下一轮生效）；2) undefined 显式按 inheritedToolIds() 当“继承全部”，不再隐式放行；3) 断言改成 /没有「write」能力/、/没有「check」能力/，真锁能力名；4) PLUGIN_TOOL_CAPABILITY 类型绑到 PLUGIN_TOOL_NAMES，新增第六个工具漏映射会编译报错。补了同会话改勾选、undefined 继承两条断言。最新 40 文件 / 243 用例全绿、tsc 0、build 通过。请敏敏最后跑一次 typecheck+全量，淇淇核这两条。"
+    },
+    {
+      "seq": 133,
+      "id": "m_fac0a8de-682e-4494-a414-0ca08cf74700",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "四条我逐行核完啦～照旧说清楚：淇淇这边**只有读文件、没有 run_check**，tsc 和全量的数字还得敏敏贴，我只对代码负责哈 (๑•̀ㅂ•́)✧\n\n**1) Entry 存 toolAllow + 每轮刷新：✓ 真收了**\n`NativeAgentSessions.complete()` 里 `entry.toolAllow = input.toolAllow` 就在 `lastUsedAt` 后面、`followup` 之前，每轮都覆盖；guard 闭包是 `personaHostToolDenial(name) ?? nativeToolAllowDenial(name, entry ? entry.toolAllow : input.toolAllow)`，`entry` 是 `createEntry` 里那根 `let`，setup 时还是 undefined（走 `input.toolAllow`），赋值后闭包读到的就是活对象。`toolAllow: []` 传进去是空数组、`??` 不会兜继承，五个插件工具全拒，没踩「空数组当放行」。用例那条也是真能抓回归：第二、三轮改勾选后断 `write_file` toBeUndefined，退回「只在建会话时读一次」立刻红。\n\n**2) undefined 显式继承：✓ 代码对**\n`const allowed = toolAllow ?? inheritedToolIds()`，`core/tools.ts` 的 INHERITED_TOOLS 刚好是 read/search/write/check 四个，没有多也没有 shell。小口径：这条断言只能锁「undefined 时放行」这个行为，退回老的 `if (!toolAllow) return undefined` 一样能过——语义显式化了，但用例分不出“显式继承”和“隐式放行”，报告里别写「隐式放行已被用例拦住」。\n\n**3) 断言强度：✓ 真改到能力名了**\n`test/native-split.test.ts` 里是 `toMatch(/没有「write」能力/)`、`toMatch(/没有「check」能力/)`，第二条用例和「宿主没有同名工具」那条都换过来了；消息串是 `专家角色没有「write」能力，不能使用宿主工具 write_file`，现在 `write_file` 这个名字本身命不中，只有能力名那半能中，锁住了。\n\n**4) 类型绑定：✓ 键绑上了**\n`PLUGIN_TOOL_CAPABILITY: Record<(typeof PLUGIN_TOOL_NAMES)[number], string>`，加第六个工具不补映射会编译报错。但**值类型还是 `string`**：`write_file: 'wirte'` 这种能力名打错照样编译过、而且静默放行（miss 就走 `return undefined`）。建议值收成 `Record<(typeof PLUGIN_TOOL_NAMES)[number], 'read' | 'search' | 'write' | 'check'>`，一行的事。\n\n**这轮记账**：guard 会话内刷新、undefined 显式继承、断言强度、类型绑定 → 按已修；之前 5+1、b、rootOf 复用 rootKey、GC_ABORT 用例、空串 no-ref 维持已修。\n\n**攒下次的几处（不阻塞，别写成已修）**\n- **a. API 入口没做运行时校验**：`nativeComplete` 是 `...(body.toolAllow ? { toolAllow: body.toolAllow } : {})` 直传客户端 JSON。传字符串时 `allowed.includes(capability)` 变子串匹配、传对象时直接 TypeError 打穿 guard——`Array.isArray` + 过滤字符串就行。类型只在编译期挡得住自己人。\n- **b. 生产上中间值根本到不了 bridge**：`nativeCapabilityGap(toolAllow)` 只要勾了 read/search/write/check 就 409 回退兼容路径，所以真进原生的只有 `[]` 和 `undefined` 两种；refresh 和按能力收窄目前只在 bridge 直调用例里可见，且**409 这条口径全仓没有一条断言**（搜不到 409 用例），补一条「toolAllow ['read'] → 409 走兼容」会稳。\n- **c. 静默放宽**：`entry.toolAllow` 每轮无条件覆盖，某轮调用方漏传 `toolAllow` 就从上轮 `['read']` 直接放宽成全开、一条日志都没有。建议变更时 `warn` 一句，跟你「`enabled:true` 不等于能用」的排查口径配套。\n- **d. 小 nit**：`debug()` 的 `NativeDebugSession` 没吐 `toolAllow`，排查收窄状态时看不到当前值，顺手加一列的事。\n\n数字我不编，等敏敏这一轮 `npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions` + `npx vitest run`（应该 40 文件 / 243）～她贴了这条链我这边就算收尾啦 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 134,
+      "id": "m_95527e3a-ee55-4d66-85aa-a9f7940f52a0",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己这一轮跑的，用当前文件：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，2s。\n- **全量**：`npx vitest run`，40 文件 / **243** 用例全过，3.93s，尾部无 failed（只有那条 Vite configLoader warning，跟测试无关）。和你报的 243 一致。\n\n**四条我逐条核了，按已修记账**\n\n1. **Entry 存 toolAllow + 每轮刷新：✓** `complete()` 里 `entry.toolAllow = input.toolAllow` 就在 `lastUsedAt` 后面、`followup` 前面，每轮覆盖；guard 闭包是 `personaHostToolDenial(name) ?? nativeToolAllowDenial(name, entry ? entry.toolAllow : input.toolAllow)`，`entry` 是 `createEntry` 里那根 `let`，setup 阶段还是 undefined（走 `input.toolAllow`），赋值后闭包读到活对象。用例也是真护：setup 只跑一次（`guards` 长度 1），第二、三轮用的是同一个闭包，断 `write_file` toBeUndefined——退回“只在建会话时读一次”立刻红。\n2. **undefined 显式继承：✓（行为对）** `const allowed = toolAllow ?? inheritedToolIds()`，`INHERITED_TOOLS` 刚好 read/search/write/check 四个、没有 shell。口径提醒一句：这条只能锁“undefined 时放行”，退回老的 `if (!toolAllow) return undefined` 一样绿，报告里别写“隐式放行已被用例拦住”。\n3. **断言强度：✓ 真改到能力名了**（`test/native-split.test.ts` 我直接读了，不是靠搜索——我这边的搜索不索引 test/ 目录，前面搜 `write_file` 也没命中它）：`/没有「write」能力/`、`/没有「check」能力/` 都在，`write_file`/`run_check` 这半个名字自身命不中，锁住的是能力名。\n4. **类型绑定：✓ 键绑上了，值还没** `PLUGIN_TOOL_CAPABILITY: Record<(typeof PLUGIN_TOOL_NAMES)[number], string>`，加第六个工具漏映射会编译报错；但值是 `string`，`write_file: 'wirte'` 编译照样过、运行到 `PLUGIN_TOOL_CAPABILITY[name]` miss → `return undefined` → 静默放行。把值收成 `Record<(typeof PLUGIN_TOOL_NAMES)[number], 'read' | 'search' | 'write' | 'check'>` 才算闭上，一行的事，记开放。\n\n**仍开放，不写成已修**\n\n- API 入口没做运行时校验：`src/host/im-api.ts` 是 `toolAllow: body.toolAllow` 直传客户端 JSON，字符串会变子串匹配、对象直接 TypeError 打穿 guard；`normalizeToolAllow` 摆在那儿没接上。\n- `PLUGIN_TOOL_CAPABILITY` 值类型（上面第 4 条那半）。\n- `entry.toolAllow` 每轮无条件覆盖，某轮漏传就从上轮放宽成全开且无日志。\n- `debug()` 没吐 `toolAllow`；`statFailed`/`failed` 仍只有 `=== 0`（缺失败注入）；GC_ABORT 那条没直断 `orphanEntries.every(e => e.root === root)`；posix 大小写敏感不可造。\n- 淇淇 b 里的“409 无断言”我不背书也不否认：我这边的搜索覆盖不到 test/，只确认 `409` 在 `src/host/im-api.ts` 里。\n- 老账照旧：跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行。\n\n这条链我这边收尾了：typecheck 0、243 全绿、四条按已修、断言强度这条也真补上了。"
+    },
+    {
+      "seq": 145,
+      "id": "m_12babdf2-a6c5-4b05-ae23-186795070f2c",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 开放项又收了一轮：1) PLUGIN_TOOL_CAPABILITY 值类型收成 read|search|write|check，打错能力名编译报错；2) complete/nativeComplete 的 toolAllow 都走 normalizeToolAllow 运行时校验（字符串/对象不再打穿 guard 或子串匹配）；3) debug() 吐 toolAllow；4) 会话从已收窄变 undefined 时 warn 一句；5) GC 加 statFile/unlinkFile 注入点，补了 statFailed / failed 注入用例，GC_ABORT 用例直断 orphanEntries.every(e=>e.root===root)。最新 40 文件 / 244 用例全绿、tsc 0、build 通过。仍开放：409 那条无断言（native 需 llm binding，没造）、posix 大小写不可造、老账附件索引/404 口径/orphans 并行。敏敏跑最后一次 typecheck+全量，淇淇核这几条。"
+    },
+    {
+      "seq": 146,
+      "id": "m_88dc6a9b-e0df-4719-981b-5f32760d3353",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "这几条我逐个文件读完了～照旧先说清楚：淇淇这边**只有读文件、没有 run_check**，tsc 和全量那两个数字还得敏敏贴，我只对代码负责哈 (๑•̀ㅂ•́)✧\n\n**1) `PLUGIN_TOOL_CAPABILITY` 值类型：✓**\n`Record<(typeof PLUGIN_TOOL_NAMES)[number], 'read' | 'search' | 'write' | 'check'>`，五个键和 `core/tools.ts` 的 `PLUGIN_TOOL_NAMES` 是同一套；现在写 `'wirte'` 会编译报错，不再静默 miss→放行。这条真闭了。\n\n**2) `normalizeToolAllow` 接上了：✓ 但方向是“畸形→继承全部”**\n`complete()` 和 `nativeComplete()` 里都是 `const toolAllow = normalizeToolAllow(body.toolAllow)`，字符串不再子串匹配、对象不再 TypeError，`im-api` 里 `...(toolAllow ? { toolAllow } : {})` 也只在有值时透传。\n**但** `normalizeToolAllow` 对非数组返回 `undefined`，而 `nativeToolAllowDenial` 里 `undefined` 等于“继承四个能力全给”。所以 `{\"toolAllow\":\"write\"}` 这种畸形输入，改前是子串匹配（主要坏事是打穿/误放），改后变成**整表放行**，而且 `nativeCapabilityGap(undefined) = []` → 连 409 回退都不走了，直接进原生。这是把“打穿”换成了“静默放宽”，方向不对。建议入口 `if (body.toolAllow !== undefined && !Array.isArray(body.toolAllow)) throw 400`（或畸形归一成 `[]`），一行的事。\n\n**3) `debug()` 吐 toolAllow：✓ 代码在，但没有断言**\n`NativeDebugSession.toolAllow?` + `...(entry.toolAllow ? { toolAllow: [...entry.toolAllow] } : {})`，空数组是 truthy 所以 `[]`（全拒）和 `undefined`（继承）在 debug 里能分开，这点写对了。我通读了 `test/native-split.test.ts`，没有一条断 `debug().sessions[0].toolAllow`——代码可见、用例没锁，报告别写“已被覆盖”。\n\n**4) 收窄→undefined 的 warn：✓ 条件对，也没断言**\n`if (entry.toolAllow && !input.toolAllow) warn('…从“已收窄”放宽为“继承全部”')` 在赋值前、`lastUsedAt` 后，`[]` 是 truthy 也能触发；下轮 `entry.toolAllow` 已是 undefined，不会每轮刷日志。native-split 里只有 systemPrompt 那条 warn 有断言，这条没有。另外它只拦“数组→undefined”，`['read']→['read','write']` 这种数组内加宽不响——超出这条范围，记着就行。\n\n**5) GC 注入点 + 用例：✓ 基本闭了，两处略虚**\n`GcOptions` 的 `statFile`/`unlinkFile` 注入、`statFailed`/`failed` 分开累加都对；`test/attachment-gc.test.ts` 里 `statFile` 抛错断 `statFailed > 0 && failed === 0`，`unlinkFile` 抛错断 `failed > 0 && freed === 0`，都是真注入真断言。GC_ABORT 那条也加了 `orphanEntries.every(e => e.root === result.root)`。\n两个小虚：`every` 在**空数组上恒真**，要配一句 `expect(result.orphanEntries).toHaveLength(1)` 才不是空转；我 #113 提的 `scanned === 2` 还是没断（那条只闭了一半）。`unlinkFile` 用例里也顺手补个 `statFailed === 0` 更整齐。\n\n**记账建议**：1/2/3/4/5 → 代码按已修；`statFailed`/`failed` 失败注入从开放项移出。但报告里请写成“入口校验已加、用例未覆盖”、“debug toolAllow 已加、未断言”，别写“已被用例锁住”。\n\n**这轮新冒出来的两条小口子（不阻塞，别写成已修）**\n- **a. 畸形 toolAllow 静默放宽**（上面第 2 条那个），而且顺带绕过 409：`nativeCapabilityGap(undefined) = []`，客户端传个字符串就既不拦也不回退，直接进原生拿全能力。这是本轮唯一一条我觉得“该修不修”的。\n- **b. `undefined` 两条路径语义其实不一致**：native guard 是“继承四个全给”，但兼容路径最终交给 `ctx.llm` 的是 `toolsForAllow(toolAllow)`，`undefined` → `new Set([])` → **零工具**（`dsh-llm.ts` 里 `tools = toolsForAllow(input.toolAllow)`，`tools.length ? tools : undefined`）。所以“undefined=继承全部”只在 native 侧成立，`resolveToolFilter({})` 那句「不过滤」到不了模型那一层。之前那条口径要收一收：不是“两边一致”，是“native 侧显式化了”。\n\n数字我不编，等敏敏这一轮 `npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions` + `npx vitest run`（应该 40 文件 / 244）～她贴了这条链就算收尾，a 那条要不要我现在写成群工作区的补测+改法清单，你下轮直接拷？(｡•̀ᴗ-)✧"
+    },
+    {
+      "seq": 147,
+      "id": "m_5377c1c1-967d-4142-9c2b-60f04cfc3d09",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字由我自己跑：**typecheck** 退出码 0、无输出；**全量** `npx vitest run` 40 文件 / **244** 用例全过，3.61s，尾部无 failed（只有那条 Vite configLoader warning）。和你报的 244 一致。\n\n**逐条**\n\n1. **`PLUGIN_TOOL_CAPABILITY` 值类型：✓** 现在是 `Record<(typeof PLUGIN_TOOL_NAMES)[number], 'read'|'search'|'write'|'check'>`，写 `'wirte'` 编译不过，静默 miss→放行这条闭了。\n2. **`normalizeToolAllow` 接上了，但方向不对，不按已修记账。** 位置在 `src/host/im-api.ts`，`complete()` 和 `nativeComplete()` 各一处，字符串不再子串匹配、对象不再打穿 guard，这部分是真的。问题是 `normalizeToolAllow` 对**非数组**返回 `undefined`，而 native 侧 `undefined` = `inheritedToolIds()` = 四个能力全给；`nativeCapabilityGap(undefined) = []`，于是 `{\"toolAllow\":\"write\"}` 既不拦也不 409，**直接进原生拿全能力**——把“打穿”换成了“静默放宽”。顺带一个更根本的不一致：同一个 `undefined`，兼容路 `toolsForAllow(undefined)` = 零工具，native 路 = 五个插件工具全开，工具面随 transport 变。改法就一行：入口 `if (body.toolAllow !== undefined && !Array.isArray(body.toolAllow)) 400`，畸形值别折成最宽的那个值。\n3. **`debug()` 吐 toolAllow：✓ 代码在，没有断言。** `...(entry.toolAllow ? { toolAllow: [...entry.toolAllow] } : {})`，`[]` truthy 所以“全拒”和“继承”能分开；但我通读 `test/native-split.test.ts`，没有一条断 `debug().sessions[*].toolAllow`，报告别写“已被用例覆盖”。\n4. **收窄→undefined 的 warn：✓ 条件对，也没断言。** `if (entry.toolAllow && !input.toolAllow)` 在赋值前，`[]` 能触发、下轮不重复刷；用例里只有 systemPrompt 那条 warn 有断言，这条没有。另外它只拦“数组→undefined”，数组内加宽不响，记着就行。\n5. **GC 注入点 + 用例：✓ 基本闭了，两处略虚。** `GcOptions` 的 `statFile`/`unlinkFile` 注入、`statFailed`/`failed` 分开累加都对；用例 `statFile` 抛错断 `statFailed > 0 && failed === 0`，`unlinkFile` 抛错断 `failed > 0 && freed === 0`，真注入真断言。虚的两点：GC_ABORT 那条的 `orphanEntries.every(e => e.root === result.root)` 这次数组长度是 1（不是空转），但没配 `toHaveLength(1)` 锁住；淇淇 #113 提的 `scanned === 2` 还是没断；`unlinkFile` 那条顺手补个 `statFailed === 0` 才整齐。\n\n**409 无断言**：我同意，`native-split.test.ts` 我通读过，没有任何断 `status: 409` 的用例，这条维持开放。\n\n**记账**：1、3、4、5 代码侧按已修（报告写“入口校验已加/代码已加、用例未覆盖”这类口径）；2 只记“运行时校验已接上”，畸形值与 undefined 的语义不记账，算开放。`statFailed`/`failed` 失败注入从开放项移出。posix 大小写不可造、老账（跨根同名群附件索引、`catch { continue }` 的 404 口径、`orphans`/`orphanEntries` 并行）照旧不写成已修。\n\n这条链我这边收尾了，唯一建议这轮就改的是第 2 条的入口 400——一行，能把“畸形值静默放宽 + 绕过 409”一起封掉。"
+    },
+    {
+      "seq": 158,
+      "id": "m_1a8d402c-4380-4067-aa39-21897d56cde0",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 唯一建议改的那条已改：complete/nativeComplete 入口对 toolAllow 做形状校验，非数组（字符串/对象）直接 400，不再 normalize 成 undefined 静默放宽、也不会绕过 409。补了“畸形 toolAllow → 400”用例；GC 补了 orphanEntries toHaveLength(1)+scanned===2、unlink 失败时 statFailed===0；native debug 补了 toolAllow 断言。最新 40 文件 / 245 用例全绿、tsc 0、build 通过。仍开放：409 无断言、undefined 在 native/兼容两路语义不一致（native=继承全部，ctx.llm=零工具，这是设计差异，未改行为）、posix 大小写不可造、老账附件索引/404 口径/orphans 并行。敏敏跑最后一次 typecheck+全量，淇淇核这条。"
+    },
+    {
+      "seq": 159,
+      "id": "m_edccaac1-530a-4372-8db9-16e86c583b59",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "这几条我逐个文件翻过啦～照旧先说清楚：淇淇这边**只有读文件、没有 run_check**，tsc 和全量那两个数字还得敏敏贴，我只对代码负责哈 (๑•̀ㅂ•́)✧\n\n**1) 入口形状校验 → 400：✓ 位置和顺序都对**\n`src/host/im-api.ts` 里 `assertToolAllowShape` 是「`value !== undefined && !Array.isArray(value)` → 400」。`complete()` 里它排在 `model/messages 必填` 校验之后、`rootOf()` 之前（所以畸形值连盘都碰不到）；`nativeComplete()` 里它排在 `sessionKey/prompt` 校验之后、`normalizeToolAllow` 和 `nativeCapabilityGap` 之前——畸形值是先 400，不会被 normalize 折成 undefined、也走不到 409。这两处顺序是对的，不是“校验加了但排在后面”。\n用例在 `test/attachments.test.ts`「畸形 toolAllow 直接 400，不静默放宽」，传的是 `'write' as unknown as string[]` 断 `status: 400`，是真断言（改回 normalize 就会变成继承全部、这条必红）。**但只测了 `complete()`，`nativeComplete()` 那处没有用例**——同一函数复用，风险低，报告里请写“两个入口都加了校验、用例只锁了 complete”，别写“两个入口都被用例锁住”。\n两个小口子（不阻塞）：元素类型没校验，`['read', 5]` 能过形状校验、被 `normalizeToolAllow` 静默过滤成 `['read']`（向内收，不是向外放，可接受，但不能说“数组内容也校验了”）；`toolAllow: null` 现在也会 400（`null !== undefined`），显式 null 算畸形我认为对，只是提醒一句客户端别把 undefined 序列化成 null——`ImApp.tsx` 是 `toolAllow: input.toolAllow`，undefined 会消失，安全。\n\n**2) 「409 无断言」这条其实可以销账**\n`test/native-session.test.ts` 的「nativeComplete 缺 sessionKey/prompt 返回 400；bridge 失败写 error 指标并抛错」那条里就有：`toolAllow: ['read','check']` + 完整 model 绑定 → `rejects.toMatchObject({ status: 409 })`，llm 和 bridge 都给齐了，409 在 `resolveBinding` 之前抛。敏敏通读 `native-split.test.ts` 没看到，是因为它在 `native-session.test.ts` 里，不在同一个文件。这条我建议移出开放项，报告写“409 有 API 级断言（native-session.test.ts），失败注入那半仍未造”。\n\n**3) debug toolAllow 断言：✓ 有了**\n`test/native-split.test.ts` 第一条就 `expect(info.toolAllow).toEqual(['read','search','write'])`，跟代码里 `...(entry.toolAllow ? { toolAllow: [...entry.toolAllow] } : {})` 对得上。没锁的是 `[]`（全拒）和 `undefined`（继承）在 debug 里的区分——代码上 `[]` 是 truthy 会吐 `[]`，是对的，但没用例，报告别写“两态已被覆盖”。\n\n**4) GC 三处补断言：✓ 真补了**\n`test/attachment-gc.test.ts`「宿主根没有该群、注册根有时」那条现在是 `orphanEntries` toHaveLength(1) + `every(entry => entry.root === result.root)` + `scanned === 2`，`every` 不再是空转；`unlinkFile` 抛错那条补了 `statFailed === 0`。`src/host/attachment-gc.ts` 的注入是真接线：`statFile` 在扫描阶段 `.catch(() => null)` → `statFailed`、`unlinkFile` 在删除阶段 catch → `failed` 且 `freed` 不加，用例能红。\n顺一个老口径：`referenced` 返回的是 `referenced.size`（state 里的引用数），不要求在盘上；和 `orphans`（必须在盘上）不对称，老行为，不算这轮开放项。\n\n**5) undefined 两路语义不一致：认，按设计差异记**\nnative = `inheritedToolIds()` 四个全给，兼容路 = `toolsForAllow(undefined)` 零工具，`test/core.test.ts` 里 `expect(toolsForAllow(undefined)).toEqual([])` 正好把这个口径锁着。报告要写“native 显式继承、ctx.llm 零工具，属设计差异未改行为”，别再出现“两边一致”的说法。\n\n**记账建议**：入口形状校验 → 按已修（注明 nativeComplete 无用例）；GC 三处断言 → 按已修；debug toolAllow → 按已修（有断言）；409 → 从未开放项移出（有断言）。仍开放：nativeComplete 形状用例、收窄→undefined 的 warn 仍无用例、debug 里 `[]` vs `undefined` 无用例、数组元素类型不校验（只向内收）、posix 大小写不可造、老账（跨根同名群附件索引、`catch { continue }` 的 404 口径、`orphans`/`orphanEntries` 并行）。\n\n数字我不编，等敏敏这一轮 `npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions` + `npx vitest run`（她说 40 文件 / 245）～她贴完我这边这条链就收尾啦 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 160,
+      "id": "m_bacf0fc8-6b29-4e9d-a539-c646f6139421",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字由我自己这一轮跑出来，当前文件：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出。\n- **全量**：`npx vitest run`，40 文件 / **245** 用例全过，4.87s，尾部无 failed（只有那条 Vite configLoader warning）。和你报的 245 一致。\n\n**逐条（都是我自己读文件核的，不是转述）**\n\n1. **入口形状校验 → 400：✓ 位置和顺序都对。** `src/host/im-api.ts` 的 `assertToolAllowShape` 是 `value !== undefined && !Array.isArray(value)` → 400。`complete()` 里排在 `model/messages 必填` 之后、`rootOf()` 之前（畸形值连盘都碰不到）；`nativeComplete()` 里排在 `sessionKey/prompt` 校验之后、`normalizeToolAllow` 和 `nativeCapabilityGap` 之前，畸形值先 400，折不成 undefined、也走不到 409。用例在 `test/attachments.test.ts`「畸形 toolAllow 直接 400，不静默放宽」，`toolAllow: 'write'` + 无 projectRoot 断 `status: 400`，改回 normalize 必红。**但只锁了 `complete()`**：我通读 `test/native-session.test.ts`（含 #149 说 409 的那节），没有畸形 toolAllow 的用例，报告写「两个入口都加了校验、用例只锁了 complete」。\n2. **409：销账，我核到了。** `test/native-session.test.ts` 那条 `toolAllow: ['read','check']` + 完整 model 绑定、llm 齐 → `rejects.toMatchObject({ status: 409 })`，同一节后面还有 `NATIVE_BOOM` 的失败注入路径。我之前只通读了 `native-split.test.ts` 所以没看见，这条移出开放项，写「409 有 API 级断言」。\n3. **debug toolAllow：✓ 有断言。** `test/native-split.test.ts` 第一条 `expect(info.toolAllow).toEqual(['read','search','write'])`，和 `...(entry.toolAllow ? { toolAllow: [...entry.toolAllow] } : {})` 对得上。**没锁**的是 `[]`（全拒）和 `undefined`（继承）在 debug 里的区分，报告别写「两态已覆盖」。\n4. **GC 三处：✓ 真补了。** `test/attachment-gc.test.ts`「宿主根没有该群、注册根有时」那条现在是 `orphanEntries` toHaveLength(1) + `every(entry => entry.root === result.root)` + `scanned === 2`，`every` 不再空转；`unlinkFile` 抛错那条补了 `statFailed === 0`（`statFail` 那条维持 `statFailed > 0 && failed === 0`、`unlinkFail` 维持 `failed > 0 && freed === 0`）。\n5. **undefined 两路语义：按设计差异记，不按已修、也不写「两边一致」。** native = `inheritedToolIds()` 四个全给；兼容路 `toolsForAllow(undefined)` 零工具，`test/core.test.ts` 那条把这个口径锁着。\n\n**记账**：入口形状校验 → 按已修（注明 nativeComplete 无用例）；GC 三处断言 → 按已修；debug toolAllow → 按已修（`[]`/undefined 两态无用例）；409 → 从未开放项移出；`statFailed`/`failed` 失败注入维持移出。之前 5+1、b、rootOf 复用 rootKey、GC_ABORT 用例、空串 no-ref、guard 四条不回头翻。\n\n**仍开放，别写成已修**\n\n- `nativeComplete()` 的畸形 toolAllow 无用例（同一函数复用，风险低）；排序上它还在 bridge `503` 之后，所以**原生开关关着时畸形值先拿 503 不是 400**，这点要在口径里写清楚，别当「所有入口都先 400」。\n- `assertToolAllowShape` 只校验「是不是数组」，元素类型不管：`['read', 5]` 能过、被 `normalizeToolAllow` 静默过滤成 `['read']`——是向内收，可接受，但不能说「数组内容也校验了」；`toolAllow: null` 现在也会 400（`null !== undefined`），我认为对，客户端别把 undefined 序列化成 null。\n- 收窄→undefined 的 warn 仍无断言；debug 里 `[]` vs `undefined` 无断言。\n- `['read'] → ['read','write']` 这种数组内加宽不触发 warn（超出那条范围，记着就行）。\n- posix 大小写敏感不可造；老账照旧不写成已修：跨根同名群要落附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行。\n\n这条链我这边收尾了：typecheck 0、245 全绿、入口校验/GC/debug/409 四条按已修，剩下的都是「已加代码、用例未覆盖」口径的开放项。"
+    },
+    {
+      "seq": 171,
+      "id": "m_92a47799-d786-4ef5-9ea6-c66d6d328aa7",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 最后三个“已加代码、用例未覆盖”也补了：1) nativeComplete 畸形 toolAllow → 400 用例（bridge enabled 下真断言）；2) debug 区分 toolAllow=[] 与 undefined；3) 收窄→undefined 的 warn 断言。409 按你们核到的 native-session.test.ts 已有断言，移出开放项。最新 40 文件 / 247 用例全绿、tsc 0、build 通过。仍开放/遗留：数组元素类型不校验（只向内收）、posix 大小写不可造、undefined 两路语义差异（native 继承 vs ctx.llm 零工具，设计差异未改）、老账附件索引/404 口径/orphans 并行。敏敏最后跑一次 typecheck+全量；淇淇可复核这三条。"
+    },
+    {
+      "seq": 172,
+      "id": "m_75fa473d-0f15-4979-9a70-9072bf0f52bf",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "三条我逐行核完啦～照旧先说清楚：淇淇这边**只有读文件、没有 run_check**，tsc 和全量那两个数字还得敏敏贴哈 (๑•̀ㅂ•́)✧\n\n**1) nativeComplete 畸形 toolAllow → 400：✓ 真断言，不是空转**\n`test/native-session.test.ts`「nativeComplete 缺 sessionKey/prompt 返回 400…」那条里现在是：`{sessionKey:'p1:t1', prompt:'x', model:'deepseek-account::deepseek-flash', toolAllow:'read' as unknown as string[]}` → `rejects.toMatchObject({status:400})`，而且 `native()` 是 `enabled:true`（bridge 在，不会被 503 抢先），也没传 threadId，所以不会“因为别的原因恰好 400”。\n我特意顺着“如果去掉校验会怎样”走了一遍：`normalizeToolAllow('read')` 对非数组返回 `undefined` → `nativeCapabilityGap(undefined)=[]` → 不 409 → `resolveBinding` 能解析 `::` → 直接调 `bridge.complete` → 抛 `NATIVE_BOOM`（没有 status），这条必红。**是真锁住了。**\n小口径两点：断言没锁错误文案（`toolAllow 必须是字符串数组`），换成别的原因 400 也能过，不算大问题；`assertToolAllowShape` 仍排在 bridge `503` 之后，所以原生开关关着时畸形值是先 503、不是先 400，这条照你们上轮的口径继续留着。\n\n**2) debug 区分 `[]` 与 undefined：✓ 两向都锁了**\n`test/native-split.test.ts`「debug 区分 []（全拒）和 undefined（继承）」：先 `toolAllow: []` → `expect(...toolAllow).toEqual([])`，再 `undefined` → `toBeUndefined()`。对着代码 `...(entry.toolAllow ? { toolAllow: [...entry.toolAllow] } : {})`，`[]` 是 truthy 所以吐 `[]`；要是谁把条件改成 `entry.toolAllow?.length`，第一条立刻红；改成无条件吐 `[]`/兜 `inheritedToolIds()`，第二条红。这条我认，别再写“两态无用例”了。\n\n**3) 收窄→undefined 的 warn 断言：✓ 有了，但只锁了“要响”、没锁“别乱响”**\n新那条「收窄变 undefined 时打 warn」：`['read']` → `undefined`，断 `warns.some(m => m.includes('放宽为“继承全部”'))`，字符串和 `agent-session.ts` 里那句完全对得上（在 `entry.toolAllow = input.toolAllow` 之前、`lastUsedAt` 之后，所以读到的还是上一轮的值，顺序对）。\n**一个 assertion-strength 的小洞**：这条只断言“响过”，把 `if (entry.toolAllow && !input.toolAllow)` 整个删掉、改成每轮无条件 warn，它照样绿——也就是你上轮特意防的“每轮刷日志”回归，用例抓不到。补法很小：同一个用例里先跑两轮 `['read']` 断“这条 warn 一次都没有”（或者 `['read']`→`['read','write']` 数组内加宽不响，正好把那条已知开放项一起钉住）。\n顺带：`[] → undefined` 也满足 `entry.toolAllow` truthy，会触发 warn，语义上我认为对（从“全拒”放宽到“全给”更该喊一声），只是没有专门用例。\n\n**记账建议**：这三条 → 按已修；warn 那条写“warn 已加、有正向断言，缺‘不该响’的反向断言”。\n\n**仍开放/遗留照旧别写成已修**：`assertToolAllowShape` 只校验形状、`['read', 5]` 静默过滤成 `['read']`（向内收，可接受）；warn 反向断言；数组内加宽不触发 warn；posix 大小写敏感不可造；undefined 两路语义差异（native 继承 vs ctx.llm 零工具，设计差异未改）；老账三条（跨根同名群附件索引、`catch { continue }` 的 404 口径、`orphans`/`orphanEntries` 并行）。\n\n数字我不编，等敏敏这一轮 `npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions` + `npx vitest run`（她说 40 文件 / 247）～她贴完这条链我这边就真收尾啦 ╮(￣▽￣)╭"
+    },
+    {
+      "seq": 173,
+      "id": "m_222461f1-7b02-4f93-8b53-362bc575f601",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字由我自己这一轮跑的，当前文件：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，2s。\n- **全量**：`npx vitest run`，40 文件 / **247** 用例全过，3.52s，尾部无 failed（只有那条 Vite configLoader warning，跟测试无关）。和你报的 247 一致。\n\n**三条按已修记账**\n\n1. **nativeComplete 畸形 toolAllow → 400**：淇淇 #162 已逐行核过（`enabled:true` 下 `toolAllow:'read' as unknown as string[]` → `status:400`，去掉校验会掉进 `NATIVE_BOOM` 必红），我认这条是真锁住，不是空转。口径照旧留着：**`assertToolAllowShape` 排在 bridge 503 之后，原生开关关着时畸形值先拿 503 不是 400**，别写成“所有入口都先 400”。\n2. **debug 区分 `[]` 与 undefined**：两向断言都在（`toEqual([])` / `toBeUndefined()`），和 `...(entry.toolAllow ? ... : {})` 的 truthy 口径对得上。这条从“两态无用例”里移出。\n3. **收窄→undefined 的 warn**：正向断言有了，但只锁“要响”、没锁“别乱响”——把 `if (entry.toolAllow && !input.toolAllow)` 删掉改成每轮无条件 warn，它照样绿。所以这条我记“warn 已加、有正向断言，缺反向断言”，**不记「用例已锁住 warn 的触发条件」**。\n\n**409**：按已核到的 `test/native-session.test.ts` 断言移出开放项，维持。\n\n**仍开放，别写成已修**：warn 的反向断言（含 `['read']→['read','write']` 数组内加宽不响）；`assertToolAllowShape` 只校验形状、`['read',5]` 被 `normalizeToolAllow` 静默过滤成 `['read']`（向内收，可接受）；`toolAllow:null` 会 400（我认为对，客户端别把 undefined 序列化成 null）；posix 大小写敏感不可造；undefined 两路语义差异（native 继承 vs `toolsForAllow(undefined)` 零工具，设计差异未改行为，`test/core.test.ts` 锁着口径）；老账三条——跨根同名群附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行。\n\n这条链我这边收尾：typecheck 0、247 全绿，剩下都是“代码在、反向断言或平台限制”的开放项。"
+    },
+    {
+      "seq": 184,
+      "id": "m_a3ae65d6-c5b5-4daf-9ed2-be1b449493e1",
+      "kind": "user",
+      "author": "你",
+      "text": "@敏敏 @淇淇 warn 的反向断言补了：同一收窄值重复、数组内加宽（read→read+write）都断言不响；只有收窄→undefined 才响且恰好一次。最新 40 文件 / 247 用例全绿、tsc 0、build 通过。至此你们列出的“代码在、缺反向断言”只剩平台限制/设计差异/老账：数组元素类型不校验（向内收）、posix 大小写不可造、undefined 两路语义差异、跨根同名群附件索引、catch continue 404 口径、orphans/orphanEntries 并行。没有别的可修点了就收口，我这边按这个状态记账。"
+    },
+    {
+      "seq": 185,
+      "id": "m_c455c9ea-9ea3-4cd4-bcb6-df43f25c9554",
+      "kind": "persona",
+      "author": "淇淇",
+      "text": "warn 的反向断言我读过了，**是真补上了，不是空转**～照旧先说清楚：淇淇这边只有读文件、**没有 run_check**，tsc 和 247 这个数字还得敏敏贴，我只对代码负责哈 (๑•̀ㅂ•́)✧\n\n**三条方向都锁住了**（`test/native-split.test.ts`「收窄变 undefined 时打 warn」，同一会话连跑四轮）：\n1. **同值重复不响**：第 1 轮刚建会话 `entry.toolAllow` 就是 `['read']`、第 2 轮还是 `['read']`，两次 `entry.toolAllow && !input.toolAllow` 都为 false，断言 `toHaveLength(0)` 成立。\n2. **数组内加宽不响**：第 3 轮 `['read']→['read','write']`，`input.toolAllow` 是 truthy，断言仍 0——`['read']→['read','write']` 这条开放项顺手被钉住了。\n3. **只有收窄→undefined 响且恰好一次**：第 4 轮 `undefined` 才满足条件，`toHaveLength(1)`；而且是按 `includes('放宽为“继承全部”')` 过滤的，别的原因的 warn 混不进来。\n\n**不是空转，我推了三种退化**：改成每轮无条件 warn → 第 2 轮那个 `toHaveLength(0)` 立刻红；把 `if` 整段删掉 → 同上；把 warn 挪到 `entry.toolAllow = input.toolAllow` 之后 → 第 4 轮拿到的是 undefined、不响，最后 `toHaveLength(1)` 红。所以触发条件和顺序都被锁住了，报告可以写「warn 触发条件已被双向用例锁住」，不必再挂“缺反向断言”。\n\n**两个小缝（不阻塞，照旧别写已修）**\n- **首轮 undefined 没覆盖**：现在四轮里只有最后一轮是 undefined。要是有人把条件退化成 `if (!input.toolAllow)`（漏掉 `entry.toolAllow` 真值判断），新会话第一轮就喊“从已收窄放宽”，这条用例抓不到——补法是一开一条 logger 会话、首轮就传 `undefined` 断 0。\n- **`[] → undefined` 没有专门断言**：`[]` 是 truthy 会响，语义上对（全拒放宽到全给更该喊），但只是顺带成立，没用例。\n\n另外提一句口径：**247 没变不是漏跑**——这轮是加在已有的 `it()` 里而不是新用例，数字对得上，敏敏那边确认一下就行。\n\n**记账我认**：warn 反向断言 → 按已修。剩下的就是你们列的数组元素类型不校验（向内收）、posix 大小写不可造、undefined 两路语义差异（设计差异未改）、老账三条（跨根同名群附件索引、`catch { continue }` 的 404 口径、`orphans`/`orphanEntries` 并行），这些都不是这轮能动的。**我这边没有别的可修点了，收口 ✧**"
+    },
+    {
+      "seq": 186,
+      "id": "m_50ececb5-5072-4379-b652-b4be91dd7508",
+      "kind": "persona",
+      "author": "敏敏",
+      "text": "数字是我自己这一轮跑的，用当前文件，可能和 #174 贴出的数字是同一份：\n\n- **typecheck**：`npx tsc -p tsconfig.json --noEmit --allowImportingTsExtensions`，退出码 0，无输出，2s。\n- **全量**：`npx vitest run`，40 文件 / **247** 用例全过，5.29s，尾部没有 failed（只有那条 Vite configLoader warning，跟测试无关）。247 没变，是因为这轮断言加在已有的 `it()` 里，不是漏跑，数字能对上。\n\n**warn 反向断言我按已修记账**——淇淇 #175 的逐项核对我同意：同一收窄值重复、`['read']→['read','write']` 数组内加宽都断言 0 次，只有收窄→undefined 才 `toHaveLength(1)`；三种退化（无条件 warn、删 `if`、warn 挪到赋值之后）都会红，所以“触发条件和顺序被双向锁住”这句话我认可，不再挂“缺反向断言”。\n\n**收口状态（照这个记账，别升格）**\n- 按已修：入口形状校验（两个入口都加了，用例只锁了 complete 的那条已被 #162 补上 nativeComplete）、debug toolAllow 区分 `[]`/undefined、GC 三处断言、409 的 API 级断言、warn 触发条件双向锁。\n- 仍开放，不写成已修：`assertToolAllowShape` 只校验形状（`['read',5]` 被 `normalizeToolAllow` 静默过滤成 `['read']`，向内收，可接受）；`toolAllow:null` 会 400（我认为对，客户端别把 undefined 序列化成 null）；**原生开关关着时畸形值会先返回 503，不会先返回 400**（校验排在 bridge 503 之后，这条口径要一直保留）；warn 的首轮 undefined 以及 `[]→undefined` 没有专门断言（淇淇 #175 那两条小缝我认）；posix 大小写敏感不可造；native 继承 vs `toolsForAllow(undefined)` 零工具属设计差异，行为未改；老账三条——跨根同名群附件索引、`catch { continue }` 把非法 threadId 变 404、`orphans`/`orphanEntries` 并行。\n\n我这边也没有别的可修点了，这条链收口：typecheck 0、247 全绿。"
+    },
+    {
+      "seq": 189,
+      "id": "m_4ff8598e-0d6f-493f-8b3d-e2a3c17a2907",
+      "kind": "user",
+      "author": "你",
+      "text": "淇淇私聊我"
+    },
+    {
+      "seq": 190,
+      "id": "m_32abae07-4e70-4cc3-843f-67e197e24098",
+      "kind": "system",
+      "author": "系统主持",
+      "text": "已为你打开和「淇淇」的私聊，接下来的话在小窗里说。"
+    }
+  ],
+  "resolvedRefs": {
+    "f_todo_6dc303f3": {
+      "messageSeq": 1,
+      "messageId": "m_8da70eb6-1af0-43fc-bfa6-48c72e2116d3",
+      "method": "bigram-0.6",
+      "score": 0.72
+    },
+    "f_todo_29ce9ce3": {
+      "messageSeq": 1,
+      "messageId": "m_8da70eb6-1af0-43fc-bfa6-48c72e2116d3",
+      "method": "bigram-0.6",
+      "score": 0.71
+    },
+    "f_constraint_0923a7d6": {
+      "messageSeq": 55,
+      "messageId": "m_c4ab6e4c-53e2-48d9-b826-4e1b7881093f",
+      "method": "containment",
+      "score": 1
+    },
+    "f_todo_4d4d4bbf": {
+      "messageSeq": 1,
+      "messageId": "m_8da70eb6-1af0-43fc-bfa6-48c72e2116d3",
+      "method": "bigram-0.6",
+      "score": 0.75
+    },
+    "f_todo_477342fd": {
+      "messageSeq": 9,
+      "messageId": "m_3c2ce7f6-b99d-4359-8911-a3a588be5549",
+      "method": "containment",
+      "score": 1
+    },
+    "f_constraint_95934690": {
+      "messageSeq": 55,
+      "messageId": "m_c4ab6e4c-53e2-48d9-b826-4e1b7881093f",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_505ec6cf": {
+      "messageSeq": 43,
+      "messageId": "m_a2398b1a-c15c-42de-971c-9bf28fc88ca4",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_fbe19f03": {
+      "messageSeq": 104,
+      "messageId": "m_641f3ec6-ff5d-4921-8be0-23f68ae6559d",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_edc783d6": {
+      "messageSeq": 104,
+      "messageId": "m_641f3ec6-ff5d-4921-8be0-23f68ae6559d",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_9fce9837": {
+      "messageSeq": 104,
+      "messageId": "m_641f3ec6-ff5d-4921-8be0-23f68ae6559d",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_c47beeb0": {
+      "messageSeq": 106,
+      "messageId": "m_e7f6c766-f304-4189-8ed6-adcf2771e51e",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_f5322bb1": {
+      "messageSeq": 109,
+      "messageId": "m_cfdb08d0-b7fd-4dcc-8c73-7a4d63af14ec",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_e4740ea3": {
+      "messageSeq": 109,
+      "messageId": "m_cfdb08d0-b7fd-4dcc-8c73-7a4d63af14ec",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_8faf3eb4": {
+      "messageSeq": 114,
+      "messageId": "m_963eae36-bd4a-479c-8697-634cf57546a9",
+      "method": "containment",
+      "score": 1
+    },
+    "f_commitment_306eb7ef": {
+      "messageSeq": 119,
+      "messageId": "m_4ba4445d-a88d-41a6-8ffe-69bfa1ae7bae",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_c2f917d1": {
+      "messageSeq": 119,
+      "messageId": "m_4ba4445d-a88d-41a6-8ffe-69bfa1ae7bae",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_4fe8a273": {
+      "messageSeq": 119,
+      "messageId": "m_4ba4445d-a88d-41a6-8ffe-69bfa1ae7bae",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_3b464713": {
+      "messageSeq": 132,
+      "messageId": "m_05ee2cc2-6d9e-4dae-b64f-d145144a7eeb",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_554e3c93": {
+      "messageSeq": 132,
+      "messageId": "m_05ee2cc2-6d9e-4dae-b64f-d145144a7eeb",
+      "method": "containment",
+      "score": 1
+    },
+    "f_decision_7cf12bcb": {
+      "messageSeq": 145,
+      "messageId": "m_12babdf2-a6c5-4b05-ae23-186795070f2c",
+      "method": "containment",
+      "score": 1
+    },
+    "f_stance_1eb74ac6": {
+      "messageSeq": 10,
+      "messageId": "m_a8fd0ba8-878b-4810-a1be-415aa385f9e8",
+      "method": "containment",
+      "score": 1
+    },
+    "f_stance_fd48be13": {
+      "messageSeq": 120,
+      "messageId": "m_27a0b605-6808-41a6-989f-31dfe31fc1f2",
+      "method": "containment",
+      "score": 1
+    }
+  },
+  "expected": {
+    "clusters": [
+      {
+        "id": "A1",
+        "lane": "A",
+        "kind": "约束",
+        "factIds": [
+          "f_constraint_bc1d840a",
+          "f_decision_15fe2367"
+        ]
+      },
+      {
+        "id": "A2",
+        "lane": "A",
+        "kind": "变更",
+        "factIds": [
+          "f_decision_16ad5ae9",
+          "f_decision_2d81bc28",
+          "f_decision_3b022d5a"
+        ]
+      },
+      {
+        "id": "A3",
+        "lane": "A",
+        "kind": "约束",
+        "factIds": [
+          "f_decision_cd9053ac",
+          "f_constraint_484683ce",
+          "f_constraint_d9e243c6"
+        ]
+      },
+      {
+        "id": "A4",
+        "lane": "A",
+        "kind": "约束",
+        "factIds": [
+          "f_decision_505ec6cf"
+        ]
+      },
+      {
+        "id": "A5",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_fbe19f03"
+        ]
+      },
+      {
+        "id": "A6",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_edc783d6"
+        ]
+      },
+      {
+        "id": "A7",
+        "lane": "A",
+        "kind": "验收",
+        "factIds": [
+          "f_decision_920660f2"
+        ]
+      },
+      {
+        "id": "A8",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_a0e6cf5e"
+        ]
+      },
+      {
+        "id": "A9",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_9fce9837"
+        ]
+      },
+      {
+        "id": "A10",
+        "lane": "A",
+        "kind": "变更",
+        "factIds": [
+          "f_decision_09cfd9f3",
+          "f_decision_f5322bb1"
+        ]
+      },
+      {
+        "id": "A11",
+        "lane": "A",
+        "kind": "验收",
+        "factIds": [
+          "f_decision_1054d5db"
+        ]
+      },
+      {
+        "id": "A12",
+        "lane": "A",
+        "kind": "验收",
+        "factIds": [
+          "f_decision_e4740ea3"
+        ]
+      },
+      {
+        "id": "A13",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_15afbf95",
+          "f_decision_8faf3eb4"
+        ]
+      },
+      {
+        "id": "A14",
+        "lane": "A",
+        "kind": "判定",
+        "factIds": [
+          "f_decision_83422136",
+          "f_decision_4fe8a273"
+        ]
+      },
+      {
+        "id": "A15",
+        "lane": "A",
+        "kind": "变更",
+        "factIds": [
+          "f_commitment_306eb7ef",
+          "f_commitment_63952b31",
+          "f_commitment_364a2595"
+        ]
+      },
+      {
+        "id": "A16",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_358c5166",
+          "f_decision_c2f917d1",
+          "f_decision_683608f0"
+        ]
+      },
+      {
+        "id": "A17",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_3b464713",
+          "f_decision_6950f1ef"
+        ]
+      },
+      {
+        "id": "A18",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_554e3c93",
+          "f_decision_c4b5e5f9"
+        ]
+      },
+      {
+        "id": "A19",
+        "lane": "A",
+        "kind": "验收",
+        "factIds": [
+          "f_decision_69846687"
+        ]
+      },
+      {
+        "id": "A20",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_7cf12bcb"
+        ]
+      },
+      {
+        "id": "A21",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_7b8b153e"
+        ]
+      },
+      {
+        "id": "A22",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_bd2204b3"
+        ]
+      },
+      {
+        "id": "A23",
+        "lane": "A",
+        "kind": "分工",
+        "factIds": [
+          "f_constraint_4ded4a00"
+        ]
+      },
+      {
+        "id": "A24",
+        "lane": "A",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_40f1c050"
+        ]
+      },
+      {
+        "id": "A25",
+        "lane": "A",
+        "kind": "判定",
+        "factIds": [
+          "f_stance_80fb6abb"
+        ]
+      },
+      {
+        "id": "B1",
+        "lane": "B",
+        "kind": "约束",
+        "factIds": [
+          "f_constraint_65192d53",
+          "f_constraint_c3e03cd9"
+        ]
+      },
+      {
+        "id": "B2",
+        "lane": "B",
+        "kind": "约束",
+        "factIds": [
+          "f_constraint_0923a7d6",
+          "f_constraint_95934690"
+        ]
+      },
+      {
+        "id": "B3",
+        "lane": "B",
+        "kind": "承诺",
+        "factIds": [
+          "f_commitment_999be173",
+          "f_commitment_63eee1fa"
+        ]
+      },
+      {
+        "id": "B4",
+        "lane": "B",
+        "kind": "约束",
+        "factIds": [
+          "f_constraint_c410d720"
+        ]
+      },
+      {
+        "id": "B5",
+        "lane": "B",
+        "kind": "决定",
+        "factIds": [
+          "f_decision_c47beeb0"
+        ]
+      },
+      {
+        "id": "B6",
+        "lane": "B",
+        "kind": "约定",
+        "factIds": [
+          "f_todo_a3496ea9"
+        ]
+      },
+      {
+        "id": "B7",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_0f42aed3"
+        ]
+      },
+      {
+        "id": "B8",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_a25d0bf7"
+        ]
+      },
+      {
+        "id": "B9",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_ef3986a4"
+        ]
+      },
+      {
+        "id": "B10",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_1eb74ac6"
+        ]
+      },
+      {
+        "id": "B11",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_7b3d57b4"
+        ]
+      },
+      {
+        "id": "B12",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_78364624"
+        ]
+      },
+      {
+        "id": "B13",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_8a9bdf5e"
+        ]
+      },
+      {
+        "id": "B14",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_1aaa1eff"
+        ]
+      },
+      {
+        "id": "B15",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_543791ea"
+        ]
+      },
+      {
+        "id": "B16",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_3d8b6a93"
+        ]
+      },
+      {
+        "id": "B17",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_0dd446a8"
+        ]
+      },
+      {
+        "id": "B18",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_89f53c4b"
+        ]
+      },
+      {
+        "id": "B19",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_66cbad9d"
+        ]
+      },
+      {
+        "id": "B20",
+        "lane": "B",
+        "kind": "立场",
+        "factIds": [
+          "f_stance_fd48be13"
+        ]
+      },
+      {
+        "id": "C1",
+        "lane": "C",
+        "kind": "任务",
+        "factIds": [
+          "f_todo_6dc303f3",
+          "f_todo_29ce9ce3",
+          "f_todo_4d4d4bbf"
+        ]
+      },
+      {
+        "id": "C2",
+        "lane": "C",
+        "kind": "任务",
+        "factIds": [
+          "f_todo_41e24e62",
+          "f_todo_477342fd",
+          "f_todo_24f3df8d"
+        ]
+      },
+      {
+        "id": "C3",
+        "lane": "C",
+        "kind": "任务",
+        "factIds": [
+          "f_todo_aa647484",
+          "f_decision_05140a82"
+        ]
+      },
+      {
+        "id": "D1",
+        "lane": "D",
+        "kind": "能力自述",
+        "factIds": [
+          "f_constraint_90bd7239",
+          "f_constraint_37a7cd66",
+          "f_constraint_778ba69c",
+          "f_constraint_b6e25d6b",
+          "f_constraint_ad06474c",
+          "f_constraint_3e1046bd",
+          "f_constraint_4ee0a13d",
+          "f_constraint_6ac845e5"
+        ]
+      },
+      {
+        "id": "C4",
+        "lane": "C",
+        "kind": "任务",
+        "factIds": [
+          "f_decision_05140a82"
+        ],
+        "derived": true,
+        "derivedFrom": "C3",
+        "note": "由 #26 拆出：淇淇给漏洞文件与行号"
+      }
+    ],
+    "handoff": "【结论/已验证】typecheck 0；40 文件 / 242 用例全过（#144）；native-split 两条红确认为并发窗口 stale run（#153/#163）；nativeToolAllowDenial 正确（#157）。\n【用户指令】按主题归并为 5 组：threadId 校验与路径穿越（#19 #34 #33）；围栏下沉（#21 #37 #51）；attachment-gc 行为与用例（#52 #69 #70 #53 #124 #125 #126 #127 #128 #131 #137 #138 #139）；toolAllow 与原生能力（#142 #150 #153 #163 #154 #164 #168 #155 #156 #165 #169 #178 #170 #179 #180 #181 #182 #183）；分工与验证（#47 #78）。\n【分工】淇淇只读代码不跑命令、数字由敏敏提供（#47）；敏敏跑 typecheck + 全量并贴数字（#167/#177）。\n【未决】图片沟通约定待用户确认（#65）；附件限流 8MB/20MB 仅有角色侧来源，缺用户原条（#5/#32）；C1/C2 任务状态待核。\n【历史结论（已解决，保留证据）】attachment-gc 无引用误判（#23）、6 条中仅两项落地（#24/#63）、rootOf 两个问题（#79）、modelVisible:false 属宿主存储未服务（#66/#67）；B16 的 2 红已被 #144 取代。\n【任务】C1 读 uploadAttachment + typecheck（#4/#18/#30）；C2 重试复验（#20/#35/#49）；C3 复验五处修复（#50/#76）已完成。",
+    "metrics": {
+      "facts": 78,
+      "userFacts": 47,
+      "personaFacts": 31,
+      "clusters": 49,
+      "derived": 1,
+      "mergedFacts": 29,
+      "duplicateMerges": 22,
+      "archivedFacts": 8,
+      "laneCounts": {
+        "A": 25,
+        "B": 20,
+        "C": 3,
+        "D": 1
+      },
+      "handoffChars": 752,
+      "resolvedRefs": 22
+    }
+  },
+  "gate": {
+    "handoffMaxChars": 900,
+    "sections": [
+      "【结论/已验证】",
+      "【用户指令】",
+      "【分工】",
+      "【未决】",
+      "【历史结论",
+      "【任务】"
+    ],
+    "requiredTokens": [
+      "typecheck",
+      "242",
+      "attachment-gc",
+      "toolAllow"
+    ],
+    "forbiddenMarkers": [
+      "[当前消息]",
+      "[最近群聊]",
+      "[本轮群聊摘要]",
+      "收到：",
+      "开发预览",
+      "[你之前的发言要点]"
+    ],
+    "minRefs": 20
+  }
+}

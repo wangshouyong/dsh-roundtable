@@ -39,12 +39,13 @@ export function buildCuratorPrompt(input: {
     '每条 fact 必须且只能放进一个簇；lane 含义：A 用户指令/验收，B 群共识（决定/立场/承诺/约束），C 任务，D 环境或能力自述。',
     '硬规则：用户 fact 只能进 A 或 C；角色 fact 只能进 B 或 D；角色陈述自己“没有 shell / 跑不了 / 只能在群里”等能力或环境限制时必须进 D；同一内容合并进同一簇。',
     'kind 必须从这套里选一个：约束、变更、决定、验收、判定、分工、承诺、约定、立场、任务、能力自述、事实。',
-    'status 可选，缺省 A/B/C=active、D=archived。取值：candidate（待确认）/ active（当前有效）/ applied（已落实的变更记录）/ done（已完成任务）/ resolved（已解决的历史结论）/ superseded（被更新结论取代，必须给 supersededByKey 指向新簇）/ expired（过期或一次性）/ archived（环境能力自述）。',
+    'status 可选，缺省 A/B/C=active、D=archived。取值：candidate（待确认）/ active（当前有效）/ applied（已落实的变更记录）/ done（已完成任务）/ resolved（已解决的历史结论）/ superseded（被更新结论取代，必须给 supersededByKey 指向新簇，并给 supersededReason 一句话说明为什么被否——交班时靠它避免重踩）/ expired（过期或一次性）/ archived（环境能力自述）。',
     'lane 与 status 约束：A 只允许 active/applied/candidate；B 只允许 active/candidate/resolved/superseded/expired；C 只允许 active/done/candidate；D 只允许 archived。',
     '簇正文单行、不超过 80 字，不要以“角色名：”开头，不得包含 [当前消息]、[最近群聊]、[本轮群聊摘要]、收到：、开发预览 这类 prompt 回声。',
+    '每个簇尽量给 quote：必须是某条 fact 原文里逐字出现的片段（不许改写、不许拼接、不许编）。没把握就不给，给了对不上会被降级。',
     'derived 只能从 C 簇拆出，lane 固定为 C，factIds 必须是来源簇 factIds 的子集。',
     '只输出 JSON 对象，不要解释、不要 Markdown 代码块：',
-    '{"clusters":[{"key":"A1","lane":"A","kind":"约束","status":"active","factIds":["f_..."],"text":"一句话"},{"key":"B1","lane":"B","kind":"立场","status":"superseded","supersededByKey":"B2","factIds":["f_..."],"text":"旧结论"}],"derived":[{"key":"C2","lane":"C","kind":"任务","fromKey":"C1","factIds":["f_..."],"text":"一句话"}]}',
+    '{"clusters":[{"key":"A1","lane":"A","kind":"约束","status":"active","factIds":["f_..."],"quote":"原文片段","text":"一句话"},{"key":"B1","lane":"B","kind":"立场","status":"superseded","supersededByKey":"B2","supersededReason":"旧结论为什么不成立","factIds":["f_..."],"text":"旧结论"}],"derived":[{"key":"C2","lane":"C","kind":"任务","fromKey":"C1","factIds":["f_..."],"text":"一句话"}]}',
   ].join('\n')
   const lines = input.facts.map((fact) => `- ${fact.factId} | ${fact.owner} | ${fact.kind} | ${fact.text}`)
   const prompt = [
@@ -167,6 +168,8 @@ export function parseCuratorOutput(raw: string): CuratorParseResult {
     const text = readText(cluster, label, errors)
     const factIds = readFactIds(cluster, label, errors)
     const supersededByKey = typeof cluster.supersededByKey === 'string' ? cluster.supersededByKey.trim() : ''
+    const supersededReason = typeof cluster.supersededReason === 'string' ? cluster.supersededReason.trim() : ''
+    const quote = typeof cluster.quote === 'string' ? cluster.quote.trim() : ''
     for (const factId of factIds) {
       if (seenFactIds.has(factId)) errors.push(`${label} factId 重复使用：${factId}`)
       else seenFactIds.add(factId)
@@ -177,8 +180,10 @@ export function parseCuratorOutput(raw: string): CuratorParseResult {
       kind,
       text,
       factIds,
+      ...(quote ? { quote } : {}),
       ...(status === undefined ? {} : { status }),
       ...(supersededByKey ? { supersededByKey } : {}),
+      ...(supersededReason ? { supersededReason } : {}),
     })
   })
 

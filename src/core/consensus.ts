@@ -10,6 +10,9 @@
  * - 输出版本由内容 hash 派生，幂等可回放。
  */
 import { isTransientClaim } from './facts.ts'
+import { checkClaim, type ClaimIssue } from './claim-check.ts'
+import { independentSourceCount, mergeEvidence, verifyEvidenceFreshness, type EvidenceRef } from './evidence.ts'
+import { detectSharedSources, type SharedSource } from './echo.ts'
 import { stableHash } from './receipt.ts'
 
 // 能力自述的判定在 facts 层（摘要 L2 / 角色状态 / 共识共用同一条规则），这里保留 re-export 兼容旧引用。
@@ -125,6 +128,8 @@ export interface ConsensusFact {
   text: string
   sourceMessageId?: string | null
   sourceMessageSeq?: number | null
+  /** 来源消息当时查过的材料（旧数据没有）。 */
+  evidenceRefs?: EvidenceRef[]
 }
 
 export interface ConsensusDraftCluster {
@@ -133,10 +138,14 @@ export interface ConsensusDraftCluster {
   kind: string
   factIds: string[]
   text: string
+  /** 模型给出的逐字引用（可选）；给了就要能在来源事实里逐字找到。 */
+  quote?: string
   /** 生命周期状态；缺省按 lane 默认（A/B/C=active，D=archived）。 */
   status?: ConsensusStatus
   /** status=superseded 时必填：取代它的簇 key（必须在本草稿里且不是自己）。 */
   supersededByKey?: string
+  /** status=superseded 时建议填：**为什么**被否（一句话，给交班用）。 */
+  supersededReason?: string
 }
 
 export interface ConsensusDraftDerived {
@@ -159,6 +168,11 @@ export interface ConsensusBuildOptions {
   mode: ConsensusMode
   /** 同一工作区的真实消息 id 集合；new 模式下用于校验 sourceMessageId 没写错。 */
   knownMessageIds?: readonly string[]
+  /**
+   * 证据新鲜度复核用的当前内容摘要（sourceKey → hash；undefined 表示读不到）。
+   * 传了才会复核：证据过期（内容变了）的簇会被标 staleEvidence 并降级到 candidate。
+   */
+  evidenceHashes?: ReadonlyMap<string, string | undefined>
 }
 
 export interface ConsensusRef {
@@ -166,6 +180,8 @@ export interface ConsensusRef {
   factEventSeq: number
   sourceMessageId: string | null
   sourceMessageSeq: number | null
+  /** 这条事实的来源消息当时查过的材料。 */
+  evidenceRefs?: EvidenceRef[]
 }
 
 export interface ConsensusCluster {
@@ -175,9 +191,29 @@ export interface ConsensusCluster {
   text: string
   factIds: string[]
   refs: ConsensusRef[]
+  /** 模型给出的逐字引用（原样保留，供面板核对）。 */
+  quote?: string
+  /** 本簇覆盖的事实所查过的材料（去重后）。 */
+  evidenceRefs?: EvidenceRef[]
+  /** 独立来源数：同源复述、同文件换版本都不增加这个数。 */
+  independentSources?: number
+  /** 本簇来源事实的发言人（去重）。 */
+  owners?: string[]
+  /** 证据过期：引用的材料在复核时已经不是当时的版本（内容变了）。 */
+  staleEvidence?: boolean
+  /** 语义校验没过的原因；命中时 status 已被降到 candidate。 */
+  claimIssues?: ClaimIssue[]
+  /**
+   * 单源结论：B 栏只有 1 条事实支撑。
+   * 不是错误，但**不足以当结论**——它不进 prompt 的权威段，只出现在「待确认」段。
+   * A 栏（用户指令）不受影响：用户说一次就是指令，不需要两个独立来源。
+   */
+  singleSource?: boolean
   status: ConsensusStatus
   /** status=superseded 时指向取代它的簇。 */
   supersededByKey?: string
+  /** 为什么被否：给交班用，避免下一棒重踩同一个坑。 */
+  supersededReason?: string
   chars: number
 }
 
@@ -198,6 +234,18 @@ export interface ConsensusState {
   mode: ConsensusMode
   clusters: ConsensusCluster[]
   derived: ConsensusDerived[]
+  /**
+   * 过程留痕：从 superseded 链**派生**，不新增事件类型。
+   * 为什么派生：事件类型会变成第二份真源，容易和簇状态对不上；派生出来的东西幂等、可回放。
+   */
+  process: {
+    /** 被否掉的结论：谁取代了它、为什么。 */
+    refuted: { target: string; by: string; reason?: string }[]
+    /** 改口：同一个人先说了 from、后改成 to。 */
+    positionChanges: { owner: string; from: string; to: string }[]
+  }
+  /** 同源回声：不同发言人引用同一份材料（独立来源数其实是 1）。 */
+  sharedSources: SharedSource[]
   metrics: {
     facts: number
     clusters: number
@@ -228,6 +276,19 @@ function containsEcho(text: string): boolean {
   return ECHO_MARKERS.some((marker) => text.includes(marker))
 }
 
+/**
+ * 单源判定：只看**独立来源**，不数人头。
+ *
+ * 实测教训：三个人读同一个文件、说同一句话，18 条事实聚成一簇——按"事实条数 > 1"判成非单源，
+ * 于是交班给出 `answer`。可独立来源只有一个，这就是同源回声，不能当三份依据。
+ *
+ * 没有证据时按事实条数兜底（一条事实本身就是单一依据）。
+ */
+function isSingleSource(factCount: number, evidenceRefs: readonly EvidenceRef[]): boolean {
+  if (evidenceRefs.length > 0) return independentSourceCount(evidenceRefs) < 2
+  return factCount === 1
+}
+
 function refsOf(factIds: readonly string[], factById: Map<string, ConsensusFact>): ConsensusRef[] {
   return factIds.map((factId) => {
     const fact = factById.get(factId) as ConsensusFact
@@ -236,6 +297,7 @@ function refsOf(factIds: readonly string[], factById: Map<string, ConsensusFact>
       factEventSeq: fact.eventSeq,
       sourceMessageId: fact.sourceMessageId ?? null,
       sourceMessageSeq: fact.sourceMessageSeq ?? null,
+      ...(fact.evidenceRefs?.length ? { evidenceRefs: fact.evidenceRefs } : {}),
     }
   })
 }
@@ -310,6 +372,9 @@ export function buildConsensusState(
   const used = new Map<string, string>()
   const keys = new Set<string>()
   const statusByKey = new Map<string, ConsensusStatus>()
+  /** 语义校验没过的簇：原因留档，状态已被降到 candidate。 */
+  const issuesByKey = new Map<string, ClaimIssue[]>()
+  const knownOwners = [...new Set(facts.map((fact) => fact.owner).filter((owner): owner is string => Boolean(owner)))]
   for (const cluster of draftClusters) {
     const key = cluster.key?.trim() ?? ''
     if (!key) errors.push('簇缺少 key')
@@ -347,6 +412,24 @@ export function buildConsensusState(
         else if (options.knownMessageIds && !options.knownMessageIds.includes(fact.sourceMessageId)) {
           errors.push(`sourceMessageId 不存在：${factId}`)
         }
+      }
+    }
+    // 语义校验：四道确定性谓词，只降级不拒绝。D 栏是能力自述，按设计不参与。
+    if (text && cluster.lane !== 'D') {
+      const issueFacts = cluster.factIds
+        .map((factId) => factById.get(factId))
+        .filter((fact): fact is ConsensusFact => Boolean(fact))
+        .map((fact) => ({ text: fact.text, ...(fact.owner ? { owner: fact.owner } : {}) }))
+      const checked = checkClaim({
+        text,
+        ...(cluster.quote?.trim() ? { quote: cluster.quote.trim() } : {}),
+        facts: issueFacts,
+        knownOwners,
+      })
+      if (!checked.ok) {
+        issuesByKey.set(key, checked.issues)
+        const current = statusByKey.get(key)
+        if (current && AUTHORITATIVE_STATUSES.includes(current)) statusByKey.set(key, 'candidate')
       }
     }
   }
@@ -387,6 +470,19 @@ export function buildConsensusState(
   const clusters: ConsensusCluster[] = draftClusters.map((cluster) => {
     const key = cluster.key.trim()
     const text = normalizeClusterText(cluster.text, cluster.factIds, factById)
+    const evidenceRefs = mergeEvidence(
+      ...cluster.factIds.map((factId) => factById.get(factId)?.evidenceRefs ?? []),
+    )
+    const owners = [...new Set(
+      cluster.factIds
+        .map((factId) => factById.get(factId)?.owner)
+        .filter((owner): owner is string => Boolean(owner)),
+    )]
+    const stale = options.evidenceHashes
+      ? verifyEvidenceFreshness(evidenceRefs, options.evidenceHashes).stale.length > 0
+      : false
+    const resolved = statusByKey.get(key) ?? defaultStatusFor(cluster.lane)
+    const finalStatus: ConsensusStatus = stale && AUTHORITATIVE_STATUSES.includes(resolved) ? 'candidate' : resolved
     return {
       key,
       lane: cluster.lane,
@@ -394,8 +490,17 @@ export function buildConsensusState(
       text,
       factIds: [...cluster.factIds],
       refs: refsOf(cluster.factIds, factById),
-      status: statusByKey.get(key) ?? defaultStatusFor(cluster.lane),
+      ...(cluster.quote?.trim() ? { quote: cluster.quote.trim() } : {}),
+      ...(issuesByKey.has(key) ? { claimIssues: issuesByKey.get(key) as ClaimIssue[] } : {}),
+      ...(cluster.lane === 'B' && isSingleSource(cluster.factIds.length, evidenceRefs) ? { singleSource: true } : {}),
+      ...(evidenceRefs.length
+        ? { evidenceRefs, independentSources: independentSourceCount(evidenceRefs) }
+        : {}),
+      ...(owners.length ? { owners } : {}),
+      ...(stale ? { staleEvidence: true } : {}),
+      status: finalStatus,
       ...(cluster.supersededByKey?.trim() ? { supersededByKey: cluster.supersededByKey.trim() } : {}),
+      ...(cluster.supersededReason?.trim() ? { supersededReason: cluster.supersededReason.trim() } : {}),
       chars: text.length,
     }
   })
@@ -408,6 +513,28 @@ export function buildConsensusState(
     factIds: [...item.factIds],
     refs: refsOf(item.factIds, factById),
   }))
+
+  // 过程留痕：从 superseded 链派生（不新增事件类型，避免第二份真源）。
+  const refuted: { target: string; by: string; reason?: string }[] = []
+  const positionChanges: { owner: string; from: string; to: string }[] = []
+  const processClusterByKey = new Map(clusters.map((cluster) => [cluster.key, cluster]))
+  for (const cluster of clusters) {
+    if (cluster.status !== 'superseded' || !cluster.supersededByKey) continue
+    refuted.push({
+      target: cluster.key,
+      by: cluster.supersededByKey,
+      ...(cluster.supersededReason ? { reason: cluster.supersededReason } : {}),
+    })
+    const target = processClusterByKey.get(cluster.supersededByKey)
+    if (!target) continue
+    const ownerOf = (factIds: readonly string[]) => new Set(
+      factIds.map((factId) => factById.get(factId)?.owner).filter((owner): owner is string => Boolean(owner)),
+    )
+    const before = ownerOf(cluster.factIds)
+    for (const owner of ownerOf(target.factIds)) {
+      if (before.has(owner)) positionChanges.push({ owner, from: cluster.text, to: target.text })
+    }
+  }
 
   const lanes = CONSENSUS_LANES.reduce((counts, lane) => {
     counts[lane] = clusters.filter((cluster) => cluster.lane === lane).length
@@ -448,6 +575,8 @@ export function buildConsensusState(
       mode: options.mode,
       clusters,
       derived,
+      process: { refuted, positionChanges },
+      sharedSources: detectSharedSources(clusters),
       metrics: {
         facts: facts.length,
         clusters: clusters.length,
@@ -506,14 +635,18 @@ export function renderConsensusPrompt(
     {
       lane: 'B',
       entries: state.clusters
-        .filter((cluster) => cluster.lane === 'B' && AUTHORITATIVE_STATUSES.includes(cluster.status))
+        .filter((cluster) => cluster.lane === 'B' && AUTHORITATIVE_STATUSES.includes(cluster.status) && cluster.singleSource !== true)
         .sort((left, right) => {
           const leftSeq = Math.max(...left.refs.map((ref) => ref.factEventSeq), 0)
           const rightSeq = Math.max(...right.refs.map((ref) => ref.factEventSeq), 0)
           return rightSeq - leftSeq
         }),
     },
-    { lane: 'candidate', entries: state.clusters.filter((cluster) => cluster.status === 'candidate') },
+    {
+      lane: 'candidate',
+      entries: state.clusters.filter((cluster) => cluster.status === 'candidate'
+        || (cluster.singleSource === true && AUTHORITATIVE_STATUSES.includes(cluster.status))),
+    },
   ]
   const lines: string[] = []
   const included: string[] = []

@@ -173,7 +173,7 @@ export function Contacts(props: {
             <span>关联工作区</span>
             {workspaces.length
               ? <WorkspacePicker value={root} options={workspaces} onChange={setRoot} />
-              : <input value={root} onChange={(e) => setRoot(e.target.value)} placeholder="例如 D:\work\team" />}
+              : <input value={root} onChange={(e) => setRoot(e.target.value)} placeholder="例如 D:\new_test\team" />}
           </label>
           <div className="field-hint">默认当前工作区；下拉来自 DSH 原生工作区列表（新的在 DSH 里「添加工作区」后刷新面板）。</div>
           <button

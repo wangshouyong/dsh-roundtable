@@ -98,6 +98,15 @@
   ],
   "metrics": [
     {
+      "kind": "handoff",
+      "value": 0,
+      "fields": {
+        "verdict": "UNDECIDED",
+        "gaps": "no_consensus",
+        "chars": 158
+      }
+    },
+    {
       "kind": "summary",
       "value": 0,
       "fields": {
@@ -135,6 +144,7 @@
     }
   ],
   "rollup": {
+    "handoff": 1,
     "summary": 2,
     "floor_round": 2
   }

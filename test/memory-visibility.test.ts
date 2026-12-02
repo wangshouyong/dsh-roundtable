@@ -14,7 +14,7 @@ import {
   type MemoryViewer,
 } from '../src/core/memory-visibility.ts'
 
-const ROOT = 'D:\\work\\team'
+const ROOT = 'D:\\new_test\\team'
 const VIEWER: MemoryViewer = {
   personaId: 'p1',
   projectRoot: ROOT,
@@ -51,8 +51,8 @@ describe('记忆可见性：拒绝路径', () => {
   })
 
   it('大小写/分隔符不同的同一个根视为同根（Windows 口径）', () => {
-    expect(canAccessMemory({ ...RECORD, projectRoot: 'd:/WORK/Team/' }, VIEWER)).toBe(true)
-    expect(normalizeRootKey('D:\\work\\team\\')).toBe('d:/work/team')
+    expect(canAccessMemory({ ...RECORD, projectRoot: 'd:/NEW_TEST/Team/' }, VIEWER)).toBe(true)
+    expect(normalizeRootKey('D:\\new_test\\team\\')).toBe('d:/new_test/team')
   })
 })
 

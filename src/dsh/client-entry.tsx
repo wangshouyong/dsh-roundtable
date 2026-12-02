@@ -3,7 +3,7 @@ import { ImApp } from '../client/ImApp.tsx'
 import { scopeCss } from '../client/scoped-css.ts'
 import { availablePanelHeight } from '../client/panel-size.ts'
 import { usePanelTheme } from '../client/theme.ts'
-import { httpModelTransport, httpNativeTransport, httpSink, loadNativeStatus, loadRemoteModels, loadRemoteState, loadStateRoots, loadToolGroups, nativePreference, saveRemoteState, setNativePreference, createWorkspace, formatStateRoot } from '../client/httpStore.ts'
+import { fetchEvidenceFreshness, httpModelTransport, httpNativeTransport, httpSink, loadNativeStatus, loadRemoteModels, loadRemoteState, loadStateRoots, loadToolGroups, nativePreference, saveRemoteState, setNativePreference, createWorkspace, formatStateRoot } from '../client/httpStore.ts'
 import type { StateRootInfo } from '../host/state-roots.ts'
 import { ImService } from '../core/im.ts'
 import { BoundModelSpeaker, defaultChair } from '../core/runtime.ts'
@@ -258,6 +258,8 @@ function DshImPanel(props: { projectRoot?: string; closePanel?: () => void }) {
           budgetTier,
         })
         const im = new ImService(speaker, defaultChair(), saved ?? undefined, httpSink())
+        // 证据新鲜度复核交给宿主（core 不做 IO）：读不到的材料按 unknown 处理，不降级。
+        im.setEvidenceHasher((refs) => fetchEvidenceFreshness(refs as never, projectRoot))
         imRef.current = im
         // A-2：摘要预算贯通——L1 摘要生成器与冷区章节目录用与 speaker 同一份群级预算输入。
         im.groupBudgetPolicy = { tier: budgetTier, contextWindowForPersona, modelForPersona }

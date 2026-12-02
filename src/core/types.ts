@@ -1,4 +1,5 @@
 import type { ConsensusState } from './consensus.ts'
+import type { EvidenceRef } from './evidence.ts'
 
 export type Activity = 'muted' | 'mention-only' | 'review' | 'high'
 export type ThreadKind = 'dm' | 'triad' | 'group'
@@ -118,6 +119,11 @@ export interface Message {
   text: string
   /** 用户随消息上传的附件。 */
   attachments?: MessageAttachment[]
+  /**
+   * 这条发言时实际查过的材料（执行点采集的证据指纹；旧数据没有）。
+   * 注意：它是"这个人看过什么"，不是"这句话被证明"——后者要看簇的来源。
+   */
+  evidenceRefs?: EvidenceRef[]
   /** 这条回复生成时“模型看到的最后一条消息 seq”（因果一致性校验用）。 */
   basedOnSeq?: number
   /** 生成期间有新消息：回复基于旧版本（annotate 策略）。 */
@@ -159,6 +165,8 @@ export interface Fact {
   sourceMessageId?: string
   /** 来源消息的持久 seq（provenance；旧数据可能缺失）。 */
   sourceMessageSeq?: number
+  /** 这条事实的来源消息当时查过的材料（从消息继承，旧数据没有）。 */
+  evidenceRefs?: EvidenceRef[]
 }
 
 /** 客户端产生、待 host 落成 fact 事件的事实操作（异步抽取 / 任务板完成）。 */
@@ -173,6 +181,8 @@ export interface PendingFactOp {
   /** 来源消息事件 id / seq（provenance；任务板归档等用户操作可不带）。 */
   sourceMessageId?: string
   sourceMessageSeq?: number
+  /** 从来源消息继承的证据指纹（可选）。 */
+  evidenceRefs?: EvidenceRef[]
   at: number
 }
 
@@ -202,6 +212,23 @@ export interface SummaryDigest {
   at: number
 }
 
+/** 辩论三阶段：立论 → 反驳 → 收敛。 */
+export type DebatePhase = 'opening' | 'rebuttal' | 'closing'
+
+export interface DebateState {
+  phase: DebatePhase
+  /** 第几轮（1 起）。 */
+  round: number
+  startedAt: number
+}
+
+/** 阶段推进：收敛之后没有下一阶段（返回 undefined 表示辩论结束）。 */
+export function nextDebatePhase(phase: DebatePhase): DebatePhase | undefined {
+  if (phase === 'opening') return 'rebuttal'
+  if (phase === 'rebuttal') return 'closing'
+  return undefined
+}
+
 /** 中途某个角色调用失败时，整轮先停在可恢复的暂停态。 */
 export interface BlockedState {
   personaId: string
@@ -213,6 +240,21 @@ export interface BlockedState {
 }
 
 export interface Thread {
+  /**
+   * 辩论模式（默认关闭）：立论 → 反驳 → 收敛，三阶段各跑一轮。
+   * 关闭时群就是普通自由聊天，这套状态为空。
+   */
+  debate?: DebateState
+  /**
+   * 上一版汇总的快照：只用来算「与上一版相比」（新增/改判/被否）。
+   * 不参与渲染，也不是真源——真源永远是事实与共识状态。
+   */
+  lastSummary?: {
+    round: number
+    version: string
+    at: number
+    clusters: { key: string; status: string; text: string }[]
+  }
   /** 角色调用失败后的暂停态；清掉就能继续。 */
   blocked?: BlockedState
   id: string
@@ -378,6 +420,8 @@ export interface SpeakResult {
   basedOnSeq?: number
   /** 这一轮的工具执行轨迹（host 返回；假模型可省略）。 */
   trace?: TurnStepTrace[]
+  /** 这一轮实际查过的材料（host 在执行点采集；没有就是没查过）。 */
+  evidence?: EvidenceRef[]
 }
 
 /** 生成期间出现新消息时的处理策略。 */

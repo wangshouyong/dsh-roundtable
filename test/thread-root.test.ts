@@ -28,8 +28,8 @@ describe('群的关联项目（角色读/搜/run_check 的根目录）', () => {
     const group = im.createGroup('评审', [p.id], root)
     expect(group.projectRoot).toBe(root)
 
-    im.setThreadProjectRoot(group.id, 'D:\\work\\team')
-    expect(group.projectRoot).toBe('D:\\work\\team')
+    im.setThreadProjectRoot(group.id, 'D:\\new_test\\team')
+    expect(group.projectRoot).toBe('D:\\new_test\\team')
     expect(group.messages.at(-1)?.text).toContain('关联项目已改为')
   })
 
@@ -53,15 +53,15 @@ describe('群的关联项目（角色读/搜/run_check 的根目录）', () => {
     const options = workspaceOptions({
       workspaceRegistry: {
         list: () => [
-          { id: 'w1', title: 'team', path: 'D:/work/team' },
-          { id: 'w2', path: 'D:/work/other' },
+          { id: 'w1', title: 'team', path: 'D:/new_test/team' },
+          { id: 'w2', path: 'D:/new_test/pojia' },
           { id: 'w3', title: '没有路径' },
         ],
       },
     } as unknown as Parameters<typeof workspaceOptions>[0])
     expect(options).toEqual([
-      { title: 'team', path: 'D:/work/team' },
-      { title: 'D:/work/other', path: 'D:/work/other' },
+      { title: 'team', path: 'D:/new_test/team' },
+      { title: 'D:/new_test/pojia', path: 'D:/new_test/pojia' },
     ])
   })
 
@@ -86,8 +86,8 @@ describe('群的关联项目（角色读/搜/run_check 的根目录）', () => {
         return { path, title }
       },
     }
-    const created = await createWorkspaceViaRegistry(registry, 'D:/work/team', '演示')
-    expect(created).toMatchObject({ path: 'D:/work/team', title: '演示' })
-    expect(registry.ops).toEqual(['D:/work/team'])
+    const created = await createWorkspaceViaRegistry(registry, 'D:/new_test/team', '演示')
+    expect(created).toMatchObject({ path: 'D:/new_test/team', title: '演示' })
+    expect(registry.ops).toEqual(['D:/new_test/team'])
   })
 })

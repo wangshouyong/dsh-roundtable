@@ -401,6 +401,12 @@ export function ImApp(props: {
     im.ensureConsensus(thread.id)
   }, [im, thread?.id])
 
+  // 证据新鲜度：切到群时独立复核一次（不调模型）。文件改过 → 引用它的结论当场降级。
+  useEffect(() => {
+    if (!thread || !im.consensusEnabled) return
+    void im.refreshEvidenceFreshness(thread.id)
+  }, [im, thread?.id])
+
   async function run(fn: () => Promise<unknown> | unknown) {
     await fn()
     refresh()

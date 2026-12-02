@@ -11,7 +11,7 @@
  * - tool:<toolName>：只授予单个宿主工具
  * - 旧数据兼容：browser → grp:browser，image → grp:image
  *
- * 契约详见 docs/TOOL-GRANTS.md。
+ * 契约详见 NATIVE-TOOL-GRANTS.md。
  */
 
 /** 主会话继承下来的能力标签。角色只能从这里减，不能往外加。没有“任意终端”。 */

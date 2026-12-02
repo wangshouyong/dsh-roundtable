@@ -4,8 +4,9 @@
  * 只追加：事件永远不修改；messages / 摘要 / 任务板都是它的投影。
  * 租约带 fencingToken：旧 token 的写入必须被拒，避免并发下 seq 断裂。
  */
-export const EVENT_SCHEMA_VERSION = 1
+import type { EvidenceRef } from './evidence.ts'
 
+export const EVENT_SCHEMA_VERSION = 1
 export type EventKind =
   | 'user'
   | 'persona'
@@ -36,6 +37,8 @@ export interface FactEventPayload {
   sourceMessageId?: string
   /** 事实来源消息的持久 seq（与 message.seq 对应）。 */
   sourceMessageSeq?: number
+  /** 来源消息当时查过的材料（从消息继承；旧数据没有）。 */
+  evidenceRefs?: EvidenceRef[]
 }
 
 /** 发言权仲裁事件的结构化载荷；text 存 reason。 */

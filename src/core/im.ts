@@ -8,6 +8,8 @@ import {
   type AgentRuntimeState,
 } from './agent-state.ts'
 import { decideNext } from './arbiter-bridge.ts'
+import { dedupeEvidence, verifyEvidenceFreshness, type EvidenceRef } from './evidence.ts'
+import { restatedEvidence } from './restate.ts'
 import { generateAvatar } from './avatar.ts'
 import { createId } from './ids.ts'
 import { repairDerivedThreadTitles } from './persist.ts'
@@ -26,7 +28,10 @@ import {
 import { resolveToolFilter } from './tools.ts'
 import { DEFAULT_PROACTIVE_LIMITS, proactiveEligibility, type ProactiveLimits } from './proactive.ts'
 import { defaultChair, MockSpeaker, type ConsensusCurator } from './runtime.ts'
-import { buildConsensusState, isTransientClaim, type ConsensusDraft, type ConsensusFact } from './consensus.ts'
+import { AUTHORITATIVE_STATUSES, buildConsensusState, isTransientClaim, type ConsensusDraft, type ConsensusFact } from './consensus.ts'
+import { nextDebatePhase } from './types.ts'
+import { isConverged } from './verdict.ts'
+import { lastRound } from './rounds.ts'
 import { buildThreadDigest } from './summary.ts'
 import { splitSummaryBudget, SUMMARY_DIRECTORY_SHARE } from './chapter-tree.ts'
 import { groupBudgetForThread, type GroupBudgetPolicy } from './context-budget.ts'
@@ -77,8 +82,25 @@ import {
 
 const HOUR = 60 * 60 * 1000
 
+/** 反驳阶段的“异议”信号：既没说这些词、也没引入新证据，就不值得再辩一轮。 */
+const OBJECTION_PATTERN = /反对|不同意|不对|不成立|有问题|反例|但是|然而|可是/
+
 export class ImService {
   readonly state: ImState
+  /**
+   * 注入证据新鲜度复核器（由宿主/客户端提供，core 不做 IO）。
+   *
+   * 不给就当没有：所有证据按 unknown 处理，不降级也不假装 fresh。
+   * 宿主侧用 `/api/im/evidence-freshness` 按 sourceKey 重算文件摘要。
+   */
+  setEvidenceHasher(
+    hasher: (refs: readonly EvidenceRef[]) => Promise<ReadonlyMap<string, string | undefined>>,
+  ): void {
+    this.evidenceHasher = hasher
+  }
+
+  private evidenceHasher?: (refs: readonly EvidenceRef[]) => Promise<ReadonlyMap<string, string | undefined>>
+
   constructor(
     private readonly speaker: Speaker = new MockSpeaker(),
     private readonly chair: ChairSelector = defaultChair(),
@@ -174,7 +196,24 @@ export class ImService {
       ...(thread.facts ?? []),
       ...(thread.extractedFacts ?? []),
     ]).active
-    return retracted.size ? merged.filter((fact) => !retracted.has(fact.factId)) : merged
+    const kept = retracted.size ? merged.filter((fact) => !retracted.has(fact.factId)) : merged
+    // 读取时补齐证据：抽取/落库时刻可能还没挂上证据（时序竞争），但消息现在是有的。
+    // 与其在写入路径上反复追这个窗口，不如在唯一出口处按 sourceMessageSeq 现取现并。
+    if (kept.length === 0) return kept
+    const bySeq = new Map(
+      thread.messages
+        .filter((message) => typeof message.seq === 'number')
+        .map((message) => [message.seq as number, message]),
+    )
+    const restated = restatedEvidence(kept, thread.messages)
+    return kept.map((fact) => {
+      const live = fact.sourceMessageSeq === undefined ? undefined : bySeq.get(fact.sourceMessageSeq)?.evidenceRefs
+      const extra = restated.get(fact.factId) ?? []
+      const mergedEvidence = dedupeEvidence([...(fact.evidenceRefs ?? []), ...(live ?? []), ...extra])
+      return mergedEvidence.length === (fact.evidenceRefs ?? []).length
+        ? fact
+        : { ...fact, evidenceRefs: mergedEvidence }
+    })
   }
 
   private queueFactOp(thread: Thread, op: PendingFactOp): void {
@@ -189,20 +228,48 @@ export class ImService {
     if (extracted.length === 0 || !this.state.threads.includes(thread)) return
     const retracted = new Set(thread.retractedFactIds ?? [])
     const baseSeq = (thread.messages.at(-1)?.seq ?? thread.messages.length) + 1
+    const existing = new Map((thread.extractedFacts ?? []).map((fact) => [fact.factId, fact]))
+    // 抽取跑在消息落库之后、证据挂上之前的窗口里：候选里的 evidenceRefs 常常是空的。
+    // 所以落事实时按 sourceMessageSeq 回读**当前**消息，拿它此刻已经挂好的证据。
+    const liveBySeq = new Map(
+      thread.messages
+        .filter((message) => typeof message.seq === 'number')
+        .map((message) => [message.seq as number, message]),
+    )
     const facts: Fact[] = extracted
       .filter((item) => !retracted.has(item.fact.factId))
-      .map((item, index) => ({
-      factId: item.fact.factId,
-      kind: item.fact.factKind as FactKind,
-      text: item.text,
-      ...(item.fact.owner === undefined ? {} : { owner: item.fact.owner }),
-      source: 'extractor' as const,
-      confidence: item.fact.confidence ?? 0.5,
-      seq: baseSeq + index,
-      at: item.at,
-      ...(item.fact.sourceMessageId === undefined ? {} : { sourceMessageId: item.fact.sourceMessageId }),
-      ...(item.fact.sourceMessageSeq === undefined ? {} : { sourceMessageSeq: item.fact.sourceMessageSeq }),
-    }))
+      .map((item, index) => {
+        const fact: Fact = {
+          factId: item.fact.factId,
+          kind: item.fact.factKind as FactKind,
+          text: item.text,
+          ...(item.fact.owner === undefined ? {} : { owner: item.fact.owner }),
+          source: 'extractor' as const,
+          confidence: item.fact.confidence ?? 0.5,
+          seq: baseSeq + index,
+          at: item.at,
+          ...(item.fact.sourceMessageId === undefined ? {} : { sourceMessageId: item.fact.sourceMessageId }),
+          ...(item.fact.sourceMessageSeq === undefined ? {} : { sourceMessageSeq: item.fact.sourceMessageSeq }),
+        }
+        // 同一结论被"带证据地重说一遍"时，证据要并进旧事实——否则「先说结论、后来才查证」这种
+        // 最自然的讨论方式永远拿不到证据：文字相同就被去重，证据跟着新消息一起被丢掉。
+        const prev = existing.get(fact.factId)
+        const liveEvidence = fact.sourceMessageSeq === undefined
+          ? undefined
+          : liveBySeq.get(fact.sourceMessageSeq)?.evidenceRefs
+        const incoming = [...(item.fact.evidenceRefs ?? []), ...(liveEvidence ?? [])]
+        if (!prev) {
+          if (incoming.length) fact.evidenceRefs = dedupeEvidence(incoming)
+          return fact
+        }
+        if (prev.sourceMessageId && !fact.sourceMessageId) {
+          fact.sourceMessageId = prev.sourceMessageId
+          fact.sourceMessageSeq = prev.sourceMessageSeq
+        }
+        const merged = dedupeEvidence([...(prev.evidenceRefs ?? []), ...incoming])
+        if (merged.length) fact.evidenceRefs = merged
+        return fact
+      })
     thread.extractedFacts = projectFactsFromList([...(thread.extractedFacts ?? []), ...facts]).active
     for (const fact of facts) {
       this.queueFactOp(thread, {
@@ -214,6 +281,7 @@ export class ImService {
         ...(fact.owner === undefined ? {} : { owner: fact.owner }),
         ...(fact.sourceMessageId === undefined ? {} : { sourceMessageId: fact.sourceMessageId }),
         ...(fact.sourceMessageSeq === undefined ? {} : { sourceMessageSeq: fact.sourceMessageSeq }),
+        ...(fact.evidenceRefs?.length ? { evidenceRefs: fact.evidenceRefs } : {}),
         at: fact.at,
       })
     }
@@ -225,12 +293,25 @@ export class ImService {
    * 每轮结束后异步抽一次事实（有 LLM 通道才跑）：不阻塞回复，失败静默。
    * 短招呼（<6 字且非评审）不抽，避免每句都多一次调用。
    */
+  /**
+   * 后台结构化任务（事实抽取 / 共识整理）用哪个成员的模型。
+   *
+   * 实测教训：原来取"第一个有 model 的成员"，抽取质量随成员顺序漂移——有一次轮到不稳定的
+   * 渠道，模型回了 3500 token 的小作文，一条事实都抽不出来，整条共识链路因此空转。
+   * 优先挑 deepseek 系（本机最稳的一条路），没有就退回第一个。
+   */
+  private workerPersona(thread: Thread): Persona | undefined {
+    const members = thread.memberIds
+      .map((id) => this.state.personas.find((item) => item.id === id))
+      .filter((item): item is Persona => Boolean(item?.model))
+    return members.find((item) => /deepseek/i.test(item.provider ?? '') || /deepseek/i.test(item.model ?? ''))
+      ?? members[0]
+  }
+
   private scheduleFactExtraction(thread: Thread): Promise<void> {
     const extractor = this.speaker as Speaker & Partial<FactExtractor>
     if (typeof extractor.extractFacts !== 'function') return Promise.resolve()
-    const persona = thread.memberIds
-      .map((id) => this.state.personas.find((item) => item.id === id))
-      .find((item): item is Persona => Boolean(item?.model))
+    const persona = this.workerPersona(thread)
     if (!persona) return Promise.resolve()
     const recent = thread.messages.filter((message) => message.kind !== 'system')
     if (recent.length < 2) return Promise.resolve()
@@ -293,6 +374,7 @@ export class ImService {
       text: fact.text,
       ...(fact.sourceMessageId === undefined ? {} : { sourceMessageId: fact.sourceMessageId }),
       ...(fact.sourceMessageSeq === undefined ? {} : { sourceMessageSeq: fact.sourceMessageSeq }),
+      ...(fact.evidenceRefs?.length ? { evidenceRefs: fact.evidenceRefs } : {}),
     }))
     if (facts.length === 0) return
     this.consensusInFlight.add(thread.id)
@@ -301,12 +383,10 @@ export class ImService {
     const transient = facts.filter((fact) => !isUserOwned(fact.owner) && isTransientClaim(fact.text))
     const transientIds = new Set(transient.map((fact) => fact.factId))
     const curatable = facts.filter((fact) => !transientIds.has(fact.factId))
-    const persona = thread.memberIds
-      .map((id) => this.state.personas.find((item) => item.id === id))
-      .find((item): item is Persona => Boolean(item?.model))
+    const persona = this.workerPersona(thread)
     const startedAt = Date.now()
 
-    const finalize = (base: ConsensusDraft): void => {
+    const finalize = async (base: ConsensusDraft): Promise<void> => {
       try {
       const covered = new Set(base.clusters.flatMap((cluster) => cluster.factIds))
       const usedKeys = new Set([
@@ -332,9 +412,23 @@ export class ImService {
         clusters: [...base.clusters, ...autoClusters],
         ...(base.derived ? { derived: base.derived } : {}),
       }
+      // 证据新鲜度：由外部注入的 hasher 复核（core 不做 IO）。拿不到就传空——那时所有证据都是
+      // unknown，不会误降级；这是"读不到 ≠ 过期"的落地。
+      let evidenceHashes: ReadonlyMap<string, string | undefined> | undefined
+      if (this.evidenceHasher) {
+        const refs = facts.flatMap((fact) => fact.evidenceRefs ?? [])
+        if (refs.length > 0) {
+          try {
+            evidenceHashes = await this.evidenceHasher(refs)
+          } catch {
+            evidenceHashes = undefined
+          }
+        }
+      }
       const built = buildConsensusState(facts, draft, {
         mode,
         knownMessageIds: thread.messages.map((message) => message.id),
+        ...(evidenceHashes ? { evidenceHashes } : {}),
       })
       if (!built.ok || !built.state) {
         throw new Error('consensus 契约不通过：' + built.errors.slice(0, 3).join('；'))
@@ -342,6 +436,7 @@ export class ImService {
       if (!this.state.threads.includes(thread)) return
       thread.consensusState = built.state
       thread.consensusError = undefined
+      const roundStat = lastRound(thread.messages)
       this.recordMetric(thread, {
         at: Date.now(),
         kind: 'consensus',
@@ -353,6 +448,29 @@ export class ImService {
           clusters: built.state.metrics.clusters,
           archived: built.state.metrics.archivedFacts,
           autoArchived: autoClusters.length,
+          // 验收曲线：多源/单源/被降级的条数，用来观察“讨论是否在长证据”。
+          multiSource: built.state.clusters.filter((cluster) => cluster.lane !== 'D' && cluster.singleSource !== true).length,
+          singleSource: built.state.clusters.filter((cluster) => cluster.singleSource === true).length,
+          downgraded: built.state.clusters.filter((cluster) => (cluster.claimIssues?.length ?? 0) > 0).length,
+          refuted: built.state.process.refuted.length,
+          positionChanges: built.state.process.positionChanges.length,
+          // 同源回声：不同发言人引用同一份材料。这个数不降到 0，多源就不等于独立。
+          sharedSources: built.state.sharedSources.length,
+          // 每轮新增证据：唯一能看出“讨论是在长证据还是在原地打转”的机械观测点。
+          ...(roundStat
+            ? {
+              roundNewEvidence: roundStat.newEvidence.length,
+              roundNewSources: roundStat.newSources.length,
+              cumulativeSources: roundStat.cumulativeSources,
+              // 本轮有新证据支撑的结论数：门禁真正在管的就是这一批。
+              freshClaims: (() => {
+                const keys = new Set(roundStat.newEvidence.map((ref) => ref.observationKey))
+                return built.state.clusters.filter((cluster) => (
+                  (cluster.evidenceRefs ?? []).some((ref) => keys.has(ref.observationKey))
+                )).length
+              })(),
+            }
+            : {}),
           version: built.state.version,
         },
       })
@@ -437,6 +555,48 @@ export class ImService {
   /** 任务板按钮：手动生成/刷新本轮共识（显式动作，不受自动开关限制）。 */
   refreshConsensus(threadId: string): void {
     this.scheduleConsensus(this.requireThread(threadId), true)
+  }
+
+  /**
+   * 证据新鲜度复核：**独立于重新聚类**，只重算摘要、不调模型。
+   *
+   * 为什么必须独立：原来的新鲜度检查挂在共识重建里，而共识只在"事实有变化"时才重建——
+   * 于是"文件改了但没人再说新话"时，结论过期永远发现不了。
+   * 这里只做确定性比对：摘要变了 → 标 staleEvidence 并把权威簇降为候选。
+   */
+  async refreshEvidenceFreshness(threadId: string): Promise<void> {
+    if (!this.evidenceHasher) return
+    const thread = this.state.threads.find((item) => item.id === threadId)
+    const clusters = thread?.consensusState?.clusters
+    if (!thread || !clusters?.length) return
+    const refs = clusters.flatMap((cluster) => cluster.evidenceRefs ?? [])
+    if (refs.length === 0) return
+    let hashes: ReadonlyMap<string, string | undefined>
+    try {
+      hashes = await this.evidenceHasher(refs)
+    } catch {
+      return
+    }
+    const freshness = verifyEvidenceFreshness(refs, hashes)
+    if (freshness.stale.length === 0 && freshness.fresh.length === 0) return
+    const staleKeys = new Set(freshness.stale.map((ref) => `${ref.sourceKey}|${ref.observationKey}`))
+    const authoritative: readonly string[] = ['active', 'applied', 'done']
+    let changed = false
+    for (const cluster of clusters) {
+      const clusterRefs = cluster.evidenceRefs ?? []
+      if (clusterRefs.length === 0) continue
+      const stale = clusterRefs.some((ref) => staleKeys.has(`${ref.sourceKey}|${ref.observationKey}`))
+      if (stale && cluster.staleEvidence !== true) {
+        cluster.staleEvidence = true
+        if (authoritative.includes(cluster.status)) cluster.status = 'candidate'
+        changed = true
+      } else if (!stale && cluster.staleEvidence === true) {
+        // 内容又变回原样：清标记，但不自动升回权威——要不要恢复由下一次整理决定。
+        delete cluster.staleEvidence
+        changed = true
+      }
+    }
+    if (changed) this.onAsyncChange?.()
   }
 
   /** 只读一份运行时状态（界面/调试用；不参与落盘）。 */
@@ -1065,6 +1225,8 @@ export class ImService {
     refreshThreadSummary(thread)
     const extraction = this.scheduleFactExtraction(thread)
     if (this.consensusEnabled) void extraction.then(() => this.scheduleConsensus(thread))
+    // 自由聊天里按“每 N 轮 / 每 T 分钟”落一版增量汇总（评审轮由 finishRound 负责）。
+    this.maybeAutoSummary(thread)
     return thread
   }
 
@@ -1102,16 +1264,185 @@ export class ImService {
     })
   }
 
+  /**
+   * 显式开一轮评审：不再靠插入一条「你：开始评审」的假用户消息。
+   * 老会话里用户真的手打过「开始评审」，那条兼容路径还在 sendUser 里留着。
+   */
+  async startRound(threadId: string): Promise<void> {
+    const thread = this.requireThread(threadId)
+    this.resetRound(thread)
+    thread.roundMode = 'review'
+    for (const member of thread.members) {
+      member.completedRound = false
+      member.passedRound = false
+    }
+    const start = this.pushMessage(thread, { kind: 'system', authorName: '系统主持', text: '本轮开始。' })
+    this.refreshDigest(thread)
+    await this.advanceFloor(thread, [], start.id)
+  }
+
+  /** 开启辩论模式：立论 → 反驳 → 收敛，三阶段各跑一轮；默认关闭，关闭时就是自由聊天。 */
+  async startDebate(threadId: string): Promise<void> {
+    const thread = this.requireThread(threadId)
+    thread.debate = { phase: 'opening', round: 1, startedAt: Date.now() }
+    thread.roundMode = 'review'
+    this.resetRound(thread)
+    for (const member of thread.members) {
+      member.completedRound = false
+      member.passedRound = false
+    }
+    const start = this.pushMessage(thread, {
+      kind: 'system',
+      authorName: '系统主持',
+      text: '辩论开始 · 立论阶段：每人给出主张和依据，有材料就引用。',
+    })
+    this.refreshDigest(thread)
+    await this.advanceFloor(thread, [], start.id)
+  }
+
+  stopDebate(threadId: string): void {
+    const thread = this.requireThread(threadId)
+    if (!thread.debate) return
+    thread.debate = undefined
+    thread.roundMode = 'idle'
+    this.pushMessage(thread, { kind: 'system', authorName: '系统主持', text: '辩论已结束，回到自由聊天。' })
+    this.refreshDigest(thread)
+  }
+
+  /**
+   * 一轮所有人都说完了：辩论模式下推进到下一阶段，否则按老流程汇总。
+   * 阶段最多三次（立论/反驳/收敛），所以这里的递归是有界的。
+   */
+  /**
+   * 等派生数据（事实抽取 / 共识）落定。
+   *
+   * 实测发现：评审轮一结束就立刻写汇总，而此时抽取和共识还在异步跑——
+   * 结果交班文件永远写着「基于 consensus none」，内容是上一轮的发言记录。
+   * 汇总必须等共识算完，否则它永远是落后一轮的快照。
+   */
+  private async waitForDerived(thread: Thread, timeoutMs = 90000): Promise<void> {
+    const deadline = Date.now() + timeoutMs
+    while (Date.now() < deadline) {
+      if (!this.extractionInFlight.has(thread.id) && !this.consensusInFlight.has(thread.id)) return
+      await new Promise((resolve) => setTimeout(resolve, 300))
+    }
+  }
+
+  private async finishRound(thread: Thread): Promise<void> {
+    if (thread.roundMode !== 'review') return
+    if (!thread.members.every((member) => member.completedRound || member.passedRound)) return
+    const phase = thread.debate?.phase
+    const next = phase ? nextDebatePhase(phase) : undefined
+    if (phase === 'rebuttal') {
+      // 反驳阶段的产出要落盘：每人这一轮说了几句，至少能看出有没有人整段弃权。
+      const since = thread.debate?.startedAt ?? 0
+      const spoken = thread.messages.filter((message) => (
+        message.kind === 'persona' && !message.pass && message.createdAt >= since
+      )).length
+      this.recordMetric(thread, {
+        at: Date.now(),
+        kind: 'debate',
+        value: spoken,
+        fields: { phase: 'rebuttal', messages: spoken, members: thread.members.length },
+      })
+      // **没有异议也没有新证据就不要再跑一轮**：强制每轮反驳会把辩论拖成没答案。
+      const said = thread.messages.filter((message) => (
+        message.kind === 'persona' && !message.pass && message.createdAt >= since
+      ))
+      const objected = said.some((message) => OBJECTION_PATTERN.test(message.text))
+      const fresh = lastRound(thread.messages)?.newEvidence.length ?? 0
+      if (!objected && fresh === 0) {
+        thread.debate = undefined
+        this.pushMessage(thread, {
+          kind: 'system',
+          authorName: '系统主持',
+          text: '本轮没有新异议，也没有新证据，直接收敛。',
+        })
+        await this.waitForDerived(thread)
+        await this.requestSummary(thread.id)
+        return
+      }
+    }
+    if (phase && next) {
+      this.resetRound(thread)
+      thread.debate = { phase: next, round: (thread.debate?.round ?? 1) + 1, startedAt: Date.now() }
+      for (const member of thread.members) {
+        member.completedRound = false
+        member.passedRound = false
+      }
+      this.pushMessage(thread, {
+        kind: 'system',
+        authorName: '系统主持',
+        text: next === 'rebuttal'
+          ? '进入反驳阶段：点名指出哪条主张有问题，给出反例或新证据。'
+          : '进入收敛阶段：只给结论、你改了什么、为什么。',
+      })
+      this.refreshDigest(thread)
+      await this.advanceFloor(thread, [], thread.messages.at(-1)?.id ?? '')
+      return
+    }
+    if (phase) {
+      thread.debate = undefined
+      this.pushMessage(thread, { kind: 'system', authorName: '系统主持', text: '辩论结束，正在汇总。' })
+    }
+    await this.waitForDerived(thread)
+    await this.requestSummary(thread.id)
+  }
+
+  /** 自动汇总阈值：每 N 轮（按成员数折算成发言条数）或距上次超过 T 毫秒。 */
+  private static readonly AUTO_SUMMARY_ROUNDS = 3
+  private static readonly AUTO_SUMMARY_MS = 20 * 60_000
+  private readonly autoSummaryInFlight = new Set<string>()
+
+  /**
+   * 自由聊天里的增量汇总：窗口会被压缩（L1 是有损摘要），只在最后汇总一次，
+   * 中间被压掉的细节就永久没了。所以按“每 N 轮 / 每 T 分钟”落一版。
+   *
+   * 只负责**触发**；内容是每次从事实与共识重新算的，不拿上一版当输入。
+   */
+  private maybeAutoSummary(thread: Thread): void {
+    if (thread.roundMode === 'review' || thread.debate) return
+    if (this.autoSummaryInFlight.has(thread.id)) return
+    const memberCount = Math.max(1, thread.members.length)
+    const baseline = thread.lastSummary?.at ?? (thread.messages[0]?.createdAt ?? 0)
+    const spoken = thread.messages.filter((message) => (
+      message.kind === 'persona' && !message.pass && message.createdAt > baseline
+    )).length
+    if (spoken === 0) return
+    const enoughRounds = spoken >= ImService.AUTO_SUMMARY_ROUNDS * memberCount
+    const enoughTime = Date.now() - baseline >= ImService.AUTO_SUMMARY_MS
+    if (!enoughRounds && !enoughTime) return
+    this.autoSummaryInFlight.add(thread.id)
+    void this.requestSummary(thread.id)
+      .catch(() => undefined)
+      .finally(() => this.autoSummaryInFlight.delete(thread.id))
+  }
+
   async requestSummary(threadId: string): Promise<string> {
     const thread = this.requireThread(threadId)
-    const body = this.buildSummary(thread)
-    const dest = await this.files.writeThreadFile(thread.projectRoot, thread.id, summaryRelPath(), body)
+    const summary = this.buildSummary(thread)
+    // 版本化落盘：老版本不删，形成可回溯的链；本轮汇总.md 指向最新一版。
+    await this.files.writeThreadFile(thread.projectRoot, thread.id, `本轮汇总-r${summary.round}.md`, summary.body)
+    const dest = await this.files.writeThreadFile(thread.projectRoot, thread.id, summaryRelPath(), summary.body)
+    thread.lastSummary = {
+      round: summary.round,
+      version: summary.version,
+      at: Date.now(),
+      clusters: summary.clusters,
+    }
     this.pushMessage(thread, {
       kind: 'system',
       authorName: '系统主持',
       text: `详细去重汇总已写入 ${dest}。回到干活台让主 Agent 读这个文件即可。另一场文档请自行粘贴。`,
     })
-    this.state.memories.push(appendThreadMemory(this.state.memories, thread.id, `汇总：${body.slice(0, 200)}`))
+    this.state.memories.push(appendThreadMemory(this.state.memories, thread.id, `汇总：${summary.body.slice(0, 200)}`))
+    // 验收曲线之一：这份交班物到底是不是可用的结论（UNDECIDED 率）。
+    this.recordMetric(thread, {
+      at: Date.now(),
+      kind: 'handoff',
+      value: summary.verdict === 'answer' ? 1 : 0,
+      fields: { verdict: summary.verdict, gaps: summary.gaps.join(','), chars: summary.body.length },
+    })
     thread.roundMode = 'idle'
     return dest
   }
@@ -1169,9 +1500,7 @@ export class ImService {
       const candidates = ids.map((id) => this.requirePersona(id))
       if (candidates.length === 0) {
         this.recordFloorDecision(thread, '', 'pass', '本轮没有可发言的角色（已答/弃权/资格之外）', now)
-        if (thread.roundMode === 'review' && thread.members.every((m) => m.completedRound || m.passedRound)) {
-          await this.requestSummary(thread.id)
-        }
+        await this.finishRound(thread)
         thread.speakingPersonaId = undefined
         thread.nextHint = undefined
         return
@@ -1226,6 +1555,7 @@ export class ImService {
         if (decision.action === 'pass' || !decision.personaId) {
           this.recordFloorDecision(thread, decision.personaId ?? '', 'pass', decision.reason, now)
           if (thread.roundMode === 'review' && thread.members.every((m) => m.completedRound || m.passedRound)) {
+            await this.waitForDerived(thread)
             await this.requestSummary(thread.id)
           }
           thread.speakingPersonaId = undefined
@@ -1367,6 +1697,7 @@ export class ImService {
         pass: result.pass,
         ...(staleFlag ? { stale: true } : {}),
         ...(typeof result.basedOnSeq === 'number' ? { basedOnSeq: result.basedOnSeq } : {}),
+        ...(result.evidence?.length ? { evidenceRefs: result.evidence } : {}),
         windowReply: this.memberOf(thread, persona.id)?.activity === 'muted',
       })
       if (result.trace?.length) this.recordTrace(thread, persona, result.trace, spokenMessage.id)
@@ -1677,22 +2008,173 @@ export class ImService {
     thread.floorDecisions = []
   }
 
-  private buildSummary(thread: Thread): string {
-    const lines = thread.messages
-      .filter((m) => m.kind === 'persona' && !m.pass)
-      .map((m) => `- ${m.authorName}：${m.text}`)
-    return [
-      `# ${thread.title} 本轮汇总`,
-      '',
-      `主题：${thread.topic}`,
-      '',
-      '## 观点（已去重合并同发言人）',
-      ...lines,
-      '',
-      '## 建议',
-      '不改已有源码；产物仅写在本目录。回到干活台让主 Agent 阅读本文件。',
-      '',
-    ].join('\n')
+  /** 本轮起点：最后一条「本轮开始」系统消息之后；没有就取全部（老群）。 */
+  private summaryRoundStartSeq(thread: Thread): number {
+    for (let index = thread.messages.length - 1; index >= 0; index -= 1) {
+      const message = thread.messages[index]
+      if (message?.kind === 'system' && message.text.includes('本轮开始')) return message.seq ?? 0
+    }
+    return 0
+  }
+
+  private buildSummary(thread: Thread): {
+    body: string
+    verdict: 'answer' | 'UNDECIDED'
+    gaps: string[]
+    round: number
+    version: string
+    clusters: { key: string; status: string; text: string }[]
+  } {
+    const consensus = thread.consensusState
+    const roundStart = this.summaryRoundStartSeq(thread)
+    const lines: string[] = [`# ${thread.title} 本轮汇总`, '', `主题：${thread.topic}`, '']
+    const round = lastRound(thread.messages)?.index ?? 0
+    const summaryVersion = consensus?.version ?? 'none'
+    const firstSeq = thread.messages[0]?.seq ?? 0
+    const lastSeq = thread.messages.at(-1)?.seq ?? 0
+    // 版本串本身就是 consensus-v1:hash；没有共识时仍写成「consensus none」，别让读者猜。
+    const shownVersion = summaryVersion === 'none' ? 'consensus none' : summaryVersion
+    lines.push(`> 基于 ${shownVersion}，覆盖 #${firstSeq}–#${lastSeq}`, '')
+
+    // 没有共识状态（开关关着/还没整理）：如实退回“发言记录”，并明确说它不是结论。
+    if (!consensus) {
+      const seen = new Set<string>()
+      const spoken: string[] = []
+      for (const message of thread.messages) {
+        if (message.kind !== 'persona' || message.pass) continue
+        if ((message.seq ?? 0) <= roundStart) continue
+        const key = `${message.authorName}|${message.text.trim()}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        spoken.push(`- ${message.authorName}：${message.text}`)
+      }
+      lines.push('## 观点（尚未整理成共识）', ...(spoken.length ? spoken : ['- （本轮没有角色发言）']), '')
+      lines.push('## 建议', '群共识未生成，这份汇总只是发言记录，不要当作结论使用。', '')
+      return { body: lines.join('\n'), verdict: 'UNDECIDED', gaps: ['no_consensus'], round, version: summaryVersion, clusters: [] }
+    }
+
+    const refsOf = (cluster: { refs: { factEventSeq: number }[] }) => cluster.refs.length
+      ? `（${cluster.refs.map((ref) => `#${ref.factEventSeq}`).join(' ')}）`
+      : ''
+    const lineOf = (cluster: { lane: string; kind: string; text: string; refs: { factEventSeq: number }[] }) =>
+      `- [${cluster.lane}·${cluster.kind}] ${cluster.text}${refsOf(cluster)}`
+
+    const authoritative = consensus.clusters.filter((cluster) => (
+      AUTHORITATIVE_STATUSES.includes(cluster.status) && cluster.singleSource !== true
+    ))
+    const single = consensus.clusters.filter((cluster) => cluster.singleSource === true)
+    const candidates = consensus.clusters.filter((cluster) => cluster.status === 'candidate')
+    const superseded = consensus.clusters.filter((cluster) => cluster.status === 'superseded')
+    // 用户下的指令不是"待确认的命题"：它没有判别测试是正常的，不该拿它挡住裁决。
+    const isDirective = (cluster: { kind: string; owners?: readonly string[] }): boolean =>
+      (cluster.kind === '约束' || cluster.kind === '任务')
+      && (cluster.owners?.length ?? 0) === 1
+      && cluster.owners?.[0] === '你'
+    // 展示用：单源结论也要列出来（读者要知道"结论有了，但只有一份材料"）。
+    // 判定用：只用 candidates —— 单源有自己的缺口，不该被要求"写判别测试"。
+    const undecided = [...single, ...candidates].filter((cluster) => !isDirective(cluster))
+    const verdictUndecided = candidates.filter((cluster) => !isDirective(cluster))
+
+    const factById = new Map(this.factsFor(thread.id).map((fact) => [fact.factId, fact]))
+
+    lines.push('## 结论')
+    if (authoritative.length === 0) lines.push('- （本轮没有达到“多来源确认”的结论）')
+    for (const cluster of authoritative) {
+      lines.push(lineOf(cluster))
+      // 结论下面是原始事实：干活的人要照着做，读原始措辞比读概括更不容易走样。
+      for (const factId of cluster.factIds) {
+        const fact = factById.get(factId)
+        if (fact) lines.push(`  - 依据：${fact.text}${fact.owner ? `（${fact.owner}）` : ''}`)
+      }
+    }
+    lines.push('')
+
+    lines.push('## 未决项')
+    if (undecided.length === 0) lines.push('- 无')
+    for (const cluster of undecided) {
+      const why = cluster.singleSource
+        ? '单源：只有一条事实支撑，还没有第二条独立依据'
+        : `待确认${cluster.claimIssues?.length ? `（${cluster.claimIssues.join(' / ')}）` : ''}`
+      lines.push(`- ${cluster.text}（${why}）`)
+    }
+    lines.push('')
+
+    const evidence = new Map<string, string>()
+    for (const cluster of authoritative) {
+      for (const ref of cluster.evidenceRefs ?? []) {
+        if (!evidence.has(ref.sourceKey)) evidence.set(ref.sourceKey, ref.ref)
+      }
+    }
+    lines.push('## 证据引用')
+    if (evidence.size === 0) lines.push('- 无（本轮结论没有挂任何材料）')
+    else for (const [, ref] of evidence) lines.push(`- ${ref}`)
+    lines.push('')
+
+    lines.push('## 被否选项')
+    if (superseded.length === 0) lines.push('- 无')
+    for (const cluster of superseded) {
+      const reason = cluster.supersededReason ? `：${cluster.supersededReason}` : '：原因未记录'
+      lines.push(`- ${cluster.text}（被 ${cluster.supersededByKey ?? '?'} 取代${reason}）`)
+    }
+    lines.push('')
+
+    const convergence = isConverged({
+      // 用户指令（A 栏）不参与收敛判定：它是要照做的事，不是需要证据支撑的命题。
+      // 放进判定会让"用户说了一句该干活"变成"缺证据的结论"，把真正的结论挤到未决项里。
+      clusters: authoritative
+        .filter((cluster) => cluster.lane !== 'A')
+        .map((cluster) => ({
+        key: cluster.key,
+        status: cluster.status,
+        evidenceRefs: cluster.evidenceRefs ?? [],
+      })),
+      undecided: verdictUndecided.map((cluster) => ({ question: cluster.text })),
+      singleSource: single.map((cluster) => ({ key: cluster.key, sources: cluster.independentSources ?? 1 })),
+    })
+    lines.push('## 裁决')
+    if (convergence.ok) {
+      lines.push('- answer：结论都有证据、无未决项，可以交给干活台')
+    } else {
+      const why = convergence.gaps.map((gap) => {
+        if (gap === 'single_source') return `有依据但只有单一来源：${(convergence.details.single_source ?? []).join('、')}`
+        if (gap === 'missing_evidence') return `缺证据的结论：${(convergence.details.missing_evidence ?? []).join('、')}`
+        if (gap === 'refuted_active') return `被反驳仍在生效：${(convergence.details.refuted_active ?? []).join('、')}`
+        if (gap === 'undecided_without_test') return '未决项没有写判别测试'
+        return '没有结论'
+      })
+      lines.push(`- UNDECIDED：${why.join('；')}`)
+    }
+    lines.push('')
+
+    // 与上一版相比：版本化如果看不出变化，就等于只是多了几个文件。
+    const snapshot = consensus.clusters
+      .filter((cluster) => cluster.lane !== 'D')
+      .map((cluster) => ({ key: cluster.key, status: cluster.status, text: cluster.text }))
+    const previous = new Map((thread.lastSummary?.clusters ?? []).map((entry) => [entry.key, entry]))
+    const added = snapshot.filter((entry) => !previous.has(entry.key))
+    const changed = snapshot.filter((entry) => previous.has(entry.key) && previous.get(entry.key)!.status !== entry.status)
+    const gone = [...previous.values()].filter((entry) => !snapshot.some((item) => item.key === entry.key))
+    lines.push('## 与上一版相比')
+    if (!thread.lastSummary) lines.push('- 第一版')
+    else if (added.length === 0 && changed.length === 0 && gone.length === 0) lines.push('- 没有变化')
+    else {
+      for (const entry of added) lines.push(`- 新增：${entry.text}`)
+      for (const entry of changed) lines.push(`- 改判：${entry.text}（${previous.get(entry.key)!.status} → ${entry.status}）`)
+      for (const entry of gone) lines.push(`- 消失：${entry.text}`)
+    }
+    lines.push('')
+
+    lines.push('## 建议')
+    lines.push('不改已有源码；产物仅写在本目录。回到干活台让主 Agent 阅读本文件。')
+    lines.push('')
+    return {
+      body: lines.join('\n'),
+      verdict: convergence.ok ? 'answer' : 'UNDECIDED',
+      gaps: [...convergence.gaps],
+      round,
+      version: summaryVersion,
+      clusters: snapshot,
+    }
   }
 
   private pushMessage(

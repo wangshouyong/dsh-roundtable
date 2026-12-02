@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ImApp } from '../client/ImApp.tsx'
-import { httpModelTransport, httpNativeTransport, httpSink, loadNativeStatus, loadRemoteModels, loadRemoteState, loadToolGroups, saveRemoteState } from '../client/httpStore.ts'
+import { fetchEvidenceFreshness, httpModelTransport, httpNativeTransport, httpSink, loadNativeStatus, loadRemoteModels, loadRemoteState, loadToolGroups, saveRemoteState } from '../client/httpStore.ts'
 import { ImService } from '../core/im.ts'
 import { BoundModelSpeaker, defaultChair } from '../core/runtime.ts'
 import type { ModelCatalog } from '../host/models.ts'
@@ -77,6 +77,7 @@ async function boot() {
     contextWindowFor: (model) => findModel(models, model)?.contextWindow,
   })
   const im = new ImService(speaker, defaultChair(), saved ?? undefined, httpSink())
+  im.setEvidenceHasher((refs) => fetchEvidenceFreshness(refs as never, projectRoot))
   try {
     const mode = localStorage.getItem('dsh-im:retrieval')
     if (mode === 'off' || mode === 'shadow' || mode === 'on') im.retrievalMode = mode

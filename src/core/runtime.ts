@@ -38,6 +38,7 @@ import { classifyComposition, priorRatio } from './calibration-samples.ts'
 import { stableHash } from './receipt.ts'
 import { logWarn } from './log.ts'
 import { renderConsensusPrompt, type ConsensusDraft, type ConsensusFact } from './consensus.ts'
+import { mergeEvidence } from './evidence.ts'
 import { buildCuratorPrompt, parseCuratorOutput } from './curator.ts'
 import {
   buildFactExtractionPrompt,
@@ -97,6 +98,8 @@ export interface ModelTransport {
     personaName?: string
     /** host 返回这一轮的工具执行轨迹（客户端保存到 thread.traces）。 */
     onTrace?: (steps: TurnStepTrace[]) => void
+    /** host 在执行点采集到的证据（客户端会挂到这条消息上，旧数据没有）。 */
+    onEvidence?: (refs: import('./evidence.ts').EvidenceRef[]) => void
   }): Promise<string>
 }
 
@@ -120,6 +123,13 @@ export interface ConsensusCurator {
  * 传了 `charsPerToken`（usage 校准结果）时按真实比例换算并留安全余量；
  * 没传时保持旧的「字符≈token」保守估算（老行为不变，测试可对照）。
  */
+/** 辩论三阶段的行为约束：每段只做一件事，避免又退化成自由聊天。 */
+const DEBATE_PHASE_PROMPT: Record<'opening' | 'rebuttal' | 'closing', string> = {
+  opening: '[辩论·立论] 给出你的主张和依据；能引用具体材料就引用，不要只说观点。',
+  rebuttal: '[辩论·反驳] 反驳是权利不是义务：你可以反对，也可以同意——但都要说清针对哪一条、依据是什么。没有异议就直说「无异议」，不要为了凑格式编反例；编出来的反例比没有更糟。',
+  closing: '[辩论·收敛] 只写三段：结论、你改变了什么、为什么。不要再开新话题。',
+}
+
 export const WINDOW_BUDGET_SHARE = 0.6
 export const SUMMARY_BUDGET_SHARE = 0.2
 export const MIN_WINDOW_CHARS = 6000
@@ -546,14 +556,20 @@ export class BoundModelSpeaker implements Speaker {
     const nativeContextBlock = memoryModeOn
       ? [truncateSummary(digestSummaryText(digest), summarySplit.digestChars), chapterDirectory].filter(Boolean).join('\n\n')
       : ''
-    const system = req.proactive
+    const baseSystem = req.proactive
       ? assembled.system + '\n[主动私聊模式] 这是你主动发起的私聊，用户没有先提问：用 1-2 句（20-60 字）简短跟进或问候，可以结合你承诺过的事或最近群里的待办；不要提隐私、不要重复你上次说过的话、不要长篇大论。'
       : assembled.system
+    // 辩论模式：阶段指令追加在最后，不覆盖人设与群规则。
+    const system = req.thread.debate
+      ? `${baseSystem}\n\n${DEBATE_PHASE_PROMPT[req.thread.debate.phase]}`
+      : baseSystem
     const messages: { role: 'user' | 'assistant'; content: string | ModelContentPart[] }[] = [
       { role: 'user', content: modelContentForAttachments(assembled.prompt, currentMessage) },
     ]
     let raw: string
     let trace: TurnStepTrace[] | undefined
+    /** 本轮实际查过的材料（host 在执行点采集；没有就是没查过）。 */
+    let evidence: import('./evidence.ts').EvidenceRef[] | undefined
     try {
       raw = await this.transport.complete({
         model: req.persona.model,
@@ -561,6 +577,7 @@ export class BoundModelSpeaker implements Speaker {
         system,
         messages,
         onTrace: (steps) => { if (steps.length) trace = steps },
+        onEvidence: (refs) => { if (refs.length) evidence = mergeEvidence(evidence ?? [], refs) },
         toolAllow: req.persona.toolAllow,
         projectRoot: req.thread.projectRoot,
         threadId: req.thread.id,
@@ -596,7 +613,7 @@ export class BoundModelSpeaker implements Speaker {
       ...req.visibleMessages.map((message) => message.authorName),
     ])
     if (!raw.trim()) throw new ModelCallError(req.persona.model, new Error('模型返回空内容'))
-    return { ...interpretSpeech(raw, req.catalog, req.thread.id), basedOnSeq, ...(trace ? { trace } : {}) }
+    return { ...interpretSpeech(raw, req.catalog, req.thread.id), basedOnSeq, ...(trace ? { trace } : {}), ...(evidence?.length ? { evidence } : {}) }
   }
 
   /**
@@ -608,31 +625,56 @@ export class BoundModelSpeaker implements Speaker {
       threadTitle: req.thread.title,
       messages: req.messages,
     })
-    let raw: string
-    try {
-      raw = await this.transport.complete({
-        model: req.persona.model,
-        provider: req.persona.provider,
-        system,
-        messages: [{ role: 'user', content: prompt }],
-        projectRoot: req.thread.projectRoot,
-        threadId: req.thread.id,
-        personaId: req.persona.id,
-        purpose: 'extract',
-      })
-    } catch {
-      return []
+    let lastProblem = ''
+    let previousRaw = ''
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const messages = attempt === 0
+        ? [{ role: 'user' as const, content: prompt }]
+        : [
+          { role: 'user' as const, content: prompt },
+          { role: 'assistant' as const, content: previousRaw.slice(0, 800) },
+          {
+            role: 'user' as const,
+            content: `上一次输出不能用：${lastProblem}。请只输出一个 JSON 数组，每项形如 {"kind":"decision","text":"…","sourceSeq":12}，不要任何解释。`,
+          },
+        ]
+      let raw: string
+      try {
+        raw = await this.transport.complete({
+          model: req.persona.model,
+          provider: req.persona.provider,
+          system,
+          messages,
+          projectRoot: req.thread.projectRoot,
+          threadId: req.thread.id,
+          personaId: req.persona.id,
+          purpose: 'extract',
+        })
+      } catch {
+        return []
+      }
+      previousRaw = raw
+      const candidates = parseFactCandidates(raw)
+      if (candidates.length === 0) {
+        lastProblem = '没有解析出任何 JSON 数组'
+        continue
+      }
+      const stats: { fellBack?: number } = {}
+      const inputs = factInputsFromCandidates(candidates, Date.now(), req.messages, stats)
+      if (inputs.length === 0) {
+        lastProblem = '所有条目都缺有效的 sourceSeq'
+        continue
+      }
+      if ((stats.fellBack ?? 0) > 0) {
+        logWarn(`[dsh-im] 事实抽取有 ${stats.fellBack} 条缺 sourceSeq，已回落到窗口最新消息`)
+      }
+      if (inputs.length < candidates.length) {
+        logWarn(`[dsh-im] 事实抽取丢弃 ${candidates.length - inputs.length} 条非法候选`)
+      }
+      return inputs
     }
-    const candidates = parseFactCandidates(raw)
-    if (candidates.length === 0) return []
-    const inputs = factInputsFromCandidates(candidates, Date.now(), req.messages)
-    if (inputs.length < candidates.length) {
-      logWarn(`[dsh-im] 事实抽取丢弃 ${candidates.length - inputs.length} 条缺少有效 sourceSeq 的候选`)
-    }
-    if (inputs.length === 0) {
-      throw new ModelCallError(req.persona.model, new Error('抽取候选全部缺少有效 sourceSeq，已拒绝写入（provenance 是硬要求）'))
-    }
-    return inputs
+    logWarn(`[dsh-im] 事实抽取两次都没产出（${lastProblem}）`)
+    return []
   }
 
   /**
@@ -649,25 +691,41 @@ export class BoundModelSpeaker implements Speaker {
         text: fact.text,
       })),
     })
-    let raw: string
-    try {
-      raw = await this.transport.complete({
-        model: req.persona.model,
-        provider: req.persona.provider,
-        system,
-        messages: [{ role: 'user', content: prompt }],
-        ...(req.projectRoot ? { projectRoot: req.projectRoot } : {}),
-        threadId: req.threadId,
-        purpose: 'curate',
-      })
-    } catch (err) {
-      throw new ModelCallError(req.persona.model, err)
+    let lastErrors: string[] = []
+    let previous: { raw: string; errors: string[] } | undefined
+    // 结构化输出不合格可以重试一次：把上次原文（截断）+ 具体哪条不合格喂回去。
+    // 只重试一次——连续失败说明不是格式问题，再问就是烧钱。
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const messages: { role: 'user' | 'assistant'; content: string }[] = previous
+        ? [
+          { role: 'user', content: prompt },
+          { role: 'assistant', content: previous.raw },
+          {
+            role: 'user',
+            content: `上一次输出不合法：${previous.errors.join('；')}。请只输出符合要求的 JSON，不要解释、不要 Markdown 代码块。`,
+          },
+        ]
+        : [{ role: 'user', content: prompt }]
+      let raw: string
+      try {
+        raw = await this.transport.complete({
+          model: req.persona.model,
+          provider: req.persona.provider,
+          system,
+          messages,
+          ...(req.projectRoot ? { projectRoot: req.projectRoot } : {}),
+          threadId: req.threadId,
+          purpose: 'curate',
+        })
+      } catch (err) {
+        throw new ModelCallError(req.persona.model, err)
+      }
+      const parsed = parseCuratorOutput(raw)
+      if (parsed.ok && parsed.draft) return parsed.draft
+      lastErrors = parsed.errors.slice(0, 3)
+      previous = { raw: raw.slice(0, 800), errors: lastErrors }
     }
-    const parsed = parseCuratorOutput(raw)
-    if (!parsed.ok || !parsed.draft) {
-      throw new ModelCallError(req.persona.model, new Error('curator 输出不合法：' + parsed.errors.slice(0, 3).join('；')))
-    }
-    return parsed.draft
+    throw new ModelCallError(req.persona.model, new Error('curator 输出不合法（已重试一次）：' + lastErrors.join('；')))
   }
 }
 

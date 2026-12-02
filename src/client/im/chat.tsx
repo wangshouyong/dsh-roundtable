@@ -17,6 +17,9 @@ import { InviteMembersDialog } from './invite-members.tsx'
 import { ActivityPane, FactsBoard, GroupRightPane, MemberPane, RoundPlan, traceToolLabel, type GroupRightTab } from './right-pane.tsx'
 import { useWorkspaces, WorkspacePicker } from './workspaces.tsx'
 
+/** 辩论阶段的中文名（只用于按钮文案）。 */
+const DEBATE_PHASE_LABEL = { opening: '立论', rebuttal: '反驳', closing: '收敛' } as const
+
 export function mentionChoicesFor(im: ImService, thread: Thread, query: string, groupLike: boolean): { key: string; name: string; hint: string }[] {
   const q = query.trim().toLowerCase()
   const match = (name: string) => !q || name.toLowerCase().includes(q)
@@ -78,6 +81,7 @@ export function Chat(props: {
   const [titleDraft, setTitleDraft] = useState<string | null>(null)
   // 顶部「…」会话菜单：清空聊天记录 / 删除会话（群叫解散群）。
   const [headMenu, setHeadMenu] = useState(false)
+  const [beginMenu, setBeginMenu] = useState(false)
   // 会话文件弹窗（DM 没有右栏，用弹窗看群工作区；群/小窗在右栏「文件」Tab）。
   const [filesOpen, setFilesOpen] = useState(false)
   // 邀请成员进群（只有群有；从成员区/顶栏菜单打开）。
@@ -164,7 +168,7 @@ export function Chat(props: {
       }
       if (data.ok) {
         setPreflight(null)
-        await run(() => im.sendUser(thread.id, '开始评审', { startReview: true }))
+        await run(() => im.startRound(thread.id))
         return
       }
       setPreflight({ members: data.members ?? [] })
@@ -303,9 +307,36 @@ export function Chat(props: {
           <div className="head-actions">
             {groupLike ? (
               <>
-                <button className="primary" onClick={() => void startReview()}>开始评审</button>
-                <button onClick={() => run(() => im.requestSummary(thread.id))}>先汇总</button>
-                <button onClick={() => run(() => im.pauseRound(thread.id))}>全员暂停</button>
+                {/* 主操作只有一个：把这一轮交给干活台。 */}
+                <button className="primary" onClick={() => run(() => im.requestSummary(thread.id))}>汇总交班</button>
+                {thread.debate ? (
+                  <button onClick={() => run(async () => { im.stopDebate(thread.id) })}>结束辩论（{DEBATE_PHASE_LABEL[thread.debate.phase]}）</button>
+                ) : thread.roundMode === 'review' ? (
+                  <button onClick={() => run(() => im.pauseRound(thread.id))}>暂停</button>
+                ) : (
+                  <div className="head-more-wrap">
+                    <button
+                      type="button"
+                      className="head-more-btn"
+                      aria-haspopup="menu"
+                      aria-expanded={beginMenu}
+                      title="开一轮评审 / 开一场辩论"
+                      onClick={(event) => { event.stopPropagation(); setBeginMenu((value) => !value) }}
+                    >
+                      开场 ▾
+                    </button>
+                    {beginMenu ? (
+                      <div className="menu head-menu" role="menu" onClick={(event) => event.stopPropagation()}>
+                        <button type="button" role="menuitem" onClick={() => { setBeginMenu(false); void startReview() }}>
+                          评审一轮
+                        </button>
+                        <button type="button" role="menuitem" onClick={() => { setBeginMenu(false); void run(() => im.startDebate(thread.id)) }}>
+                          辩论三轮
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+                )}
               </>
             ) : null}
             <div className="head-more-wrap">
@@ -440,7 +471,7 @@ export function Chat(props: {
               )}
             </div>
             <button onClick={() => void startReview()}>重新检测</button>
-            <button onClick={() => { setPreflight(null); void run(() => im.sendUser(thread.id, '开始评审', { startReview: true })) }}>仍然开始</button>
+            <button onClick={() => { setPreflight(null); void run(() => im.startRound(thread.id)) }}>仍然开始</button>
           </div>
         )}
         <div className="feed" ref={feedRef}>
@@ -458,8 +489,8 @@ export function Chat(props: {
               <div className="hero-icon">{thread.kind === 'group' ? <IconUsers size={24} /> : <IconChat size={24} />}</div>
               <h2>{thread.kind === 'group' ? '群聊已创建' : '三人小窗已创建'}</h2>
               <p>{thread.kind === 'group'
-                ? '成员已就位。发第一条消息，或点右上角「开始评审」让专家依次发言。'
-                : '发第一条消息开始聊，或点右上角「开始评审」。'}</p>
+                ? '成员已就位。发第一条消息，或点右上角「开场」让专家依次发言。'
+                : '发第一条消息开始聊，或点右上角「开场」。'}</p>
               <div className="hero-duties">
                 {thread.memberIds.map((id) => {
                   const member = im.state.personas.find((persona) => persona.id === id)

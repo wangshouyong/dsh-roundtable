@@ -122,7 +122,7 @@ describe('consensus builder · 契约拦截', () => {
       eventSeq: 9,
       kind: 'constraint',
       owner: '敏敏',
-      text: '当前环境中未安装 vitest，无法运行测试；检查根指向其他工作区',
+      text: '当前环境中未安装 vitest，无法运行测试；检查根指向 pojia',
       sourceMessageId: 'm9',
       sourceMessageSeq: 9,
     }]
@@ -202,11 +202,36 @@ describe('consensus prompt 渲染', () => {
     const block = renderConsensusPrompt(state)
     expect(block.block).toContain('[用户指令]')
     expect(block.block).toContain('敏敏跑 typecheck 并贴数字')
-    expect(block.block).toContain('[群共识（结论，非用户指令）]')
+    // B1 只有一条事实 → 单源，按新规则落到「待确认」段，不进权威段。
+    expect(block.block).toContain('[待确认（非指令，仅供核对）]')
+    expect(block.block).not.toContain('[群共识（结论，非用户指令）]')
     expect(block.block).not.toContain('淇淇没有 run_check')
     expect(block.block).toContain('#1')
     expect(block.chars).toBeLessThanOrEqual(1800)
     expect(block.included).toEqual(expect.arrayContaining(['A1', 'C1', 'B1']))
+  })
+
+  it('双源 B 簇才进「群共识」权威段', () => {
+    const facts = baseFacts()
+    facts.push({
+      factId: 'f5', eventSeq: 5, kind: 'stance', owner: '淇淇', text: '主链路确实堵上了',
+      sourceMessageId: 'm5', sourceMessageSeq: 5,
+    })
+    const draft = baseDraft()
+    draft.clusters = draft.clusters.map((cluster) => (
+      cluster.key === 'B1' ? { ...cluster, factIds: ['f3', 'f5'] } : cluster
+    ))
+    const state = buildConsensusState(facts, draft, { mode: 'legacy' }).state!
+    const block = renderConsensusPrompt(state)
+    expect(block.block).toContain('[群共识（结论，非用户指令）]')
+    expect(state.clusters.find((cluster) => cluster.key === 'B1')?.singleSource).toBeUndefined()
+  })
+
+  it('单源结论被标记，且不出现在权威段', () => {
+    const state = buildConsensusState(baseFacts(), baseDraft(), { mode: 'legacy' }).state!
+    const cluster = state.clusters.find((item) => item.key === 'B1')!
+    expect(cluster.singleSource).toBe(true)
+    expect(cluster.status).toBe('active')
   })
 
   it('预算不足时整行丢弃并显式注明，不静默截断', () => {

@@ -16,7 +16,8 @@ import { completeDshChat, listDshModels, modelContextWindow, type LlmService, ty
 import type { MessageAttachment, ModelContentPart, NativeFrame, TurnStepTrace } from '../core/types.ts'
 import { preflightMembers } from './preflight.ts'
 import { appendIntent, appendOutcome } from './receipt-store.ts'
-import { createIntent } from '../core/receipt.ts'
+import { createIntent, stableHash } from '../core/receipt.ts'
+import { evidenceFromToolCall, type EvidenceRef } from '../core/evidence.ts'
 import { executePersonaTool } from './persona-tools.ts'
 import { parseCatalogModelId, resolveModelBinding } from './models.ts'
 import { appendMetrics } from './metrics-store.ts'
@@ -41,6 +42,7 @@ import { planBudget } from '../core/budget-plan.ts'
 import { buildMemoryIndex } from './memory-index.ts'
 import { addTrashEntry, listTrash, purgeTrash, restoreTrashEntry } from './trash-store.ts'
 import { listGroupFiles, readGroupFile, type GroupFileListing } from './group-files.ts'
+import { currentHashesFor, withFileDigests } from './evidence-freshness.ts'
 import { mediaTypeFor, isTextLike } from './media-type.ts'
 import type { TrashEntryMeta, TrashKind, TrashPayload } from '../core/trash.ts'
 
@@ -763,15 +765,29 @@ export function createImApi(deps: ImApiDeps) {
         : turnBudget.chars
       // 同文件/同目录/同关键词在一轮里重复调用：返回“已看过”提示，不再真实读盘。
       const toolCache = createTurnToolCache()
-      const onTool = (name: string, args: Record<string, unknown>) => executePersonaTool({
-        name,
-        args,
-        projectRoot,
-        threadId,
-        ...(body.personaId ? { personaId: body.personaId } : {}),
-        ...(memoryBudgetChars === undefined ? {} : { budgetChars: memoryBudgetChars }),
-        cache: toolCache,
-      })
+      /** 本轮实际查过的材料（执行点采集；指纹基于完整参数与真实返回，不是 trace 的截断预览）。 */
+      const evidenceRefs: EvidenceRef[] = []
+      const onTool = async (name: string, args: Record<string, unknown>) => {
+        const result = await executePersonaTool({
+          name,
+          args,
+          projectRoot,
+          threadId,
+          ...(body.personaId ? { personaId: body.personaId } : {}),
+          ...(memoryBudgetChars === undefined ? {} : { budgetChars: memoryBudgetChars }),
+          cache: toolCache,
+        })
+        if (typeof result === 'string') {
+          const digest = stableHash(result).split(':').at(-1)?.slice(0, 16)
+          const refs = evidenceFromToolCall(name, args, { ok: true, root: projectRoot, result, ...(digest ? { contentHash: digest } : {}) })
+          // 文件证据的摘要统一按"文件内容"算，和新鲜度复核同一口径；
+          // 用工具返回串的摘要会让复核永远对不上（返回串可能带行号/装饰）。
+          for (const ref of await withFileDigests(refs, projectRoot)) {
+            if (!evidenceRefs.some((item) => item.observationKey === ref.observationKey)) evidenceRefs.push(ref)
+          }
+        }
+        return result
+      }
       // 两阶段回执：调用前记 intent，完成后补 outcome（best-effort，不影响回复）。
       const turnId = crypto.randomUUID()
       const startedAt = Date.now()
@@ -934,7 +950,7 @@ export function createImApi(deps: ImApiDeps) {
         })
         void appendCalibrationSample(projectRoot, sample)
       }
-      return { text, ...(steps.length ? { trace: steps } : {}) }
+      return { text, ...(steps.length ? { trace: steps } : {}), ...(evidenceRefs.length ? { evidence: evidenceRefs } : {}) }
     },
     /**
      * 用 ctx.llm.stream 复刻一次和原生会话相近的请求，把原始异常（含 cause）原样返回。
@@ -1065,6 +1081,31 @@ export function createImApi(deps: ImApiDeps) {
      * Phase 0 记忆索引预览：构建/增量更新指定群的派生索引，返回统计（默认**不落盘**）。
      * 只读诊断用；`persist:true` 才写 `.dsh-im/groups/<id>/index.json`。
      */
+    /**
+     * 证据新鲜度复核：按 sourceKey 回读文件当前摘要。
+     *
+     * 只读、受工作区围栏约束；读不到返回 undefined（= unknown），绝不等于"过期"。
+     */
+    async evidenceFreshness(body: {
+      refs?: { kind?: string; ref?: string; sourceKey?: string; contentHash?: string }[]
+      projectRoot?: string
+    }): Promise<{ hashes: Record<string, string | undefined> }> {
+      const refs = Array.isArray(body.refs) ? body.refs : []
+      if (refs.length === 0) return { hashes: {} }
+      const root = (body.projectRoot ?? '').trim() || undefined
+      const hashes = await currentHashesFor(
+        refs.map((ref) => ({
+          kind: (ref.kind === 'file' ? 'file' : 'retrieval') as EvidenceRef['kind'],
+          ref: ref.ref ?? '',
+          sourceKey: ref.sourceKey ?? '',
+          observationKey: ref.sourceKey ?? '',
+          ...(ref.contentHash ? { contentHash: ref.contentHash } : {}),
+        })),
+        root,
+      )
+      return { hashes }
+    },
+
     async memoryIndex(body: { threadId?: string; projectRoot?: string; persist?: boolean }) {
       const threadId = (body.threadId ?? '').trim()
       if (!threadId) throw Object.assign(new Error('threadId 必填'), { status: 400 })
@@ -1186,6 +1227,7 @@ export function createImApi(deps: ImApiDeps) {
       let text: string
       let trace: TurnStepTrace[] | undefined
       let toolStats: import('./agent-session.ts').NativeToolStats | undefined
+      let evidence: EvidenceRef[] | undefined
       try {
         const done = await bridge.complete({
           sessionKey: body.sessionKey,
@@ -1208,6 +1250,7 @@ export function createImApi(deps: ImApiDeps) {
         text = done.text
         trace = done.trace
         toolStats = done.toolStats
+        evidence = done.evidence
       } catch (err) {
         await Promise.all([
           appendOutcome(projectRoot, threadId, turnId, { ms: Date.now() - startedAt, finish: 'error' }).catch(() => undefined),
@@ -1270,7 +1313,7 @@ export function createImApi(deps: ImApiDeps) {
           },
         }]).catch(() => undefined)
       }
-      return { text, ...(trace?.length ? { trace } : {}), ...(toolStats ? { toolStats } : {}) }
+      return { text, ...(trace?.length ? { trace } : {}), ...(toolStats ? { toolStats } : {}), ...(evidence?.length ? { evidence } : {}) }
     },
     async writeFile(body: { threadId?: string; relativePath?: string; content?: string; projectRoot?: string }) {
       if (!body.threadId || !body.relativePath || typeof body.content !== 'string') {

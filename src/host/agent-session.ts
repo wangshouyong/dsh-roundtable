@@ -12,8 +12,9 @@
  */
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
 import { stableHash } from '../core/receipt.ts'
+import { evidenceFromToolCall, type EvidenceRef } from '../core/evidence.ts'
+import { withFileDigests } from './evidence-freshness.ts'
 import type { NativeFrame, NativeFrameLine } from '../core/types.ts'
 import {
   BUILTIN_TOOL_GROUPS,
@@ -156,7 +157,7 @@ export interface NativeBridge {
     capabilities?: { read: boolean; search: boolean; write: boolean; check: boolean }
     hostToolGroups?: number
   }
-  complete(input: NativeBridgeInput): Promise<{ text: string; trace?: TurnStepTrace[]; toolStats?: NativeToolStats }>
+  complete(input: NativeBridgeInput): Promise<{ text: string; trace?: TurnStepTrace[]; toolStats?: NativeToolStats; evidence?: EvidenceRef[] }>
   debug?(): NativeDebugInfo
   /**
    * 删除会话 / 删除角色 / 清空聊天记录后，释放匹配的原生会话。
@@ -384,10 +385,8 @@ function messageText(content: unknown): string {
 
 export function dumpNativeDiag(line: string): void {
   try {
-    const causeLog = process.env.DSH_IM_NATIVE_CAUSE_LOG?.trim()
-    if (!causeLog) return
-    mkdirSync(dirname(causeLog), { recursive: true })
-    appendFileSync(causeLog, line + '\n', 'utf8')
+    mkdirSync('D:/new_test/native-e2e', { recursive: true })
+    appendFileSync('D:/new_test/native-e2e/native-cause.jsonl', line + '\n', 'utf8')
   } catch {
     // 诊断文件写失败不影响主路径。
   }
@@ -466,6 +465,40 @@ export function hostToolSteps(messages: readonly NativeMessage[]): TurnStepTrace
     steps.push(traceToolStep(steps.length + 1, call.name, call.args, text, !denied, started))
   }
   return steps
+}
+
+/**
+ * 原生会话里这一轮实际查过的材料。
+ *
+ * 与 `hostToolSteps` 的区别：这里**不跳过插件工具**（read_file/list_dir/search_files/run_check
+ * 才是主要证据来源），而且用的是会话消息里的**完整参数与真实返回**，不是 trace 的截断预览。
+ */
+export async function hostToolEvidence(messages: readonly NativeMessage[], root?: string): Promise<EvidenceRef[]> {
+  const out: EvidenceRef[] = []
+  const pending: { name: string; args: unknown }[] = []
+  for (const message of messages) {
+    const blocks = Array.isArray(message?.content) ? message.content : []
+    for (const block of blocks) {
+      if (!block || typeof block !== 'object') continue
+      const record = block as { type?: string; name?: string; arguments?: unknown }
+      if (record.type === 'tool-call' && typeof record.name === 'string') {
+        pending.push({ name: record.name, args: record.arguments })
+      }
+    }
+    if (message?.role !== 'tool' || !pending.length) continue
+    const call = pending.shift()
+    if (!call) continue
+    const args = typeof call.args === 'string' || (call.args && typeof call.args === 'object')
+      ? (call.args as string | Record<string, unknown>)
+      : undefined
+    const text = messageText(message.content)
+    const digest = stableHash(text).split(':').at(-1)?.slice(0, 16)
+    for (const ref of evidenceFromToolCall(call.name, args, { ok: true, ...(root ? { root } : {}), result: text, ...(digest ? { contentHash: digest } : {}) })) {
+      if (!out.some((item) => item.observationKey === ref.observationKey)) out.push(ref)
+    }
+  }
+  // 文件证据的摘要按"文件内容"重算，与新鲜度复核同一口径。
+  return withFileDigests(out, root)
 }
 
 function scopedService(ctx: unknown, name: string): unknown {
@@ -644,7 +677,7 @@ export class NativeAgentSessions {
     return matches.length
   }
 
-  async complete(input: NativeBridgeInput): Promise<{ text: string; trace?: TurnStepTrace[]; toolStats?: NativeToolStats }> {
+  async complete(input: NativeBridgeInput): Promise<{ text: string; trace?: TurnStepTrace[]; toolStats?: NativeToolStats; evidence?: EvidenceRef[] }> {
     const turnStartedAt = this.now()
     const agents = this.options.agents()
     if (!agents) throw Object.assign(new Error('宿主没有 ctx.agents，原生会话不可用'), { code: 'NATIVE_UNAVAILABLE' })
@@ -761,10 +794,12 @@ export class NativeAgentSessions {
         toolBudgetExhausted: toolStats.toolBudgetExhausted,
       })
     }
+    const evidence = await hostToolEvidence(messages.slice(Math.max(0, beforeCount)), input.cwd)
     return {
       text,
       ...(entry.mount && entry.mount.steps.length ? { trace: [...entry.mount.steps] } : {}),
       ...(toolStats ? { toolStats } : {}),
+      ...(evidence.length ? { evidence } : {}),
     }
   }
 
