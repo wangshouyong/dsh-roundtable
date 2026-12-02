@@ -69,8 +69,19 @@ for (const prefix of REQUIRED_PREFIXES) {
   if (!files.some((p) => p.startsWith(prefix))) problems.push(`缺少产物目录：${prefix}*`)
 }
 for (const prefix of FORBIDDEN_PREFIXES) {
+  if (prefix === 'tools/') continue // tools 单独按白名单校验（见下）
   const hit = files.filter((p) => p.startsWith(prefix))
   if (hit.length) problems.push(`发布包混入开发材料：${prefix}*（${hit.slice(0, 3).join(', ')} …）`)
+}
+
+// tools/ 是例外：只允许随包发布的这两个脚本，其余仍是开发材料。
+// 它们需要 DSH 带调试端口启动（安全代价写在 README），因此**白名单**而不是整目录放行。
+const SHIPPED_TOOLS = new Set(['tools/imctl.mjs', 'tools/restart-dsh-with-cdp.cmd'])
+for (const path of files.filter((p) => p.startsWith('tools/'))) {
+  if (!SHIPPED_TOOLS.has(path)) problems.push(`发布包混入未批准的 tools 文件：${path}`)
+}
+for (const path of SHIPPED_TOOLS) {
+  if (!files.includes(path)) problems.push(`缺少随包发布的工具：${path}`)
 }
 
 // manifest 与 package.json 一致性

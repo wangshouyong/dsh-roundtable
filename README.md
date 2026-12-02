@@ -3,7 +3,7 @@
 > DSH（DeepSeek Harness）插件：把多个角色拉进同一个群或私聊，让它们各自带着人设、岗位和工具协作。
 > 模型与调用全部走宿主 `ctx.llm`（或原生 session），插件不直连任何网关、不保存任何密钥。
 
-`版本 0.4.0` · `Node ≥ 20` · `MIT` · **可用版本（0.x：接口与数据格式可能小幅调整）**
+`版本 0.4.1` · `Node ≥ 20` · `MIT` · **可用版本（0.x：接口与数据格式可能小幅调整）**
 
 **兼容的 DSH 版本**：`0.2.0-rc.2` / `0.2.2-rc.3` / `0.2.2-rc.5` 实机验证——各版本用官方 CLI 起独立 web profile 挂载本插件，`/api/im/*` 宿主路由均返回 200，`client-modules` 均成功组装本插件客户端模块。
 两个版本的 Web 就绪服务不同——rc.2 提供 `webRuntime`，rc.3 已移除并改用 `webStartup`，插件用「`webStartup` → `webRuntime` → 仅 `webServer`」三级降级适配，不绑定任一版本私有服务。
@@ -119,7 +119,7 @@ dsh plugin --profile desktop add @dabuliu_wsy/dsh-im
 ```
 
 npm 包名是 `@dabuliu_wsy/dsh-im`（scope 必填），插件 id 与数据目录仍是 `dsh-im`。
-版本 **0.4.0** 已发布（[npm 页面](https://www.npmjs.com/package/@dabuliu_wsy/dsh-im)）；
+版本 **0.4.1** 已发布（[npm 页面](https://www.npmjs.com/package/@dabuliu_wsy/dsh-im)）；
 每次发布前会跑 `npm run gate` + `npm run verify:pack`（产物齐全、无开发材料、manifest 与版本一致）。
 
 ## 配置
@@ -173,7 +173,7 @@ npm 包名是 `@dabuliu_wsy/dsh-im`（scope 必填），插件 id 与数据目�
 - **发布包校验**：`npm run verify:pack`（`prepublishOnly` 会自动跑）——断言运行时产物齐全、发布包里没有开发材料、`dsh-plugin.json` 与 `package.json` 版本一致。
 - **测试分层**：`src/core` 纯函数单测 · `src/host` 集成测试 · `src/client` 组件测试 · 黄金回放（行为变化要显式更新 GOLDEN）· 记忆层 fixture ground truth（`test/fixtures/memory/`）· 活体测试（默认 `skip`，需要 DSH 正在运行）。
 - **架构约束**：`src/core` 不 import 任何 `@deepseek-ai/*`，可脱离宿主单测；宿主能力只从 `src/host` 进入。
-- **CDP 驱动工具（开发/验收用，不随包发布）**：`tools/imctl.mjs` 可以不开面板就驱动插件——读走宿主 HTTP API（端口自动发现），写走 CDP（进群 / 填框 / 点按钮 / 执行 JS）。用法：
+- **CDP 驱动工具（随包发布，但只是验收工具、不是产品接口）**：`tools/imctl.mjs`（npm 包里路径：`node_modules/@dabuliu_wsy/dsh-im/tools/imctl.mjs`）可以不开面板就驱动插件——读走宿主 HTTP API（端口自动发现），写走 CDP（进群 / 填框 / 点按钮 / 执行 JS）。用法：
   ```sh
   node tools/imctl.mjs groups                # 群列表（含 facts / consensus 计数）
   node tools/imctl.mjs messages 群名 5        # 最近消息 + 每条证据数
@@ -197,7 +197,7 @@ tools/        本机调试与验收脚本（非运行时代码，不随包发布
 
 ## 项目状态与已知限制（如实）
 
-- **当前版本 `v0.4.0`**（tag + [Release 附件](https://github.com/wangshouyong/dsh-roundtable/releases)）：核心功能完成，`npm run gate`（typecheck → 单测 → build → 打包内容校验）与 GitHub Actions 全绿。
+- **当前版本 `v0.4.1`**（tag + [Release 附件](https://github.com/wangshouyong/dsh-roundtable/releases)）：核心功能完成，`npm run gate`（typecheck → 单测 → build → 打包内容校验）与 GitHub Actions 全绿。
 - **0.3.2 修复 scoped 安装**：npm 包名带 scope（`@dabuliu_wsy/dsh-im`），但 bundle patch 的 `name` 与客户端模块 id 之前写死成 `dsh-im`，导致 `dsh plugin add @dabuliu_wsy/dsh-im` 装出来的插件行 import 失败、客户端模块不注册（宿主 `/api/im` 不挂载）。现在两者都从包名生成。
 - **0.x 语义**：接口、数据格式与 UI 仍可能小幅调整；破坏性变更会写进 Release 说明，不静默改契约。
 - **原生 session 是默认路径，但仍是需要门禁守着的链路**：依赖宿主提供 `ctx.agents` + `tools.register` / `tools.guard`；缺能力时整体回退 `ctx.llm`。它不是"稳定 API"，宿主升级后可能要跟着改。
